@@ -40,8 +40,15 @@ export function FactItem({ fact, headingLevel = 3 }: { fact: Fact; headingLevel?
         {fact.checkedOn ? (
           <Stamp variant="checked">Checked {fact.checkedOn}</Stamp>
         ) : (
-          <Stamp variant="unverified" title="Not yet re-checked against a source in 2026">
-            Unverified
+          <Stamp
+            variant="unverified"
+            title={
+              fact.source
+                ? 'Not yet re-checked against its source in 2026'
+                : 'Not yet re-checked in 2026, and no source link is recorded for it'
+            }
+          >
+            Unverified{fact.source ? '' : ' · no source'}
           </Stamp>
         )}
         {fact.source && (
@@ -54,21 +61,24 @@ export function FactItem({ fact, headingLevel = 3 }: { fact: Fact; headingLevel?
   )
 }
 
-/** Free-compute facts: they apply to every entry, so every entry shows them. */
+/** Free-compute facts apply to every entry, so entries carry one linked line instead of repeating them. */
 const everyEntry = facts.filter((f) => f.kind === 'lab')
 
 /**
- * The dated-facts column: this entry's own facts first, then the free-compute
- * facts that apply to every entry. `placement` renders it as the desktop side
- * column or inline in the sheet (narrow screens, below Procedure).
+ * The dated-facts column: only the facts that apply to this entry (or gate), then one
+ * line pointing at the free-compute limits. `placement` renders it as the desktop side
+ * column or inline in the sheet (narrow screens, below Result).
  */
 export function FactsAside({
   facts: own,
   title,
+  subject = 'this entry',
   placement = 'side',
 }: {
   facts: Fact[]
   title: string
+  /** What the facts would have to name, for the empty line: "this entry" or "M06–M08". */
+  subject?: string
   placement?: 'side' | 'inline'
 }) {
   const id = `facts-${placement}`
@@ -78,7 +88,9 @@ export function FactsAside({
         {title}
       </h2>
       {own.length === 0 ? (
-        <p className={styles.empty}>No retirements or paywall changes affect this one.</p>
+        <p className={styles.empty}>
+          None of the {facts.length} tracked dated facts names {subject}.
+        </p>
       ) : (
         <ul>
           {own.map((f) => (
@@ -88,24 +100,10 @@ export function FactsAside({
           ))}
         </ul>
       )}
-      {placement === 'side' ? (
-        <>
-          <h3 className={styles.subTitle}>Free compute, for every entry</h3>
-          <ul>
-            {everyEntry.map((f) => (
-              <li key={f.code}>
-                <FactItem fact={f} />
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : (
-        // Narrow screens: one line, so the entry keeps its Objective → Result flow.
-        <p className={styles.computeLine}>
-          Free compute for every entry: {everyEntry.map((f) => f.name.split(' (')[0]).join(', ')}.{' '}
-          <Link to="/facts?kind=lab">See limits</Link>
-        </p>
-      )}
+      <p className={styles.computeLine}>
+        Free compute for every entry: {everyEntry.map((f) => f.name.split(' (')[0]).join(', ')}.{' '}
+        <Link to="/facts?kind=lab">See limits</Link>
+      </p>
       <Link to="/facts" className={styles.all}>
         All dated facts <Icon name="arrowRight" size={14} />
       </Link>

@@ -120,7 +120,9 @@ export const facts: readonly Fact[] = [
     detail:
       'Hugging Face Learn (Agents, MCP, Audio, Smol), Qdrant Essentials, MongoDB Univ., Harvard CS50, Kaggle Learn. Complete end-to-end labs and earn auditable badges at zero cost.',
     status: 'free',
-    affects: [],
+    // Entries whose materials name these courses: CS50 (M01, M14), HF smol (M05), Qdrant/MongoDB (M09),
+    // HF Agents and MCP (M11), HF Audio (M12), Kaggle Learn (M14).
+    affects: [1, 5, 9, 11, 12, 14],
     source: null,
     checkedOn: null,
   },
@@ -153,7 +155,8 @@ export const facts: readonly Fact[] = [
     detail:
       'All course videos, notebooks, and MCP/LangGraph curricula are free. LangGraph completion cert is free; LangChain Pro certification exam is paid.',
     status: 'freemium',
-    affects: [],
+    // Anthropic Academy is a material in M02; LangChain Academy in M11.
+    affects: [2, 11],
     source: null,
     checkedOn: null,
   },

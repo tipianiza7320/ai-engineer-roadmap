@@ -219,7 +219,7 @@ The built red (#b3261e) is darker than the direction contract's #C2362B, and amb
 
 **The Highlighter Rule.** The highlighter marks rows, never actions. It shows membership (this layer's milestones, this filter's hits) on rows that stay where they are.
 
-**The Dated Truth Rule.** Red and amber are reserved for time-sensitive facts (retired, retiring, paywalled, cost caveats). Red also marks the three things that can lose the owner's work or input: the destructive reset, the "Not saved" stamp, and an invalid proof link. They never decorate.
+**The Dated Truth Rule.** Red and amber are reserved for time-sensitive facts (retired, retiring, paywalled, cost caveats). Red also marks the things that can lose the owner's work or input: the destructive reset, removing a recorded sign-off, the "Not saved" stamp, and an invalid proof link. They never decorate.
 
 ## Typography
 
@@ -251,7 +251,8 @@ The entry sheet shows the pad's 24px grid (1px pad-grid lines). Each content blo
 
 Responsive steps, as built:
 - **Under 1320px:** the tally drops its progress cells and shortens "Gates shipped" to "Gates", and top-bar gaps tighten to 16px, so all six view links fit in the 56px bar down to 1024px.
-- **Under 1200px:** the dated-facts column moves inline below Result, with free-compute facts reduced to one linked line; the sheet pads 32px; the architecture view stacks; the Result button gives way to the sticky action bar.
+- **Under 1200px:** the dated-facts column moves inline below Result; the sheet pads 32px; the architecture view stacks, and choosing a layer scrolls its detail into view and focuses it; the Result button gives way to the sticky action bar.
+- **Screens shorter than 800px** (a 768px-tall laptop) also use the sticky action bar at any width, because the Result section is below the fold there.
 - **Under 1024px:** the Index rail becomes a left drawer (up to 340px, ink right edge, scrim backdrop) opened from a 40px square button; the top bar wraps into brand, tally, and a 44px scrolling view row whose trailing edge fades while more links are hidden. Touch targets (menu button, rail rows, segmented buttons, proof buttons) grow to 44px.
 - **Under 768px:** the top bar stops being sticky so it scrolls away; the pad grid is dropped; titles go to 24px; sections stack their label above content; Index table rows become a three-column grid.
 - **Under 420px:** the tally's progress cells are hidden; the counts stay.
@@ -304,11 +305,14 @@ A fixed three-column row (40px code, title, stamp column) at 32px minimum height
 - **Now:** sheet fill, bold, with a mono "NOW" label.
 - **Active (the page you are on):** a 1.5px ink outline inset on the row, sheet fill.
 - **Done:** title drops to ink-2; a small blue stamp shows the month-day, full date in its tooltip.
-- **Marked:** highlighter fill for rows in the selected architecture layer.
+- **Marked:** highlighter fill for rows in the selected architecture layer or matching the Index filters. A mono legend ("L4 · 2 MARKED", "3 MARKED", "NO MATCHES") with a 12px highlighter swatch as its key sits on the "Index" heading line in a reserved 20px slot, so marking never moves a row.
+- **Gate header:** the gate's own page gets the same inset 1.5px ink outline as an active row.
 - **Gate header statuses:** mono uppercase; "Not started" and "In progress" in ink-3, "Ready to ship" boxed in a 1.5px ink stamp (the payoff state), "Shipped" in blue.
 
 ### Entry Sheet
-The lab entry. Header: code stamp plus 34px title, the gate meter, optional meta lines (free certificate; on Today, "Your last sign-off: M05 on 2026-11-14 (15 days ago)."), and a 16px lede. Then labelled sections, each a 120px label column and content above a 1px rule: Topics, Materials (link with external glyph on the left, mono tag right-aligned, amber cost note below; the first of several carries a 1px ink "START HERE" mono mark on its own line), Procedure (16px, 64ch), and Result (note, then either the primary sign-off button or the blue signed stamp, the proof field, the next link, and a quiet undo). Dated facts sit after Result when inline.
+The lab entry. Header: code stamp plus 34px title, the gate meter, optional meta lines (free certificate; on Today, "Your last sign-off: M05 on 2026-11-14 (15 days ago)."), and a 16px lede. Then labelled sections, each a 120px label column and content above a 1px rule: Topics, Materials (link with external glyph on the left, mono tag right-aligned, amber cost note below; the first of several carries a 1px ink "START HERE" mono mark on its own line), Procedure (16px, 64ch), and Result (note, then either the primary sign-off button with a quiet "or press s" hint, or the blue signed stamp, the proof field, the next link, and the undo control). Dated facts sit after Result when inline.
+
+Undo is one click only while the sign-off is fresh: a 40px quiet "Undo sign-off" on the same row as the signed stamp, so it is in view the moment the stamp lands. Once it is part of the record it becomes a smaller 32px quiet "Remove sign-off…" that opens a pad-filled, ink-framed confirmation in place ("Remove the sign-off from 2026-11-14? …") with a red-outlined "Remove sign-off" and a focused "Keep it". Gates use the same control ("Undo shipped", "Mark not shipped…"). The ship action is labelled "Ship G2" everywhere.
 
 After a sign-off or ship, focus moves to the new stamp (or to the sticky bar when it is showing) and a visually hidden status line announces it ("M06 signed off 2026-11-29."). Undo returns focus to the sign-off button. Keys: j and k open the next and previous entry (or gate), s signs off (or ships) the open one, and / jumps to the Index search from anywhere.
 
@@ -316,7 +320,12 @@ After a sign-off or ship, focus moves to the new stamp (or to the sticky bar whe
 Square tab groups for tablists and radio groups. A 1px ink frame with 1px ink dividers, 36px tall, 13px weight 600. Hover fills with sheet; the selected tab fills with ink and uses sheet text. One tab stop with roving focus: arrow keys, Home and End move the selection, and selection follows focus. The group wraps instead of scrolling; buttons grow to 44px on touch widths.
 
 ### Dated Fact Item
-One time-sensitive fact, separated by a 1px top rule with 16px vertical padding: a status stamp (code, status word, date), the fact name in 15px bold, a 13px body that leads with a bold "Use instead:" when a successor exists, and a footer with a Checked or Unverified stamp beside a "Source" link with an external glyph.
+One time-sensitive fact, separated by a 1px top rule with 16px vertical padding: the fact code in 12px mono beside the name in 15px bold (never above it), a 13px body that leads with a bold "Use instead:" when a successor exists, and a footer with the status stamp (status word and date; red when retired, amber when retiring or paywalled), a Checked or Unverified stamp, and a "Source" link with an external glyph. A fact with no source link says so in its stamp ("UNVERIFIED · NO SOURCE"); a missing source is never left silent.
+
+The dated-facts column on an entry or gate lists only the facts that apply to it, then one 13px line naming the free-compute options with a "See limits" link. It never repeats the free-compute facts in full. When nothing applies, it says only what the tracker knows ("None of the 13 tracked dated facts names this entry."), never an all-clear.
+
+### Architecture Layer Detail
+A ruled section beside the six-layer stack (below it under 1200px, where choosing a layer scrolls to it and focuses it). Layer buttons list their entry codes and "n/m signed off" in mono. The detail holds a summary, a two-column "Core stack" list, a "Keep in mind" note in a 1px amber frame, and the layer's entries with a mono "SIGNED OFF 11-02" (blue) or "OPEN" (ink-3). The note is a dated claim too, so its footer carries a Checked or Unverified stamp and links the codes of the dated facts it restates ("Dated facts: API-01, API-04, API-05").
 
 ### Navigation
 The top bar is sheet-coloured with a 1px rule below. View links are 15px weight 600 in ink-2; hover goes to ink; the current view is ink with a 2px ink underline that sits on the bar's rule. The tally sits right: mono counts and 7x12px cells, pad-rule when empty and blue when signed.
@@ -327,16 +336,16 @@ Under 1024px the Index opens from a 40px square drawer button (1px pad-rule bord
 Search and select are 40px, sheet-filled, with a 1px ink border and square corners. The search field shares its border with a square icon cell. Checkboxes use ink as the accent colour. Focus uses the global blue outline (offset 0 on the search field).
 
 ### Sticky Action Bar
-Under 1200px, the Result button is replaced by a bar pinned to the bottom of the sheet (entries and gates): sheet fill, a 1px ink top border, 12px padding by the sheet's side padding plus the safe-area inset. Before sign-off: a mono 12px note on the left ("M01 · 5 free resources", or "G2 · 2 of 3 signed off") and the sign-off or ship button on the right. After: the blue signed stamp with the month-day and a "Next: M07 →" link, plus a quiet Undo while the sign-off is fresh. It is the focus target after signing at these widths.
+Under 1200px wide, or under 800px tall, the Result button is replaced by a bar pinned to the bottom of the sheet (entries and gates): sheet fill, a 1px ink top border, 12px padding by the sheet's side padding plus the safe-area inset. Before sign-off: a mono 12px note on the left ("M01 · 5 free resources", or "G2 · 2 of 3 signed off") and the sign-off or ship button on the right. After: the blue signed stamp with the month-day and a "Next: M07 →" link, plus a quiet Undo while the sign-off is fresh. It is the focus target after signing at these widths.
 
 ### Gate Meter
 One line under an entry title: "Counts toward gate G2 Hardened Open-Weights App …" (the gate link in ink, weight 600), then one 7x12px cell per milestone of that gate (pad-rule when open, blue when signed, a 1.5px inset ink outline for the entry you are on) and a mono uppercase count ("1 OF 3 SIGNED OFF", or "READY TO SHIP" / "SHIPPED").
 
 ### Proof Field
-The proof behind a sign-off, under the signed stamp. Empty: a 32px quiet "Add proof link" button and a 13px ink-2 hint. Editing: a mono label, a 40px square url input with a 1px ink border, a ghost Save and a quiet Cancel; an invalid link turns the border red and shows a red 13px message. Filled: a mono "PROOF" label, the link in 13px mono without the protocol plus an external glyph, and a quiet Edit.
+The proof behind a sign-off, under the signed stamp. Empty: a quiet "Add proof link" button and a 13px ink-2 hint. Editing: a mono label, a 40px square url input with a 1px ink border, a ghost Save and a quiet Cancel; an invalid link turns the border red and shows a red 13px message. Filled: a mono "PROOF" label, the link in 13px mono without the protocol plus an external glyph, and a quiet Edit. Esc cancels an edit, and closing the editor returns focus to the button that opened it.
 
 ### Progress Menu
-The "…" popover (360px, 1px ink border, the pop shadow). Export and Import are ghost buttons. Choosing a file shows a pad-filled, ink-framed comparison ("file.json, exported 2026-10-02, has 6 milestones and 1 gate. It replaces your current 9 milestones and 2 gates.") with "Replace with file" and "Keep mine" (focused). After an import or reset, a quiet "Undo import" or "Undo reset" sits beside the status line until the next change. A ruled footer lists the keys in mono kbd boxes. When storage writes fail, a red mono "NOT SAVED · EXPORT" stamp-button appears in the top bar and opens this menu, whose note turns red.
+The "…" popover (360px, 1px ink border, the pop shadow). Export and Import are ghost buttons; Export becomes the primary button while the browser is not saving. Choosing a file shows a pad-filled, ink-framed comparison ("file.json, exported 2026-10-02, has 6 milestones and 1 gate. It replaces your current 9 milestones and 2 gates.") with "Replace with file" and "Keep mine" (focused). After an import or reset, a quiet "Undo import" or "Undo reset" sits beside the status line until the next change. A ruled footer lists the keys in mono kbd boxes, each key kept on one line with its label; it is hidden on touch-only devices. When storage writes fail (checked on load and on every write), a red mono "NOT SAVED" stamp-button takes the tally cells' slot in the top bar at every width and opens this menu, whose note turns red.
 
 ## Do's and Don'ts
 
@@ -353,7 +362,7 @@ The "…" popover (360px, 1px ink border, the pop shadow). Export and Import are
 - **Don't** round corners or wrap content in shadowed cards.
 - **Don't** use blue for decoration, status colour, or emphasis that is not an action or a sign-off.
 - **Don't** use the highlighter on buttons, links-as-actions, or statuses.
-- **Don't** set prose, titles, or buttons in Red Hat Mono.
+- **Don't** set prose, titles, or action buttons in Red Hat Mono. A code or stamp that is itself clickable (a matched code that jumps to its row, the Not saved stamp) stays mono.
 - **Don't** reorder, hide, or animate rows away when a filter or layer is selected.
 - **Don't** put small uppercase kickers above headings; codes sit beside titles as stamps.
 - **Don't** add shadows to anything in the page flow; the pop shadow is for the floating menu only.

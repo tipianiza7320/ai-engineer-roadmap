@@ -53,6 +53,8 @@ export interface Layer {
   summary: string;
   components: string[];
   caveat: string;
+  /** Codes of the dated facts the caveat restates (e.g. a retirement date), so it can point at them. */
+  facts?: string[];
   milestones: MilestoneNum[];
 }
 

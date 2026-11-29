@@ -5,15 +5,16 @@
 
 .row {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: var(--u2);
-  align-items: baseline;
+  align-items: start;
   padding: var(--u3) 0;
   border-bottom: 1px solid var(--rule);
 }
 
-.code {
-  font: 600 var(--t-20) / 1 var(--font-mono);
+/* The code stamp sits beside the title, aligned to its first line. */
+.row > :first-child {
+  margin-top: 3px;
 }
 
 .title {
@@ -35,7 +36,32 @@
   max-width: 72ch;
 }
 
+.meta a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.proof {
+  display: inline-block;
+  margin-top: 4px;
+  font: 500 var(--t-13) / 1.4 var(--font-mono);
+  overflow-wrap: anywhere;
+  text-decoration-color: var(--rule);
+}
+
+.proof:hover {
+  color: var(--blue);
+  text-decoration-color: currentColor;
+}
+
+.proof svg {
+  margin-left: 6px;
+  vertical-align: -2px;
+  color: var(--ink-3);
+}
+
 .status {
+  margin-top: 4px;
   font: 600 var(--t-12) / 1.4 var(--font-mono);
   text-transform: uppercase;
   white-space: nowrap;
@@ -46,15 +72,20 @@
   color: var(--blue);
 }
 
+/* The payoff state, boxed like its stamp in the rail. */
 .ready {
+  padding: 1px 5px 0;
+  border: 1.5px solid var(--ink);
   color: var(--ink);
 }
 
 @media (max-width: 767px) {
   .row {
-    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
   }
   .status {
     grid-column: 2;
+    justify-self: start;
+    margin-top: 0;
   }
 }

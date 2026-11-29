@@ -39,12 +39,6 @@
   color: var(--ink-2);
 }
 
-.small {
-  min-height: 32px;
-  padding: 0 var(--u);
-  font-size: var(--t-13);
-}
-
 .form {
   margin-top: var(--u2);
 }
@@ -79,7 +73,9 @@
 }
 
 @media (max-width: 1023px) {
-  .small {
+  .proof button,
+  .row button,
+  .input {
     min-height: 44px;
   }
 }

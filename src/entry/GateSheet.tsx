@@ -10,6 +10,7 @@ import { Icon } from '../ui/Icon'
 import { Stamp } from '../ui/Stamp'
 import { FactsAside } from './FactsAside'
 import { ProofField } from './ProofField'
+import { UndoSignOff } from './UndoSignOff'
 import { useEntryKeys } from './useEntryKeys'
 import { useSignFeedback } from './useSignFeedback'
 import styles from './Sheet.module.css'
@@ -110,23 +111,26 @@ export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?
           <div>
             {shipped ? (
               <>
-                <p className={styles.signed} ref={fb.stampRef} tabIndex={-1}>
+                <div className={styles.signedRow}>
+                  <p className={styles.signed} ref={fb.stampRef} tabIndex={-1}>
                   <Stamp variant="signoff" fresh={fresh}>
                     <Icon name="check" size={14} /> Shipped {p.signoffs[key] ?? '· date not recorded'}
                   </Stamp>
-                </p>
-                <ProofField code={key} what="The public repository for this gate." />
-                <div className={styles.actions}>
-                  <Button variant="quiet" onClick={unship}>
-                    Undo shipped
-                  </Button>
+                  </p>
+                  {fresh && <UndoSignOff kind="shipped" fresh date={p.signoffs[key]} onUndo={unship} />}
                 </div>
+                <ProofField code={key} what="The public repository for this gate." />
+                {!fresh && (
+                  <div className={styles.actions}>
+                    <UndoSignOff key={key} kind="shipped" fresh={false} date={p.signoffs[key]} onUndo={unship} />
+                  </div>
+                )}
               </>
             ) : (
               <>
                 <p className={styles.resultNote}>
                   {open.length === 0
-                    ? 'Every milestone is signed off. Publish the repository, then mark the gate shipped.'
+                    ? 'Every milestone is signed off. Publish the repository, then ship the gate.'
                     : `Still open: ${open.map((n) => milestoneByNum(n)?.code).join(', ')}. You can still ship early if the repository proves them.`}
                 </p>
                 <div className={`${styles.actions} ${styles.resultAction}`}>
@@ -136,8 +140,13 @@ export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?
                     ref={fb.actionRef}
                     aria-keyshortcuts="s"
                   >
-                    <Icon name="check" /> Mark {g.code} shipped
+                    <Icon name="check" /> Ship {g.code}
                   </Button>
+                  {open.length === 0 && (
+                    <span className={styles.keyHint}>
+                      or press <kbd>s</kbd>
+                    </span>
+                  )}
                 </div>
               </>
             )}
@@ -147,7 +156,7 @@ export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?
           </div>
         </section>
 
-        <FactsAside facts={related} title="Dated facts for this gate" placement="inline" />
+        <FactsAside facts={related} title="Dated facts for this gate" subject={range} placement="inline" />
 
         <div
           className={styles.stickyAction}
@@ -181,7 +190,7 @@ export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?
           )}
         </div>
       </article>
-      <FactsAside facts={related} title="Dated facts for this gate" />
+      <FactsAside facts={related} title="Dated facts for this gate" subject={range} />
     </div>
   )
 }

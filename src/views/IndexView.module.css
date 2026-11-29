@@ -56,17 +56,46 @@
 
 .count {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--u2);
+  gap: 4px var(--u2);
   min-height: 40px;
   margin-top: var(--u2);
   font: 500 var(--t-13) / 1.4 var(--font-mono);
   color: var(--ink-2);
 }
 
+.jumps {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* A matched code in the count line: an ink link that jumps to its row (no highlighter: that marks rows, not actions). */
+.jump {
+  min-height: 28px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  font: 600 var(--t-13) / 1 var(--font-mono);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.jump:hover {
+  text-decoration-color: currentColor;
+}
+
 .clear {
   min-height: 32px;
   font-family: var(--font-sans);
+}
+
+.table tr {
+  scroll-margin-block: calc(var(--topbar-h) + var(--u2));
 }
 
 .table {
@@ -217,5 +246,12 @@
   .vdbResult {
     padding-left: 0;
     border-left: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .jump {
+    min-height: 44px;
+    padding: 0 var(--u);
   }
 }

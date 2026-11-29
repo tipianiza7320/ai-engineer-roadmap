@@ -2,20 +2,42 @@
   padding: var(--u3) 0 var(--u4);
 }
 
+/* Heading line with a fixed-height slot for the "marked" note, so marking never shifts a row. */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--u);
+  min-height: 20px;
+  margin-bottom: var(--u2);
+  padding: 0 var(--u3);
+}
+
 .heading {
   font: 700 var(--t-12) / 1 var(--font-sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-2);
-  padding: 0 var(--u3) var(--u2);
 }
 
-.layerNote {
-  margin: 0 var(--u3) var(--u2);
-  padding: var(--u) 0;
-  border-block: 1px solid var(--rule);
-  font-size: var(--t-13);
+/* The legend for highlighted rows: a highlighter swatch as the key, then a counted figure in mono. */
+.markNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 var(--t-12) / 1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
   color: var(--ink);
+}
+
+.markNote::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: var(--highlight);
+  border: 1px solid var(--rule);
 }
 
 .group {

@@ -49,6 +49,8 @@ describe('content integrity', () => {
 
   it('only references existing milestones from layers and facts', () => {
     for (const l of layers) for (const n of l.milestones) expect(milestoneNums.has(n)).toBe(true)
+    const factCodes = new Set(facts.map((f) => f.code))
+    for (const l of layers) for (const c of l.facts ?? []) expect(factCodes.has(c)).toBe(true)
     for (const f of facts) for (const n of f.affects) expect(milestoneNums.has(n)).toBe(true)
   })
 
@@ -80,7 +82,7 @@ describe('lookup helpers', () => {
     expect(gateByCode('G3')?.legacyId).toBe('gate-3')
     expect(gateByLegacyId('gate-1')?.code).toBe('G1')
     expect(layerByCode('L6')?.milestones).toEqual([12, 13])
-    expect(factsForMilestone(12).map((f) => f.code)).toEqual(['API-01', 'API-04', 'API-05'])
+    expect(factsForMilestone(12).map((f) => f.code)).toEqual(['API-01', 'API-04', 'API-05', 'COURSE-01'])
   })
 
   it('return undefined (or nothing) for unknown input without throwing', () => {

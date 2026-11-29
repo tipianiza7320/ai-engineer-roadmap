@@ -75,15 +75,8 @@ export function Tally() {
         </b>
       </p>
       {!p.saved && (
-        <button
-          type="button"
-          className={styles.notSaved}
-          data-notsaved=""
-          onClick={download}
-          title="This browser is not saving your progress. Download a copy now."
-        >
-          Not saved<span className={styles.long}> · Export</span>
-          <span className="visually-hidden">: download a copy of your progress</span>
+        <button type="button" className={styles.notSaved} data-notsaved="" popoverTarget={menuId}>
+          Not saved<span className="visually-hidden">: open progress options to export a copy</span>
         </button>
       )}
       <button
@@ -112,7 +105,7 @@ export function Tally() {
           )}
         </p>
         <div className={styles.menuActions}>
-          <Button variant="ghost" onClick={download}>
+          <Button variant={p.saved ? 'ghost' : 'primary'} onClick={download}>
             <Icon name="download" /> Export progress
           </Button>
           <Button variant="ghost" onClick={() => fileRef.current?.click()}>
@@ -202,7 +195,16 @@ export function Tally() {
           )}
         </div>
         <p className={styles.keys}>
-          Keys: <kbd>/</kbd> search · <kbd>j</kbd> <kbd>k</kbd> next and previous entry · <kbd>s</kbd> sign off, or ship a ready gate
+          <span>Keys</span>
+          <span>
+            <kbd>/</kbd> search
+          </span>
+          <span>
+            <kbd>j</kbd> <kbd>k</kbd> next and previous entry
+          </span>
+          <span>
+            <kbd>s</kbd> sign off, or ship a ready gate
+          </span>
         </p>
       </div>
     </div>

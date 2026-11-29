@@ -202,10 +202,12 @@
   }
 }
 
-/* Laptop widths with the "Not saved" stamp showing: make room so every view link still fits. */
+/* Laptop widths with the "Not saved" stamp showing: tighten gaps so every view link still fits.
+   (At every width the stamp also takes the tally cells' slot; see Tally.module.css.) */
 @media (min-width: 1024px) and (max-width: 1319px) {
   .topbar:has([data-notsaved]) {
     gap: 12px;
+    padding: 0 var(--u2);
   }
   .topbar:has([data-notsaved]) .views {
     gap: 12px;

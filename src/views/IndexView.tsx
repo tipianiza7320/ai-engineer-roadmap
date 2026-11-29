@@ -62,6 +62,13 @@ export function IndexView() {
 
   const pick = vectorDbPicks.find((d) => d.id === dbId)
 
+  // A match can sit below the fold: bring its row to the middle of the screen and focus its link.
+  const jumpTo = (code: string) => {
+    const row = document.getElementById(`row-${code}`)
+    row?.scrollIntoView({ block: 'center' })
+    row?.querySelector('a')?.focus({ preventScroll: true })
+  }
+
   return (
     <section className={v.page} aria-labelledby="index-title">
       <h1 id="index-title" className={v.h1}>
@@ -104,7 +111,19 @@ export function IndexView() {
           ? `${milestones.length} entries · ${p.milestones.length} signed off`
           : matches.size === 0
             ? 'No entries match.'
-            : `${matches.size} of ${milestones.length} entries match${matches.size <= 4 ? `: ${milestones.filter((m) => matches.has(m.num)).map((m) => m.code).join(', ')}` : ''}`}
+            : `${matches.size} of ${milestones.length} entries match:`}
+        {matches.size > 0 && matches.size < milestones.length && (
+          <span className={styles.jumps}>
+            {milestones
+              .filter((m) => matches.has(m.num))
+              .map((m) => (
+                <button key={m.code} type="button" className={styles.jump} onClick={() => jumpTo(m.code)}>
+                  {m.code}
+                  <span className="visually-hidden">: go to its row</span>
+                </button>
+              ))}
+          </span>
+        )}
         {active && (
           <Button
             variant="quiet"
@@ -130,7 +149,7 @@ export function IndexView() {
             const match = matches.has(m.num)
             const signed = p.milestones.includes(m.num)
             return (
-              <tr key={m.code} data-match={match} data-hit={active && match}>
+              <tr key={m.code} id={`row-${m.code}`} data-match={match} data-hit={active && match}>
                 <td className={styles.code}>{m.code}</td>
                 <td>
                   <Link to={`/m/${m.code.slice(1)}`} className={styles.title}>

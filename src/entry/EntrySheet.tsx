@@ -11,6 +11,7 @@ import { Stamp } from '../ui/Stamp'
 import { FactsAside } from './FactsAside'
 import { GateMeter } from './GateMeter'
 import { ProofField } from './ProofField'
+import { UndoSignOff } from './UndoSignOff'
 import { useEntryKeys } from './useEntryKeys'
 import { useSignFeedback } from './useSignFeedback'
 import styles from './Sheet.module.css'
@@ -137,11 +138,14 @@ export function EntrySheet({
           <div>
             {done ? (
               <>
-                <p className={styles.signed} ref={fb.stampRef} tabIndex={-1}>
+                <div className={styles.signedRow}>
+                  <p className={styles.signed} ref={fb.stampRef} tabIndex={-1}>
                   <Stamp variant="signoff" fresh={fresh}>
                     <Icon name="check" size={14} /> Signed off {signedOn ?? '· date not recorded'}
                   </Stamp>
-                </p>
+                  </p>
+                  {fresh && <UndoSignOff kind="sign-off" fresh date={signedOn} onUndo={undo} />}
+                </div>
                 <ProofField code={key} what="A commit, repository, or write-up that shows the procedure's output." />
                 <div className={styles.actions}>
                   {next && (
@@ -149,9 +153,7 @@ export function EntrySheet({
                       Next: {next.code} {next.title} <Icon name="arrowRight" size={14} />
                     </Link>
                   )}
-                  <Button variant="quiet" onClick={undo}>
-                    Undo sign-off
-                  </Button>
+                  {!fresh && <UndoSignOff key={key} kind="sign-off" fresh={false} date={signedOn} onUndo={undo} />}
                 </div>
               </>
             ) : (
@@ -161,6 +163,9 @@ export function EntrySheet({
                   <Button onClick={sign} ref={fb.actionRef} aria-keyshortcuts="s">
                     <Icon name="check" /> Sign off {m.code}
                   </Button>
+                  <span className={styles.keyHint}>
+                    or press <kbd>s</kbd>
+                  </span>
                 </div>
               </>
             )}

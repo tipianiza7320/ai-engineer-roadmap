@@ -177,11 +177,23 @@
 }
 
 .keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px var(--u2);
   margin-top: var(--u2);
   padding-top: var(--u);
   border-top: 1px solid var(--rule);
   font-size: var(--t-12);
   color: var(--ink-2);
+}
+
+/* Each key stays on one line with its own label. */
+.keys span {
+  white-space: nowrap;
+}
+
+.keys span:first-child {
+  font-weight: 600;
 }
 
 .keys kbd {
@@ -208,5 +220,17 @@
 @media (min-width: 1024px) and (max-width: 1319px) {
   .tally:has(.notSaved) {
     gap: 12px;
+  }
+}
+
+/* The stamp takes the progress cells' slot at every width, so the view links never lose room. */
+.tally:has(.notSaved) .cells {
+  display: none;
+}
+
+/* Keyboard shortcuts do not apply on touch-only devices. */
+@media (hover: none) and (pointer: coarse) {
+  .keys {
+    display: none;
   }
 }

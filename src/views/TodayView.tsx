@@ -41,19 +41,22 @@ export function TodayView() {
   useTitle('Today')
 
   const last = lastSignOff(p)
-  const note = last && !p.lastSigned && (
+  // Always one line, before and after a sign-off, so the page never shifts under the stamp.
+  const note = last ? (
     <>
       Your last sign-off: <b>{last.code}</b> on {last.date} ({since(last.date)}).
     </>
+  ) : (
+    'Nothing signed off yet. The notebook starts with this entry.'
   )
 
   if (held?.kind === 'milestone') {
     const m = milestoneByNum(held.num)
-    if (m && p.milestones.includes(m.num)) return <EntrySheet milestone={m} />
+    if (m && p.milestones.includes(m.num)) return <EntrySheet milestone={m} note={note} />
   }
   if (held?.kind === 'gate') {
     const g = gates.find((x) => x.code === held.code)
-    if (g && p.gates.includes(g.legacyId)) return <GateSheet gate={g} />
+    if (g && p.gates.includes(g.legacyId)) return <GateSheet gate={g} note={note} />
   }
 
   if (current.kind === 'gate')
@@ -106,7 +109,7 @@ export function TodayView() {
         })}
       </ol>
       <p className={styles.lede}>
-        Keep it current: re-check the <Link to="/facts?status=unverified">unverified dated facts</Link>, and keep going
+        Keep it current: re-check the <Link to="/facts?kind=all">dated facts</Link>, and keep going
         with the appendix reading in <Link to="/m/14">M14</Link>.
       </p>
     </section>

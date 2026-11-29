@@ -10,7 +10,9 @@
 }
 
 .sheet {
-  padding: var(--u4) var(--u6) var(--u6);
+  --sheet-px: var(--u6);
+  --sheet-pb: var(--u6);
+  padding: var(--u4) var(--sheet-px) var(--sheet-pb);
   background-color: var(--sheet);
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
@@ -185,13 +187,16 @@
     border-top: 1px solid var(--rule);
   }
   .sheet {
-    padding: var(--u4) var(--u4) var(--u4);
+    --sheet-px: var(--u4);
+    --sheet-pb: var(--u4);
   }
 }
 
 @media (max-width: 767px) {
   .sheet {
-    padding: var(--u3) var(--u2) var(--u3);
+    --sheet-px: var(--u2);
+    --sheet-pb: var(--u3);
+    padding-top: var(--u3);
   }
   .h1 {
     font-size: var(--t-24);
@@ -214,13 +219,14 @@
   }
 }
 
-/* Below 1200px the entry is one long column, so the action rides in a sticky bar;
-   wider screens use the Result button. */
+/* Below 1200px the entry is one long column, and on short screens (a 768px-tall laptop)
+   the Result section is under the fold: in both cases the action rides in a sticky bar.
+   Taller, wider screens use the Result button. */
 .stickyAction {
   display: none;
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 1199px), (max-height: 800px) {
   .resultAction {
     display: none;
   }
@@ -233,8 +239,10 @@
     justify-content: space-between;
     gap: var(--u2);
     max-width: none;
-    margin: var(--u2) calc(var(--u4) * -1) calc(var(--u4) * -1);
-    padding: 12px var(--u4) calc(12px + env(safe-area-inset-bottom));
+    margin: var(--u2) calc(var(--sheet-px) * -1) calc(var(--sheet-pb) * -1);
+    padding: 12px var(--sheet-px) calc(12px + env(safe-area-inset-bottom));
+    /* Keep the button over the 760px content column on very wide sheets. */
+    padding-right: max(var(--sheet-px), calc(100% + var(--sheet-px) - 760px));
     background: var(--sheet);
     border-top: 1px solid var(--ink);
   }
@@ -276,7 +284,7 @@
   outline-offset: -2px;
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 1199px), (max-height: 800px) {
   .stickyDone {
     display: inline-flex;
     flex-wrap: wrap;
@@ -288,9 +296,59 @@
   }
 }
 
-@media (max-width: 767px) {
-  .stickyAction {
-    margin: var(--u2) calc(var(--u2) * -1) calc(var(--u3) * -1);
-    padding: 12px var(--u2) calc(12px + env(safe-area-inset-bottom));
+/* A lesser action beside the record (remove an old sign-off): smaller than undo and the proof buttons. */
+.small {
+  min-height: 32px;
+  padding: 0 var(--u);
+  font-size: var(--t-13);
+}
+
+.confirmRemove {
+  flex-basis: 100%;
+  padding: var(--u2);
+  border: 1px solid var(--ink);
+  background: var(--pad);
+  font-size: var(--t-13);
+}
+
+.confirmRemove .actions {
+  margin-top: var(--u);
+}
+
+.danger {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+/* A quiet reminder of the key beside the primary action; hidden where there is no keyboard. */
+.keyHint {
+  font-size: var(--t-13);
+  color: var(--ink-2);
+}
+
+.keyHint kbd {
+  font: 600 var(--t-12) / 1 var(--font-mono);
+  padding: 2px 5px;
+  border: 1px solid var(--rule);
+  background: var(--pad);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .keyHint {
+    display: none;
   }
+}
+
+@media (max-width: 1023px) {
+  .small {
+    min-height: 44px;
+  }
+}
+
+/* The signed stamp, with the one-click undo beside it while the sign-off is fresh. */
+.signedRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u) var(--u2);
 }

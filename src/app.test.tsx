@@ -46,13 +46,32 @@ describe('Today', () => {
     expect(screen.getAllByRole('button', { name: /Sign off M03/ })).toHaveLength(2)
   })
 
+  it('asks before removing a sign-off that is already part of the record', async () => {
+    localStorage.setItem(KEY_MILESTONES, JSON.stringify([3]))
+    __reloadForTests()
+    const user = userEvent.setup()
+    renderAt('/m/03')
+    await user.click(await screen.findByRole('button', { name: 'Remove sign-off…' }))
+    expect(screen.queryByRole('button', { name: 'Undo sign-off' })).not.toBeInTheDocument()
+    expect(JSON.parse(localStorage.getItem(KEY_MILESTONES)!)).toEqual([3])
+    await user.click(screen.getByRole('button', { name: 'Remove sign-off' }))
+    expect(JSON.parse(localStorage.getItem(KEY_MILESTONES)!)).toEqual([])
+  })
+
+  it('lists only the dated facts that apply to the entry', async () => {
+    renderAt('/m/11')
+    await screen.findByRole('heading', { level: 1, name: /M11/ })
+    expect(screen.getAllByRole('heading', { name: /LangChain Academy & Anthropic Academy/ }).length).toBeGreaterThan(0)
+    expect(screen.queryByRole('heading', { name: /Ollama Local Runtime/ })).not.toBeInTheDocument()
+  })
+
   it('puts a ready gate ahead of the next milestone (proof before more study)', async () => {
     localStorage.setItem(KEY_MILESTONES, JSON.stringify([1, 2, 3, 4, 5]))
     __reloadForTests()
     renderAt('/')
     expect(await screen.findByRole('heading', { level: 1, name: /G1/ })).toBeInTheDocument()
     const user = userEvent.setup()
-    await user.click(screen.getByRole('button', { name: /Mark G1 shipped/ }))
+    await user.click(screen.getAllByRole('button', { name: /Ship G1/ })[0])
     expect(JSON.parse(localStorage.getItem(KEY_GATES)!)).toEqual(['gate-1'])
   })
 })
@@ -86,6 +105,6 @@ describe('Routing', () => {
   it('marks a layer’s milestones in the index rail', async () => {
     renderAt('/architecture?layer=L4')
     const rail = (await screen.findAllByRole('navigation', { name: 'Notebook index' }))[0]
-    expect(within(rail).getByText(/Marked: milestones in L4/)).toBeInTheDocument()
+    expect(within(rail).getByText(/Marked: the 2 entries in L4/)).toBeInTheDocument()
   })
 })

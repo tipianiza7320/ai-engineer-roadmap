@@ -42,6 +42,7 @@ export function FactsView() {
     facts.filter((f) => (current.id === 'all' || f.kind === current.id) && (!onlyUnverified || f.checkedOn === null)),
   )
   const unverified = facts.filter((f) => f.checkedOn === null).length
+  const noSource = facts.filter((f) => f.source === null).length
   const update = (kind: KindTab, unv: boolean) => {
     const sp = new URLSearchParams({ kind })
     if (unv) sp.set('status', 'unverified')
@@ -60,7 +61,8 @@ export function FactsView() {
             <strong>
               {unverified} of {facts.length}
             </strong>{' '}
-            have not been re-checked since they were migrated.
+            have not been re-checked since they were migrated
+            {noSource === facts.length ? ', and none links a source yet.' : noSource > 0 ? `, and ${noSource} have no source link.` : '.'}
           </>
         )}
       </p>
@@ -74,10 +76,17 @@ export function FactsView() {
           value={current.id}
           onChange={(kind) => update(kind, onlyUnverified)}
         />
-        <label className={styles.check}>
-          <input type="checkbox" checked={onlyUnverified} onChange={(e) => update(current.id, e.target.checked)} />
-          Not yet re-checked only
-        </label>
+        {/* Only useful once some facts are checked and some are not; hidden while it would change nothing. */}
+        {(onlyUnverified || (unverified > 0 && unverified < facts.length)) && (
+          <label className={styles.check}>
+            <input
+              type="checkbox"
+              checked={onlyUnverified}
+              onChange={(e) => update(current.id, e.target.checked)}
+            />
+            Not yet re-checked only
+          </label>
+        )}
       </div>
 
       <div id="facts-panel" role="tabpanel" aria-labelledby={`tab-${current.id}`} className={styles.panel}>

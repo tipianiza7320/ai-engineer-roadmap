@@ -38,6 +38,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 - The Index rail uses short titles (`short` in content). A stamp column appears only on signed rows. Rows marked by an architecture layer or an Index filter use the highlighter, and the first one scrolls into view.
 - A signed entry's code stamp turns to blue ink, so a signed page reads as signed in its first viewport. On phones, a sticky bar keeps "Sign off" in reach.
 - Critique round (2026-11-29): entries show the gate they count toward with a cell meter; sign-offs can carry a proof link; the sticky action bar covers every width below 1200px and becomes the confirmation after signing; Index filters by gate; a fact's code sits beside its name and its status stamp joins the footer, so nothing reads as a kicker; red also marks the Not saved stamp and an invalid proof link.
+- Second critique round (2026-11-29): the dated-facts column lists only the entry's own facts, then one line for free compute (the full free-compute facts live on the Dated facts page). The marked-rows legend sits on the Index heading line so no row moves. Undo is one click only while a sign-off is fresh; removing a recorded one asks first. The sticky action bar also covers screens under 800px tall, so the first viewport always holds the primary action. The Not saved stamp opens the progress menu.
 
 ## Resolved (2026-11-29)
 

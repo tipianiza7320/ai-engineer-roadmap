@@ -47,6 +47,7 @@ export const layers: readonly Layer[] = [
     code: 'L5',
     title: 'Agentic Workflows, Tool Loops & MCP',
     milestones: [11],
+    facts: ['API-02'],
     summary:
       'Orchestrates multi-step reasoning, structured tool execution, human-in-the-loop approvals, and standardized context connections via MCP.',
     components: ['ReAct & CodeAgent Loops', 'OpenAI Agents SDK & Responses API', 'LangGraph & HF smolagents', 'Model Context Protocol (MCP) Servers'],
@@ -57,6 +58,7 @@ export const layers: readonly Layer[] = [
     code: 'L6',
     title: 'Multimodal & Developer Tooling',
     milestones: [12, 13],
+    facts: ['API-01', 'API-04', 'API-05'],
     summary:
       'Handles vision, image generation, video understanding, and speech pipelines alongside AI-native IDEs and terminal pair programmers.',
     components: ['OpenAI Vision & gpt-image-2.6', 'Gemini Native Video & Audio', 'Local MIT Whisper & HF Audio', 'Cline, Aider & GitHub Copilot Free'],

@@ -15,12 +15,22 @@ import { useProgress } from '../progress/useProgress'
 import styles from './IndexRail.module.css'
 
 /** Which rows the current page marks: a selected architecture layer, or Index filter matches. */
-function useMarked(): { marked: Set<number>; note: string | null } {
+/** `short` sits on the heading line (so rows never shift); `full` is the same thing as a sentence. */
+type MarkNote = { short: string; full: string }
+
+function useMarked(): { marked: Set<number>; note: MarkNote | null } {
   const { pathname } = useLocation()
   const [params] = useSearchParams()
   if (pathname === '/architecture') {
     const layer = layerByCode(params.get('layer') ?? '')
-    if (layer) return { marked: new Set(layer.milestones), note: `Marked: milestones in ${layer.code} ${layer.title}` }
+    if (layer)
+      return {
+        marked: new Set(layer.milestones),
+        note: {
+          short: `${layer.code} · ${layer.milestones.length} marked`,
+          full: `Marked: the ${layer.milestones.length} entries in ${layer.code} ${layer.title}`,
+        },
+      }
   }
   if (pathname === '/index') {
     const f = parseIndexFilters(params)
@@ -28,7 +38,12 @@ function useMarked(): { marked: Set<number>; note: string | null } {
       const hits = milestones.filter((m) => matchMilestone(m, f)).map((m) => m.num)
       return {
         marked: new Set(hits),
-        note: hits.length ? `Marked: ${hits.length} matching ${hits.length === 1 ? 'entry' : 'entries'}` : 'No entries match',
+        note: hits.length
+          ? {
+              short: `${hits.length} marked`,
+              full: `Marked: ${hits.length} matching ${hits.length === 1 ? 'entry' : 'entries'}`,
+            }
+          : { short: 'No matches', full: 'No entries match the Index filters' },
       }
     }
   }
@@ -45,7 +60,7 @@ export function IndexRail({ onNavigate }: { onNavigate?: () => void }) {
   const markedKey = [...marked].join(',')
 
   // Bring the first marked row into view inside the rail, only when it is out of
-  // view (so the "Marked:" note stays visible), and never scroll the page.
+  // view, and never scroll the page.
   useEffect(() => {
     const nav = navRef.current
     const scroller = nav?.parentElement
@@ -100,7 +115,12 @@ export function IndexRail({ onNavigate }: { onNavigate?: () => void }) {
     const status = gateStatus(g, p)
     return (
       <li key={g.code} className={styles.group}>
-        <NavLink to={`/g/${g.code.slice(1)}`} onClick={onNavigate} className={styles.gate} title={g.title}>
+        <NavLink
+          to={`/g/${g.code.slice(1)}`}
+          onClick={onNavigate}
+          title={g.title}
+          className={({ isActive }) => `${styles.gate} ${isActive ? styles.active : ''}`}
+        >
           <span className={styles.gateName}>
             <span className={styles.code}>{g.code}</span> {g.short}
           </span>
@@ -115,8 +135,15 @@ export function IndexRail({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav ref={navRef} aria-label="Notebook index" className={styles.rail}>
-      <h2 className={styles.heading}>Index</h2>
-      {note && <p className={styles.layerNote}>{note}</p>}
+      <div className={styles.head}>
+        <h2 className={styles.heading}>Index</h2>
+        {note && (
+          <p className={styles.markNote} title={note.full}>
+            <span className="visually-hidden">{note.full}</span>
+            <span aria-hidden="true">{note.short}</span>
+          </p>
+        )}
+      </div>
       <ol>
         {gates.map(group)}
         {appendix.length > 0 && (

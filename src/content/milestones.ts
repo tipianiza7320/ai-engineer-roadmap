@@ -97,7 +97,7 @@ export const milestones: readonly Milestone[] = [
     subtopics: ['Chat Completions vs Responses API', 'OpenAI Playground', 'Maximum Tokens & Counting', 'Pricing', 'Fine-tuning (SFT & DPO)'],
     hasCert: true,
     summary:
-      "Master the modern Responses API, exact pre-flight token counting, prefix KV caching, and open-weight LoRA/QLoRA fine-tuning (replacing OpenAI's sunset fine-tuning).",
+      "Master the modern Responses API, exact pre-flight token counting, prefix KV caching, and open-weight LoRA/QLoRA fine-tuning (replacing OpenAI's hosted fine-tuning, which halts 2026-12-15).",
     resources: [
       { name: 'OpenAI Migration to Responses, Token Counting & Caching Docs', url: 'https://developers.openai.com/api/docs/guides/migrate-to-responses', tag: 'Official Guides' },
       { name: 'OpenAI Cookbook & tiktoken BPE Library', url: 'https://github.com/openai/openai-cookbook', tag: '77.6k stars · Repo' },

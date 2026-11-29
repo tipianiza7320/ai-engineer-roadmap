@@ -33,6 +33,9 @@ export default defineConfig({
     environment: 'jsdom',
     // The default forks pool times out on this Windows machine; threads is stable.
     pool: 'threads',
+    // One file at a time: on the owner's Windows machine, three workers starting together
+    // can each exceed Vitest's 60s start timeout under load. Three small files lose little.
+    fileParallelism: false,
     setupFiles: './vitest.setup.ts',
     css: { modules: { classNameStrategy: 'non-scoped' } },
   },

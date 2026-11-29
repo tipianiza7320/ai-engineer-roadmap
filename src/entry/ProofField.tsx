@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { setProof } from '../progress/store'
 import { useProgress } from '../progress/useProgress'
 import { Button } from '../ui/Button'
@@ -16,6 +16,25 @@ export function ProofField({ code, what }: { code: string; what: string }) {
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState('')
   const [error, setError] = useState(false)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const restoreFocus = useRef(false)
+
+  // Closing the editor (save, cancel, Esc) hands focus back to the button that opened it.
+  useEffect(() => {
+    if (editing || !restoreFocus.current) return
+    restoreFocus.current = false
+    triggerRef.current?.focus()
+  }, [editing])
+
+  const open = () => {
+    setDraft(url ?? '')
+    setError(false)
+    setEditing(true)
+  }
+  const close = () => {
+    restoreFocus.current = true
+    setEditing(false)
+  }
 
   if (!editing) {
     return url ? (
@@ -25,29 +44,13 @@ export function ProofField({ code, what }: { code: string; what: string }) {
           {display(url)}
           <Icon name="external" size={14} label="opens in a new tab" />
         </a>
-        <Button
-          variant="quiet"
-          className={styles.small}
-          onClick={() => {
-            setDraft(url)
-            setError(false)
-            setEditing(true)
-          }}
-        >
+        <Button variant="quiet" ref={triggerRef} onClick={open}>
           Edit<span className="visually-hidden"> proof link for {code}</span>
         </Button>
       </p>
     ) : (
       <p className={styles.proof}>
-        <Button
-          variant="quiet"
-          className={styles.small}
-          onClick={() => {
-            setDraft('')
-            setError(false)
-            setEditing(true)
-          }}
-        >
+        <Button variant="quiet" ref={triggerRef} onClick={open}>
           Add proof link<span className="visually-hidden"> for {code}</span>
         </Button>
         <span className={styles.hint}>{what}</span>
@@ -59,9 +62,15 @@ export function ProofField({ code, what }: { code: string; what: string }) {
     <form
       noValidate
       className={styles.form}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          e.stopPropagation()
+          close()
+        }
+      }}
       onSubmit={(e) => {
         e.preventDefault()
-        if (setProof(code, draft)) setEditing(false)
+        if (setProof(code, draft)) close()
         else setError(true)
       }}
     >
@@ -74,7 +83,7 @@ export function ProofField({ code, what }: { code: string; what: string }) {
           type="url"
           inputMode="url"
           className={styles.input}
-          placeholder="https://github.com/you/repo/commit/…"
+          placeholder="github.com/you/repo/commit/…"
           value={draft}
           onChange={(e) => {
             setDraft(e.target.value)
@@ -87,13 +96,14 @@ export function ProofField({ code, what }: { code: string; what: string }) {
         <Button variant="ghost" type="submit">
           Save
         </Button>
-        <Button variant="quiet" onClick={() => setEditing(false)}>
+        <Button variant="quiet" onClick={close}>
           Cancel
         </Button>
       </div>
       {error && (
         <p id={errorId} className={styles.error}>
-          That is not a web link. Paste the address of a commit, repository, or write-up, or leave it empty to remove the proof.
+          That is not a web link. Paste the address of a commit, repository, or write-up, or leave it empty to
+          remove the proof.
         </p>
       )}
     </form>

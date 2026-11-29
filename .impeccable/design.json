@@ -489,7 +489,7 @@
       "Don't round corners or wrap content in shadowed cards.",
       "Don't use blue for decoration, status colour, or emphasis that is not an action or a sign-off.",
       "Don't use the highlighter on buttons, links-as-actions, or statuses.",
-      "Don't set prose, titles, or buttons in Red Hat Mono.",
+      "Don't set prose, titles, or action buttons in Red Hat Mono. A code or stamp that is itself clickable (a matched code that jumps to its row, the Not saved stamp) stays mono.",
       "Don't reorder, hide, or animate rows away when a filter or layer is selected.",
       "Don't put small uppercase kickers above headings; codes sit beside titles as stamps.",
       "Don't add shadows to anything in the page flow; the pop shadow is for the floating menu only."
