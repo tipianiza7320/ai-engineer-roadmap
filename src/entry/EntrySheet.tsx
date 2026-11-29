@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { factsForMilestone, gateByCode, milestoneByNum } from '../content'
 import type { Milestone } from '../content/types'
 import { milestoneKey, signOff, undoSignOff } from '../progress/store'
-import { sortFacts } from '../progress/selectors'
+import { gateStatus, sortFacts } from '../progress/selectors'
 import { useShortcutsOn } from '../prefs'
 import { useProgress } from '../progress/useProgress'
 import { Button } from '../ui/Button'
@@ -19,6 +19,7 @@ import { useSignFeedback } from './useSignFeedback'
 import styles from './Sheet.module.css'
 
 const entryPath = (m: Milestone) => `/m/${m.code.slice(1)}`
+const gatePath = (code: string) => `/g/${code.slice(1)}`
 
 /** Link text whose last word and external glyph never separate when the title wraps. */
 function ExternalText({ text }: { text: string }) {
@@ -47,14 +48,19 @@ export function EntrySheet({
 }) {
   const p = useProgress()
   const keysOn = useShortcutsOn()
-  const [resultEnd, resultHidden] = useOutOfView<HTMLSpanElement>()
   const key = milestoneKey(m.num)
   const done = p.milestones.includes(m.num)
+  const [actionEnd, actionHidden] = useOutOfView<HTMLSpanElement>(`${key}:${done}`)
   const signedOn = p.signoffs[key]
   const fresh = p.lastSigned === key
   const gate = m.gate ? gateByCode(m.gate) : undefined
   const next = milestoneByNum(m.num + 1)
   const prev = milestoneByNum(m.num - 1)
+  // The reading order runs M01..M05, G1, M06..: a gate sits after its last milestone.
+  const lastOfGate = !!gate && gate.milestones[gate.milestones.length - 1] === m.num
+  const prevGate = prev?.gate && prev.gate !== m.gate ? gateByCode(prev.gate) : undefined
+  // This sign-off completed the gate: the payoff comes before the next milestone.
+  const gateReady = !!gate && done && gateStatus(gate, p) === 'ready'
   const ownFacts = sortFacts(factsForMilestone(m.num))
   const fb = useSignFeedback(key, done, signedOn, 'signed off', 'sign-off undone')
 
@@ -68,15 +74,15 @@ export function EntrySheet({
     undoSignOff(m.num)
   }
   useEntryKeys({
-    prev: prev && entryPath(prev),
-    next: next && entryPath(next),
+    prev: prevGate ? gatePath(prevGate.code) : prev && entryPath(prev),
+    next: lastOfGate && gate ? gatePath(gate.code) : next && entryPath(next),
     onSign: done ? undefined : sign,
   })
 
   return (
     <div className={styles.layout}>
       <article className={styles.sheet} aria-labelledby={`title-${m.code}`}>
-        <div className={styles.page} data-pinned={resultHidden}>
+        <div className={styles.page} data-pinned={actionHidden}>
         <header className={styles.head}>
           <h1 id={`title-${m.code}`} className={styles.h1}>
             <Stamp variant={done ? 'signoff' : 'code'} title={done ? `Signed off ${signedOn ?? ''}`.trim() : undefined}>
@@ -154,10 +160,16 @@ export function EntrySheet({
                 </div>
                 <ProofField code={key} what="A commit, repository, or write-up that shows the procedure's output." />
                 <div className={styles.actions}>
-                  {next && (
-                    <Link to={entryPath(next)} className={styles.nextLink}>
-                      Next: {next.code} {next.title} <Icon name="arrowRight" size={14} />
+                  {gateReady && gate ? (
+                    <Link to={gatePath(gate.code)} className={styles.nextLink}>
+                      Next: ship {gate.code} {gate.title} <Icon name="arrowRight" size={14} />
                     </Link>
+                  ) : (
+                    next && (
+                      <Link to={entryPath(next)} className={styles.nextLink}>
+                        Next: {next.code} {next.title} <Icon name="arrowRight" size={14} />
+                      </Link>
+                    )
                   )}
                   {!fresh && <UndoSignOff key={key} kind="sign-off" fresh={false} date={signedOn} onUndo={undo} />}
                 </div>
@@ -174,10 +186,10 @@ export function EntrySheet({
                       or press <kbd>s</kbd>
                     </span>
                   )}
+                  <span ref={actionEnd} aria-hidden="true" />
                 </div>
               </>
             )}
-            <span ref={resultEnd} aria-hidden="true" />
             <p role="status" className="visually-hidden">
               {fb.message}
             </p>
@@ -201,10 +213,16 @@ export function EntrySheet({
                 <Stamp variant="signoff" fresh={fresh}>
                   <Icon name="check" size={14} /> {signedOn ? signedOn.slice(5) : 'Signed'}
                 </Stamp>
-                {next && (
-                  <Link to={entryPath(next)} className={styles.nextLink}>
-                    Next: {next.code} <Icon name="arrowRight" size={14} />
+                {gateReady && gate ? (
+                  <Link to={gatePath(gate.code)} className={styles.nextLink}>
+                    Next: ship {gate.code} <Icon name="arrowRight" size={14} />
                   </Link>
+                ) : (
+                  next && (
+                    <Link to={entryPath(next)} className={styles.nextLink}>
+                      Next: {next.code} <Icon name="arrowRight" size={14} />
+                    </Link>
+                  )
                 )}
               </span>
               {fresh && (

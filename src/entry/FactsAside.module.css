@@ -76,7 +76,7 @@
   border-top: 1px solid var(--rule);
 }
 
-@media (max-width: 87.4375em) {
+@media (max-width: 95.5em) {
   .side {
     display: none;
   }
@@ -107,7 +107,7 @@
   display: none;
 }
 
-@media (max-width: 87.4375em) {
+@media (max-width: 95.5em) {
   .alerts {
     display: flex;
     flex-wrap: wrap;

@@ -86,7 +86,9 @@ a.gate:hover .gateName {
 
 .row {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
+  /* The stamp column is reserved on every row, so signing off never re-wraps a title or moves a row. */
+  grid-template-columns: 40px minmax(0, 1fr) 46px;
+  justify-items: start;
   column-gap: var(--u);
   align-items: center;
   min-height: 32px;
@@ -176,4 +178,9 @@ a.gate:hover .gateName {
   .row {
     min-height: 44px;
   }
+}
+
+.signedStamp,
+.nowLabel {
+  justify-self: end;
 }

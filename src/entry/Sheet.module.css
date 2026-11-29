@@ -191,7 +191,7 @@
 }
 
 /* Laptop widths: a little less inner margin, so the text column stays wide. */
-@media (min-width: 87.5em) and (max-width: 99.9375em) {
+@media (min-width: 95.5625em) and (max-width: 99.9375em) {
   .page {
     --sheet-px: 40px;
     --sheet-pb: 40px;
@@ -199,8 +199,9 @@
   }
 }
 
-/* Below 1400px the facts column would squeeze the sheet, so it moves inline under Result. */
-@media (max-width: 87.4375em) {
+/* Below 1529px the sheet and the docked facts column cannot both fit at full width,
+   so the facts move inline under Result and the sheet is centred in its column. */
+@media (max-width: 95.5em) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -215,6 +216,7 @@
     --sheet-px: var(--u4);
     --sheet-pb: var(--u4);
     max-width: 856px;
+    margin-inline: auto;
     padding-top: var(--u4);
   }
 }
@@ -250,9 +252,10 @@
 }
 
 /* The sticky action bar keeps the primary action in the first viewport.
-   - Below 1400px the entry is one long column: the bar replaces the Result button.
-   - Wider: the Result button stays, and the bar appears only while that button is
-     scrolled out of view (data-pinned, set by an IntersectionObserver). */
+   - Below 1529px the entry is one long column: the bar replaces the Result button.
+   - Wider: the Result button stays, and the bar appears only while the unsigned
+     button is scrolled out of view (data-pinned, set by an IntersectionObserver).
+     A signed entry never pins it there. */
 .stickyAction {
   position: sticky;
   bottom: 0;
@@ -287,7 +290,7 @@
   display: flex;
 }
 
-@media (max-width: 87.4375em) {
+@media (max-width: 95.5em) {
   .resultAction {
     display: none;
   }
@@ -394,4 +397,14 @@
     display: inline-block;
     padding-block: 11px;
   }
+}
+
+/* Leave room for the sticky action bar when scrolled into view. */
+.confirmRemove {
+  scroll-margin-block: calc(var(--topbar-h) + var(--u2)) 96px;
+}
+
+/* When the Result section is scrolled into view after a sign-off, clear the top bar and leave air below. */
+.sec {
+  scroll-margin-block: calc(var(--topbar-h) + var(--u2)) var(--u4);
 }

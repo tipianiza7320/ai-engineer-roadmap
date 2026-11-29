@@ -95,13 +95,14 @@ export function IndexRail({ onNavigate }: { onNavigate?: () => void }) {
         >
           <span className={styles.code}>{m.code}</span>
           <span className={styles.title}>{m.short}</span>
+          {isMarked && <span className="visually-hidden">, marked</span>}
           {done ? (
             <span
               className={`${styles.signedStamp} ${p.lastSigned === key ? styles.fresh : ''}`}
               title={p.signoffs[key] ? `Signed off ${p.signoffs[key]}` : 'Signed off, date not recorded'}
             >
               <span className="visually-hidden">Signed off </span>
-              {p.signoffs[key] ? p.signoffs[key].slice(5) : 'done'}
+              {p.signoffs[key] ? p.signoffs[key].slice(5) : 'SIGNED'}
             </span>
           ) : m.num === currentNum ? (
             <span className={styles.nowLabel}>Now</span>

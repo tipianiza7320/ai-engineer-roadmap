@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { facts, gates, milestoneByNum } from '../content'
+import { facts, milestoneByNum } from '../content'
 import type { Gate } from '../content/types'
 import { gateKey, shipGate, unshipGate } from '../progress/store'
 import { GATE_STATUS_LABEL, gateStatus, sortFacts } from '../progress/selectors'
@@ -17,22 +17,23 @@ import { useOutOfView } from './useOutOfView'
 import { useSignFeedback } from './useSignFeedback'
 import styles from './Sheet.module.css'
 
-const gatePath = (g: Gate) => `/g/${g.code.slice(1)}`
 
 /** A portfolio gate as an entry: its milestones, stack, deliverable, and the ship action. */
 export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?: () => void; note?: ReactNode }) {
   const p = useProgress()
   const keysOn = useShortcutsOn()
-  const [resultEnd, resultHidden] = useOutOfView<HTMLSpanElement>()
   const status = gateStatus(g, p)
   const shipped = status === 'shipped'
+  const [actionEnd, actionHidden] = useOutOfView<HTMLSpanElement>(`${g.code}:${shipped}`)
   const key = gateKey(g.legacyId)
   const fresh = p.lastSigned === key
   const open = g.milestones.filter((n) => !p.milestones.includes(n))
   const related = sortFacts(facts.filter((f) => f.affects.some((n) => g.milestones.includes(n))))
-  const i = gates.indexOf(g)
-  const prev = gates[i - 1]
-  const next = gates[i + 1]
+  // Reading order: a gate sits between its last milestone and the next gate's first.
+  const lastNum = g.milestones[g.milestones.length - 1]
+  const prevM = milestoneByNum(lastNum)
+  const nextM = milestoneByNum(lastNum + 1)
+  const entryPath = (code: string) => `/m/${code.slice(1)}`
   // Word joiners keep "M06–M08" on one line.
   const range = `${milestoneByNum(g.milestones[0])?.code}⁠–⁠${milestoneByNum(g.milestones[g.milestones.length - 1])?.code}`
   const fb = useSignFeedback(key, shipped, p.signoffs[key], 'shipped', 'marked not shipped')
@@ -48,15 +49,15 @@ export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?
   }
   // The "s" key only ships a gate whose milestones are all signed off; shipping early stays a deliberate click.
   useEntryKeys({
-    prev: prev && gatePath(prev),
-    next: next && gatePath(next),
+    prev: prevM && entryPath(prevM.code),
+    next: nextM && entryPath(nextM.code),
     onSign: !shipped && open.length === 0 ? ship : undefined,
   })
 
   return (
     <div className={styles.layout}>
       <article className={styles.sheet} aria-labelledby={`title-${g.code}`}>
-        <div className={styles.page} data-pinned={resultHidden}>
+        <div className={styles.page} data-pinned={actionHidden}>
         <header className={styles.head}>
           <h1 id={`title-${g.code}`} className={styles.h1}>
             <Stamp variant={shipped ? 'signoff' : 'code'}>{g.code}</Stamp>
@@ -148,6 +149,7 @@ export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?
                   >
                     <Icon name="check" /> Ship {g.code}
                   </Button>
+                  <span ref={actionEnd} aria-hidden="true" />
                   {keysOn && open.length === 0 && (
                     <span className={styles.keyHint}>
                       or press <kbd>s</kbd>
@@ -156,7 +158,6 @@ export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?
                 </div>
               </>
             )}
-            <span ref={resultEnd} aria-hidden="true" />
             <p role="status" className="visually-hidden">
               {fb.message}
             </p>

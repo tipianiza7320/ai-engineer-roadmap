@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '../ui/Button'
 import styles from './Sheet.module.css'
 
@@ -36,6 +36,11 @@ export function UndoSignOff({
 }) {
   const [confirming, setConfirming] = useState(false)
   const copy = COPY[kind]
+  const box = useRef<HTMLDivElement>(null)
+  // The confirmation can open below the fold or under the sticky bar: bring it into view.
+  useEffect(() => {
+    if (confirming) box.current?.scrollIntoView?.({ block: 'nearest' })
+  }, [confirming])
 
   if (fresh)
     return (
@@ -52,7 +57,7 @@ export function UndoSignOff({
     )
 
   return (
-    <div className={styles.confirmRemove} role="group" aria-label={copy.confirm}>
+    <div ref={box} className={styles.confirmRemove} role="group" aria-label={copy.confirm}>
       <p>{copy.ask(date)}</p>
       <div className={styles.actions}>
         <Button variant="quiet" className={styles.danger} onClick={onUndo}>

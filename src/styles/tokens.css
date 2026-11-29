@@ -49,4 +49,5 @@
 }
 
 /* Breakpoints are written in em (16px = 1em) so the layout follows the reader's text size:
-   48em = 768px, 64em = 1024px, 75em = 1200px, 82.5em = 1320px, 95.5625em = 1529px, 100em = 1600px. */
+   48em = 768px, 64em = 1024px, 75em = 1200px (Architecture stacks), 82.5em = 1320px,
+   95.5625em = 1529px (the facts column docks beside the sheet), 100em = 1600px. */

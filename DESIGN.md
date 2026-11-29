@@ -251,15 +251,15 @@ The built red (#b3261e) is darker than the direction contract's #C2362B, and amb
 
 An 8px module (8, 16, 24, 32, 48). On desktop the shell is a sticky 56px top bar over a three-column body: the 288px Index rail (sticky, own scroll, 1px rule on its right), the entry sheet (856px wide at most, which leaves a 760px text column), and the 336px dated-facts column docked directly beside it (1px rule on its left). Sheet plus facts is 1240px; any width beyond that stays plain pad, closed by a 1px rule. Non-entry pages use a single column of the same 1240px outer width with 32px top and 48px side padding, so every page ends on the same line.
 
-The entry area is the pad with its 24px grid (1px pad-grid lines) and one grid cell (24px) of margin. On it sits one sheet: sheet colour, a 1px sheet-edge border, and inner padding of 40px top and 48px sides and bottom (32px and 40px from 1400px to 1599px; 32px all round under 1400px; 24px by 16px with no border or grid on phones). Nothing in the sheet touches its edge or the grid. Entry sections are a 120px label column plus content, separated by 1px rules with 24px vertical padding.
+The entry area is the pad with its 24px grid (1px pad-grid lines) and one grid cell (24px) of margin. On it sits one sheet: sheet colour, a 1px sheet-edge border, and inner padding of 40px top and 48px sides and bottom (32px and 40px from 1529px to 1599px; 32px all round under 1529px; 24px by 16px with no border or grid on phones). Nothing in the sheet touches its edge or the grid. Entry sections are a 120px label column plus content, separated by 1px rules with 24px vertical padding.
 
 Responsive steps, as built:
 Breakpoints are written in em (1em = 16px), so the layout follows the reader's text size: at doubled text the app steps down to the next narrower layout and never clips. Buttons, material links, search and selects are at least 44px tall on touch widths.
 
 - **Under 1320px:** the tally drops its progress cells and shortens "Gates shipped" to "Gates", and top-bar gaps tighten to 16px, so all six view links fit in the 56px bar down to 1024px.
-- **Under 1400px:** the dated-facts column moves inline below Result (docked, it would squeeze the sheet's text column); the sheet pads 32px and keeps its 856px cap; the Result button gives way to the sticky action bar.
-- **Under 1200px:** the architecture view stacks, and choosing a layer scrolls its detail into view and focuses it; the Result button gives way to the sticky action bar.
-- **At 1400px and wider** the Result button stays in the sheet, and the sticky action bar appears only while that button is scrolled out of view, so the first viewport always holds the primary action whatever the screen height.
+- **Under 1529px:** the sheet and the docked facts column cannot both fit at full width, so the dated facts move inline below Result and the sheet (still 856px, 32px padding) is centred in its column on the gridded pad; the Result button gives way to the sticky action bar.
+- **Under 1200px:** the architecture view stacks, and choosing a layer scrolls its detail into view and focuses it.
+- **At 1529px and wider** the Result button stays in the sheet, and the sticky action bar appears only while the unsigned sign-off button is scrolled out of view, so the first viewport always holds the primary action whatever the screen height. A signed entry never pins the bar there, so it cannot cover the proof field or a confirmation.
 - **Under 1024px:** the Index rail becomes a left drawer (up to 340px, ink right edge, scrim backdrop) opened from a 40px square button; the top bar wraps into brand, tally, and a 44px scrolling view row whose trailing edge fades while more links are hidden. Touch targets (menu button, rail rows, segmented buttons, proof buttons) grow to 44px.
 - **Under 768px:** the top bar stops being sticky so it scrolls away; the pad grid is dropped; titles go to 24px; sections stack their label above content; Index table rows become a three-column grid.
 - **Under 420px:** the tally's progress cells are hidden; the counts stay.
@@ -307,7 +307,7 @@ The signature component. Inline mono label, uppercase, 12px, 600, 1.5px border i
 - **Plain:** borderless, no inline padding, for neutral statuses such as Free.
 
 ### Index Rail Row
-A fixed three-column row (40px code, title, stamp column) at 32px minimum height, 13px text, 24px side padding, grouped under gate headers separated by 1px rules.
+A fixed three-column row (40px code, title, and a 46px stamp column that is reserved on every row, so a sign-off never re-wraps a title or moves a row) at 32px minimum height, 13px text, 24px side padding, grouped under gate headers separated by 1px rules.
 - **Default:** mono ink-2 code, ink title. Hover fills with sheet.
 - **Now:** sheet fill, bold, with a mono "NOW" label.
 - **Active (the page you are on):** a 1.5px ink outline inset on the row, sheet fill.
@@ -319,9 +319,9 @@ A fixed three-column row (40px code, title, stamp column) at 32px minimum height
 ### Entry Sheet
 The lab entry. Header: code stamp plus 34px title, the gate meter, optional meta lines (free certificate; on Today, "Your last sign-off: M05 on 2026-11-14 (15 days ago)."), and a 16px lede. Then labelled sections, each a 120px label column and content above a 1px rule: Topics, Materials (link with external glyph on the left, mono tag right-aligned, amber cost note below; the first of several carries a 1px ink "START HERE" mono mark on its own line), Procedure (16px, 64ch), and Result (note, then either the primary sign-off button with a quiet "or press s" hint, or the blue signed stamp, the proof field, the next link, and the undo control). Dated facts sit after Result when inline.
 
-Undo is one click only while the sign-off is fresh: a 40px quiet "Undo sign-off" on the same row as the signed stamp, so it is in view the moment the stamp lands. Once it is part of the record it becomes a smaller 32px quiet "Remove sign-off…" that opens a pad-filled, ink-framed confirmation in place ("Remove the sign-off from 2026-11-14? …") with a red-outlined "Remove sign-off" and a focused "Keep it". Gates use the same control ("Undo shipped", "Mark not shipped…"). The ship action is labelled "Ship G2" everywhere.
+Undo is one click only while the sign-off is fresh: a 40px quiet "Undo sign-off" on the same row as the signed stamp, so it is in view the moment the stamp lands. Once it is part of the record it becomes a smaller 32px quiet "Remove sign-off…" that opens a pad-filled, ink-framed confirmation in place ("Remove the sign-off from 2026-11-14? …") with a red-outlined "Remove sign-off" and a focused "Keep it". Gates use the same control ("Undo shipped", "Mark not shipped…"). The ship action is labelled "Ship G2" everywhere. When a sign-off completes its gate, the next link becomes "Next: ship G2 …" in the Result section and in the bar. The j and k keys follow the reading order M01 to M05, G1, M06 and so on.
 
-Under 1400px the dated facts sit below Result, so an entry or gate with anything retired, retiring or paywalled shows a stamp row under its lede ("API-02 · RETIRED 2026-08-26") with a "See dated facts" jump.
+Under 1529px the dated facts sit below Result, so an entry or gate with anything retired, retiring or paywalled shows a stamp row under its lede ("API-02 · RETIRED 2026-08-26") with a "See dated facts" jump.
 
 After a sign-off or ship, focus moves to the new stamp (or to the sticky bar when it is showing) and a visually hidden status line announces it ("M06 signed off 2026-11-29."). Undo returns focus to the sign-off button. Keys: j and k open the next and previous entry (or gate), s signs off (or ships) the open one, and / jumps to the Index search from anywhere.
 
@@ -345,7 +345,7 @@ Under 1024px the Index opens from a 40px square drawer button (44px on touch wid
 Search and select are 40px, sheet-filled, with a 1px ink border and square corners. The search field shares its border with a square icon cell. Checkboxes use ink as the accent colour. Focus uses the global blue outline (offset 0 on the search field).
 
 ### Sticky Action Bar
-Under 1400px wide the Result button is replaced by a bar pinned to the bottom of the sheet (entries and gates): sheet fill, a 1px ink top border, 12px padding by the sheet's side padding plus the safe-area inset. Before sign-off: a mono 12px note on the left ("M01 · 5 free resources", or "G2 · 2 of 3 signed off") and the sign-off or ship button on the right. After: the blue signed stamp with the month-day and a "Next: M07 →" link, plus a quiet Undo while the sign-off is fresh. It is the focus target after signing at these widths. At 1400px and wider the same bar appears only while the Result button is out of view.
+Under 1529px wide the Result button is replaced by a bar pinned to the bottom of the sheet (entries and gates): sheet fill, a 1px ink top border, 12px padding by the sheet's side padding plus the safe-area inset. Before sign-off: a mono 12px note on the left ("M01 · 5 free resources", or "G2 · 2 of 3 signed off") and the sign-off or ship button on the right. After: the blue signed stamp with the month-day and a "Next: M07 →" link, plus a quiet Undo while the sign-off is fresh. It is the focus target after signing at these widths. At 1529px and wider the same bar appears only while the unsigned sign-off button is out of view. A newly opened proof editor or remove confirmation scrolls itself clear of the bar.
 
 ### Gate Meter
 One line under an entry title: "Counts toward gate G2 Hardened Open-Weights App …" (the gate link in ink, weight 600), then one 7x12px cell per milestone of that gate (pad-rule when open, blue when signed, a 1.5px inset ink outline for the entry you are on) and a mono uppercase count ("1 OF 3 SIGNED OFF", or "READY TO SHIP" / "SHIPPED").

@@ -59,6 +59,16 @@ describe('Today', () => {
     expect(JSON.parse(localStorage.getItem(KEY_MILESTONES)!)).toEqual([3])
   })
 
+  it('hands over to the gate when a sign-off completes it', async () => {
+    localStorage.setItem(KEY_MILESTONES, JSON.stringify([1, 2, 3, 4]))
+    __reloadForTests()
+    const user = userEvent.setup()
+    renderAt('/m/05')
+    await user.click((await screen.findAllByRole('button', { name: /Sign off M05/ }))[0])
+    expect(screen.getAllByRole('link', { name: /Next: ship G1/ }).length).toBeGreaterThan(0)
+    expect(screen.queryByRole('link', { name: /Next: M06/ })).not.toBeInTheDocument()
+  })
+
   it('asks before removing a sign-off that is already part of the record', async () => {
     localStorage.setItem(KEY_MILESTONES, JSON.stringify([3]))
     __reloadForTests()

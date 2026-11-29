@@ -1,10 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 
+/** Below this width the sticky action bar always replaces the Result button (see Sheet.module.css). */
+const BAR_ONLY = '(max-width: 95.5em)'
+
 /**
  * After a sign-off (or ship) and its undo, the button the owner pressed unmounts.
  * This keeps the moment legible: focus lands on the new state, and a live region
- * says what happened. On phones the sticky bar is the target, since the Result
- * section is usually scrolled out of view.
+ * says what happened.
+ * - Narrow layouts: the sticky bar stays and becomes the confirmation, so it takes focus.
+ * - Wide layouts: the bar (if it was pinned) goes away once signed, so the Result
+ *   section is scrolled into view and its stamp takes focus; stamp, undo, proof and
+ *   next arrive together.
  */
 export function useSignFeedback(code: string, done: boolean, date: string | undefined, doneVerb: string, undoneText: string) {
   const stampRef = useRef<HTMLParagraphElement>(null)
@@ -17,14 +23,20 @@ export function useSignFeedback(code: string, done: boolean, date: string | unde
     const i = intent.current
     if (!i) return
     intent.current = null
-    const sticky = stickyRef.current
-    const phone = !!sticky && getComputedStyle(sticky).display !== 'none'
+    const barOnly = typeof matchMedia === 'function' && matchMedia(BAR_ONLY).matches
+    const reveal = (el: HTMLElement | null | undefined) => {
+      if (!el) return
+      el.closest('section')?.scrollIntoView?.({ block: 'nearest' })
+      el.focus({ preventScroll: true })
+    }
     if (i === 'sign' && done) {
       setMessage({ code, text: `${code} ${doneVerb}${date ? ` ${date}` : ''}.` })
-      ;(phone ? sticky : stampRef.current)?.focus({ preventScroll: phone })
+      if (barOnly) stickyRef.current?.focus({ preventScroll: true })
+      else reveal(stampRef.current)
     } else if (i === 'undo' && !done) {
       setMessage({ code, text: `${code} ${undoneText}.` })
-      ;(phone ? sticky?.querySelector('button') : actionRef.current)?.focus({ preventScroll: phone })
+      if (barOnly) stickyRef.current?.querySelector('button')?.focus({ preventScroll: true })
+      else reveal(actionRef.current)
     }
   }, [done, code, date, doneVerb, undoneText])
 

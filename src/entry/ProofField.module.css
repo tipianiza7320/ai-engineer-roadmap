@@ -79,3 +79,8 @@
     min-height: 44px;
   }
 }
+
+/* Leave room for the sticky action bar when scrolled into view. */
+.form {
+  scroll-margin-block: calc(var(--topbar-h) + var(--u2)) 96px;
+}

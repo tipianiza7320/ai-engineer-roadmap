@@ -18,6 +18,12 @@ export function ProofField({ code, what }: { code: string; what: string }) {
   const [error, setError] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const restoreFocus = useRef(false)
+  const formRef = useRef<HTMLFormElement>(null)
+
+  // The editor and its error can open under the sticky bar: bring the whole form into view.
+  useEffect(() => {
+    if (editing) formRef.current?.scrollIntoView?.({ block: 'nearest' })
+  }, [editing, error])
 
   // Closing the editor (save, cancel, Esc) hands focus back to the button that opened it.
   useEffect(() => {
@@ -60,6 +66,7 @@ export function ProofField({ code, what }: { code: string; what: string }) {
 
   return (
     <form
+      ref={formRef}
       noValidate
       className={styles.form}
       onKeyDown={(e) => {

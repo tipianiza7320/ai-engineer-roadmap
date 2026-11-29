@@ -45,6 +45,14 @@ export function Shell() {
   // Close the phone drawer on navigation, and move focus to the page.
   useEffect(() => {
     drawer.current?.close()
+    // Narrow screens scroll the view row: keep the current view's tab in sight.
+    // Tab widths change when the web font arrives, so do it again then.
+    const showCurrentTab = () =>
+      document
+        .querySelector('nav[aria-label="Views"] [aria-current="page"]')
+        ?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' })
+    showCurrentTab()
+    void document.fonts?.ready.then(showCurrentTab)
     // On first load leave focus at the top of the document, so Tab reaches the skip link and the nav first.
     if (firstLoad.current) {
       firstLoad.current = false
