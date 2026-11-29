@@ -1,0 +1,47 @@
+/* The Lab Notebook: design tokens. The only file allowed to hold raw colour values.
+   Source of truth: the direction contract in .impeccable/surfaces/. */
+:root {
+  /* Palette */
+  --pad: #edf1e4;        /* computation-pad ground */
+  --sheet: #f8faf3;      /* entry sheet */
+  --ink: #1f2a24;        /* green-black ink */
+  --ink-2: #4a574d;      /* secondary ink (≥ 6:1 on --sheet) */
+  --ink-3: #66736a;      /* tertiary ink: dimmed rows, captions (≥ 4.5:1 on --pad) */
+  --rule: #c9d6be;       /* 1px rules */
+  --grid: #dde6d3;       /* visible pad grid (entry sheet only) */
+  --blue: #1f4fb8;       /* blue ink: actions and the owner's sign-offs only */
+  --blue-deep: #173d8f;
+  --blue-wash: #e3e9f6;
+  --highlight: #ece6a6;  /* highlighter: marked rows (layer selection), never an action */
+  --red: #b3261e;        /* retired */
+  --amber: #8a5a00;      /* upcoming / caution (text-safe amber) */
+  --amber-line: #b7791f;
+
+  /* Type */
+  --font-sans: 'Public Sans', system-ui, sans-serif;
+  --font-mono: 'Red Hat Mono', ui-monospace, monospace;
+  --t-12: 0.75rem;
+  --t-13: 0.8125rem;
+  --t-15: 0.9375rem;
+  --t-16: 1rem;
+  --t-20: 1.25rem;
+  --t-24: 1.5rem;
+  --t-34: 2.125rem;
+
+  /* Module */
+  --u: 8px;
+  --u2: 16px;
+  --u3: 24px;
+  --u4: 32px;
+  --u6: 48px;
+
+  --topbar-h: 56px;
+  --rail-w: 288px;
+  --facts-w: 336px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Depth */
+  --shadow-pop: 0 12px 32px -12px rgb(31 42 36 / 0.35);
+  --scrim: rgb(31 42 36 / 0.4);
+}

@@ -1,0 +1,87 @@
+.list {
+  display: grid;
+  gap: var(--u6);
+  margin-top: var(--u4);
+}
+
+.card {
+  max-width: 880px;
+}
+
+.caption {
+  margin-top: var(--u2);
+  max-width: 72ch;
+  color: var(--ink-2);
+}
+
+.bars {
+  width: 100%;
+  margin-top: var(--u3);
+  border-collapse: collapse;
+}
+
+.bars th {
+  width: 36%;
+  padding: 10px var(--u2) 10px 0;
+  text-align: left;
+  font-size: var(--t-13);
+  font-weight: 600;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--rule);
+}
+
+.bars td {
+  display: flex;
+  align-items: center;
+  gap: var(--u2);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.track {
+  flex: 1;
+  height: 16px;
+  background: var(--pad);
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: width 240ms var(--ease-out);
+}
+
+.value {
+  flex: none;
+  width: 72px;
+  text-align: right;
+  font: 600 var(--t-13) / 1 var(--font-mono);
+}
+
+.takeaway {
+  margin-top: var(--u2);
+  max-width: 72ch;
+  font-weight: 600;
+}
+
+.provenance {
+  display: flex;
+  align-items: center;
+  gap: var(--u2);
+  margin-top: var(--u2);
+  font-size: var(--t-13);
+}
+
+@media (max-width: 767px) {
+  .bars tr {
+    display: grid;
+    border-bottom: 1px solid var(--rule);
+    padding: var(--u) 0;
+  }
+  .bars th,
+  .bars td {
+    width: auto;
+    border: 0;
+    padding: 2px 0;
+  }
+}

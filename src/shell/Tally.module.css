@@ -1,0 +1,125 @@
+.tally {
+  display: flex;
+  align-items: center;
+  gap: var(--u3);
+  font-size: var(--t-13);
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.count b {
+  font: 600 var(--t-15) / 1 var(--font-mono);
+}
+
+.cells {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 6px;
+}
+
+.cells i {
+  width: 7px;
+  height: 12px;
+  background: var(--rule);
+}
+
+.cells i.on {
+  background: var(--blue);
+}
+
+.menuBtn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.menuBtn:hover {
+  background: var(--pad);
+}
+
+.menu {
+  inset: auto;
+  position-area: block-end span-inline-start;
+  margin: 6px 0 0;
+  width: min(360px, calc(100vw - 32px));
+  padding: var(--u3);
+  border: 1px solid var(--ink);
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+}
+
+/* Fallback when anchor positioning is unavailable. */
+@supports not (position-area: block-end) {
+  .menu {
+    position: fixed;
+    top: calc(var(--topbar-h) + 4px);
+    right: 16px;
+    left: auto;
+  }
+}
+
+.menuTitle {
+  font: 700 var(--t-16) / 1.3 var(--font-sans);
+}
+
+.menuNote {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+.menuActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u);
+  margin-top: var(--u2);
+}
+
+.reset {
+  margin-top: var(--u2);
+  padding-top: var(--u2);
+  border-top: 1px solid var(--rule);
+}
+
+.danger {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.status:empty {
+  display: none;
+}
+
+.status {
+  margin-top: var(--u2);
+  font-weight: 600;
+}
+
+/* Narrow screens: the tally gets its own full-width row with its labels kept. */
+@media (max-width: 1023px) {
+  .tally {
+    order: 2;
+    flex-basis: 100%;
+    gap: var(--u2);
+    padding: 6px 0;
+  }
+  .menuBtn {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .cells {
+    display: none;
+  }
+}

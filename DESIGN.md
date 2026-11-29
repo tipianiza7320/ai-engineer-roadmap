@@ -1,0 +1,346 @@
+---
+name: AI Engineer Roadmap 2026
+description: A personal lab notebook for a zero-dollar, dated, proof-over-study AI engineering path.
+colors:
+  pad: "#edf1e4"
+  sheet: "#f8faf3"
+  ink: "#1f2a24"
+  ink-2: "#4a574d"
+  ink-3: "#66736a"
+  rule: "#c9d6be"
+  grid: "#dde6d3"
+  blue: "#1f4fb8"
+  blue-deep: "#173d8f"
+  blue-wash: "#e3e9f6"
+  highlight: "#ece6a6"
+  red: "#b3261e"
+  amber: "#8a5a00"
+  amber-line: "#b7791f"
+  scrim: "rgb(31 42 36 / 0.4)"
+typography:
+  display:
+    fontFamily: "Public Sans, system-ui, sans-serif"
+    fontSize: "2.125rem"
+    fontWeight: 800
+    lineHeight: 1.15
+    letterSpacing: "-0.02em"
+  headline:
+    fontFamily: "Public Sans, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  title:
+    fontFamily: "Public Sans, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "-0.01em"
+  body-lg:
+    fontFamily: "Public Sans, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  body:
+    fontFamily: "Public Sans, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.55
+    fontFeature: "tnum"
+  small:
+    fontFamily: "Public Sans, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.35
+  label:
+    fontFamily: "Public Sans, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 700
+    lineHeight: 1.4
+    letterSpacing: "0.08em"
+  stamp:
+    fontFamily: "Red Hat Mono, ui-monospace, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "0.04em"
+  code:
+    fontFamily: "Red Hat Mono, ui-monospace, monospace"
+    fontSize: "0.8125rem"
+    fontWeight: 500
+    lineHeight: 1.4
+rounded:
+  none: "0px"
+spacing:
+  u: "8px"
+  u2: "16px"
+  u3: "24px"
+  u4: "32px"
+  u6: "48px"
+  topbar-h: "56px"
+  rail-w: "288px"
+  facts-w: "336px"
+components:
+  button-primary:
+    backgroundColor: "{colors.blue}"
+    textColor: "{colors.sheet}"
+    rounded: "{rounded.none}"
+    padding: "0 16px"
+    height: "40px"
+  button-primary-hover:
+    backgroundColor: "{colors.blue-deep}"
+    textColor: "{colors.sheet}"
+  button-ghost:
+    backgroundColor: "transparent"
+    textColor: "{colors.blue}"
+    rounded: "{rounded.none}"
+    padding: "0 16px"
+    height: "40px"
+  button-ghost-hover:
+    backgroundColor: "{colors.blue-wash}"
+    textColor: "{colors.blue}"
+  button-quiet:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.none}"
+    padding: "0 16px"
+    height: "40px"
+  button-quiet-hover:
+    textColor: "{colors.ink}"
+  stamp-code:
+    textColor: "{colors.ink}"
+    typography: "{typography.stamp}"
+    rounded: "{rounded.none}"
+    padding: "4px 7px 3px"
+  stamp-signoff:
+    textColor: "{colors.blue}"
+    typography: "{typography.stamp}"
+    rounded: "{rounded.none}"
+    padding: "4px 7px 3px"
+  stamp-retired:
+    textColor: "{colors.red}"
+    typography: "{typography.stamp}"
+    padding: "4px 7px 3px"
+  stamp-upcoming:
+    textColor: "{colors.amber}"
+    typography: "{typography.stamp}"
+    padding: "4px 7px 3px"
+  stamp-checked:
+    textColor: "{colors.ink-2}"
+    typography: "{typography.stamp}"
+    padding: "4px 7px 3px"
+  stamp-unverified:
+    textColor: "{colors.ink-3}"
+    typography: "{typography.stamp}"
+    padding: "4px 7px 3px"
+  index-row:
+    textColor: "{colors.ink}"
+    typography: "{typography.small}"
+    padding: "4px 24px"
+    height: "32px"
+  index-row-hover:
+    backgroundColor: "{colors.sheet}"
+  index-row-now:
+    backgroundColor: "{colors.sheet}"
+  index-row-marked:
+    backgroundColor: "{colors.highlight}"
+  entry-sheet:
+    backgroundColor: "{colors.sheet}"
+    padding: "32px 48px 48px"
+    width: "760px"
+  seg-tab:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0 16px"
+    height: "36px"
+  seg-tab-selected:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.sheet}"
+  fact-item:
+    textColor: "{colors.ink}"
+    padding: "16px 0"
+  sticky-action-bar:
+    backgroundColor: "{colors.sheet}"
+    padding: "12px 16px"
+---
+
+# Design System: AI Engineer Roadmap 2026
+
+## Overview
+
+**Creative North Star: "The Lab Notebook"**
+
+Every milestone is a dated lab entry (Objective, Materials, Procedure, Result) written on a near-white sheet that lies on a pale green computation pad. The interface reads like a working notebook: green-black ink, hairline pad rules, boxed monospace stamps that carry codes and dates, and one colour of ink, blue, that belongs to the owner's hand. Blue appears where the owner acts and where they have signed something off. A signed entry carries a dated blue stamp on the sheet and on its Index row, and that stamp is the system's signature.
+
+Density is calm but complete. The Index rail, the entry sheet, and the dated-facts column sit side by side on desktop so nothing is hidden, and the layout collapses to a single readable column on phones without dropping any content. Structure comes from 1px rules, column alignment, and an 8px module, never from cards, shadows, or rounded panels. Nothing reorders under the owner's hand: filters dim and highlight rows in place, and selections restyle fixed positions.
+
+This file supersedes `docs/design-current.md`, which records the old Tailwind and Chart.js look and must not be used as a design source.
+
+**Key Characteristics:**
+- Pad ground, sheet surface, green-black ink, 1px pad rules.
+- Square corners everywhere; borders and rules instead of cards.
+- Blue ink only on actions and the owner's sign-offs.
+- Boxed mono stamps carry codes, statuses, and dates.
+- The 24px pad grid is visible only behind the entry sheet, and only above phone width.
+- Stable codes (M06, G2, LAB-01) appear in the UI as first-class labels.
+
+## Colors
+
+A low-chroma green notebook palette with one blue ink, one highlighter, and two warning inks reserved for dated truth.
+
+### Primary
+- **Owner's Blue Ink** (blue): fills the primary button, outlines ghost buttons, draws sign-off stamps, shipped gate statuses, filled tally cells, the focus ring, the text caret, and material-link hover. Nothing decorative is ever blue.
+- **Pressed Blue Ink** (blue-deep): the primary button's hover fill and border.
+- **Blue Wash** (blue-wash): ghost-button hover fill and the text selection background.
+
+### Secondary
+- **Highlighter Yellow** (highlight): marks Index rows that belong to a selected architecture layer and, on the Index page, the titles of rows matching an active filter. It never marks an action or a status.
+
+### Tertiary
+- **Retired Red** (red): retired APIs in fact stamps, and the destructive reset action in the progress menu.
+- **Upcoming Amber** (amber): text-safe amber for upcoming retirements, paywalled facts, and cost notes on materials.
+- **Amber Rule** (amber-line): the 1px border of architecture caveat boxes. Not for text.
+
+### Neutral
+- **Computation Pad** (pad): the page ground behind everything, the drawer ground, bar-chart tracks, and hover on sheet-coloured controls.
+- **Entry Sheet** (sheet): the top bar, the entry sheet, panels, the Index row hover and current-row fill, and button text on blue.
+- **Green-Black Ink** (ink): body text, headings, strong 1px borders (inputs, segmented tabs, architecture stack, popover), selected segmented tabs and architecture layers (filled ink with sheet text), and benchmark bars.
+- **Secondary Ink** (ink-2): ledes, meta lines, section labels, Index codes, stamp default, quiet-button text.
+- **Tertiary Ink** (ink-3): dimmed non-matching rows, placeholders, unverified stamps, gate "Not started" statuses, external-link glyphs. Kept at 4.5:1 or better on the pad so dimmed rows stay readable.
+- **Pad Rule** (rule): every 1px divider, the rail and column borders, quiet-button border, empty tally cells, scrollbar thumb.
+- **Pad Grid** (grid): the 24px grid lines behind the entry sheet. Used nowhere else.
+- **Scrim** (scrim): the backdrop behind the Index drawer on narrow screens.
+
+The built red (#b3261e) is darker than the direction contract's #C2362B, and amber splits into a text-safe amber (#8a5a00) and the contract's #B7791F, kept for lines only. The build is authoritative.
+
+### Named Rules
+**The Blue Ink Rule.** Blue is the owner's pen: it appears only on things you can act on and on sign-offs you have made (signed stamps, shipped gates, filled tally cells). Secondary, non-committal actions such as undo and clear use ink, not blue.
+
+**The Highlighter Rule.** The highlighter marks rows, never actions. It shows membership (this layer's milestones, this filter's hits) on rows that stay where they are.
+
+**The Dated Truth Rule.** Red and amber are reserved for time-sensitive facts (retired, retiring, paywalled, cost caveats) and, for red, the one destructive reset. They never decorate.
+
+## Typography
+
+**Display Font:** Public Sans (with system-ui, sans-serif), self-hosted, weights 400 to 800
+**Body Font:** Public Sans
+**Label/Mono Font:** Red Hat Mono (with ui-monospace, monospace), weights 500 and 600
+
+**Character:** A sturdy, civic grotesque for reading and headings, set heavy (800) for titles and tight in tracking, paired with a squared mono that behaves like a rubber stamp or a ledger column. Numbers are tabular throughout.
+
+### Hierarchy
+- **Display** (800, 34px, 1.15, -0.02em): entry and page titles; drops to 24px under 768px.
+- **Headline** (800, 24px, 1.2): the architecture detail title.
+- **Title** (700, 20px, 1.3): section headings (h2), gate titles, the vector-DB pick.
+- **Body large** (400, 16px, 1.55, max 64 to 68ch): ledes and the Procedure paragraph.
+- **Body** (400, 15px, 1.55): default text, buttons (600), navigation (600), fact names (700).
+- **Small** (13px): Index rail rows, meta lines, fact bodies, table sub-lines, notes.
+- **Label** (700, 12px, 0.08em, uppercase): section labels such as Topics, Materials, Procedure, Result, the rail's "Index" heading, column headers, and dated-facts headings. These label their own block; they never sit above a heading as a kicker.
+- **Stamp** (mono 600, 12px, 0.04em, uppercase): stamps and status words.
+- **Code** (mono 500, 13px): milestone codes in rows, material tags, match counts.
+
+### Named Rules
+**The Mono Means Record Rule.** Red Hat Mono is only for codes, dates, stamps, status words, tags, and counted or measured figures (tally counts, benchmark values, match counts). Prose, titles, and buttons are always Public Sans.
+
+## Layout
+
+An 8px module (8, 16, 24, 32, 48). On desktop the shell is a sticky 56px top bar over a three-column body: the 288px Index rail (sticky, own scroll, 1px rule on its right), the entry sheet (content capped at 760px), and the 336px dated-facts column (1px rule on its left). Non-entry pages use a single column capped at 1120px with 32px top and 48px side padding.
+
+The entry sheet shows the pad's 24px grid (1px pad-grid lines). Each content block inside the sheet is filled with sheet colour, so the grid shows in the margins and gutters between blocks. Entry sections are a 120px label column plus content, separated by 1px rules with 24px vertical padding.
+
+Responsive steps, as built:
+- **Under 1200px:** the dated-facts column moves inline below Procedure, with free-compute facts reduced to one linked line; the sheet pads 32px; the architecture view stacks.
+- **Under 1024px:** the Index rail becomes a left drawer (up to 340px, ink right edge, scrim backdrop) opened from a 40px square button; the top bar wraps into brand, tally, and a 44px scrolling view row.
+- **Under 768px:** the top bar stops being sticky so it scrolls away; the pad grid is dropped; titles go to 24px; sections stack their label above content; Index table rows become a three-column grid; the phone sticky action bar appears.
+- **Under 420px:** the tally's progress cells are hidden; the counts stay.
+
+### Named Rules
+**The Grid Behind The Sheet Rule.** The pad grid appears only behind the entry sheet, and is dropped on phones. No other surface draws it.
+
+**The Fixed Columns Rule.** Filters dim in place and never reorder or hide rows; selections restyle rows where they are. Reading order is stable.
+
+## Elevation & Depth
+
+The system is flat. Depth is conveyed by the pad-to-sheet tone step, 1px rules, and 1px ink borders on anything interactive or floating. There are exactly two depth devices, both for things that float over the page.
+
+### Shadow Vocabulary
+- **Pop** (`box-shadow: 0 12px 32px -12px rgb(31 42 36 / 0.35)`): only on the progress menu popover, which also carries a 1px ink border.
+- **Scrim** (scrim colour): only behind the modal Index drawer.
+
+### Named Rules
+**The Flat Sheet Rule.** Nothing that sits in the page flow has a shadow. A shadow means the element floats above the notebook and can be dismissed.
+
+## Shapes
+
+Every corner is square (0px): buttons, inputs, selects, stamps, tabs, panels, popovers, drawers, progress cells. Borders are 1px for structure (rules, inputs, tabs, panels) and 1.5px for things that are marked or pressed (buttons, stamps, the active Index row's inset outline). Unverified stamps switch to a dashed border. Icons are an authored 20px set drawn with a 1.5px square-capped stroke in currentColor.
+
+### Named Rules
+**The Rules Not Cards Rule.** Square corners and 1px rules replace cards. Group with a rule, a border, or a tone step from pad to sheet; never with a rounded, shadowed container.
+
+## Components
+
+### Buttons
+Firm, square, and ink-coloured by intent.
+- **Shape:** square (0px), 40px minimum height, 16px horizontal padding, 1.5px border, Public Sans 600 at 15px, optional 16px icon with an 8px gap.
+- **Primary:** blue fill, sheet text, blue border. Used for the one committing action on a surface (Sign off M06, Ship G2).
+- **Ghost:** transparent with blue text and border; hover fills with blue wash. Used for secondary actions that still do something (export and import progress).
+- **Quiet:** transparent with ink-2 text, a pad-rule border, and weight 500; hover darkens text to ink and the border to ink-3. Used for undo, clear, and cancel.
+- **Hover / Focus:** 120ms colour transitions on the ease-out curve; focus is a 2px blue outline offset 2px. Disabled drops to 50% opacity.
+
+### Stamps
+The signature component. Inline mono label, uppercase, 12px, 600, 1.5px border in currentColor, square, `4px 7px 3px` padding.
+- **Code:** ink. The milestone code beside the entry title, aligned to the title's first line.
+- **Sign-off:** blue. Written onto the entry's Result section and its Index row when signed, with the date; a signed entry's code stamp also turns blue. When it first appears it presses in (180ms, from 1.12 scale and -2deg rotation).
+- **Retired:** red. **Upcoming:** amber, also used for paywalled facts.
+- **Checked:** ink-2, carries the checked-on or measured-on date.
+- **Unverified:** ink-3 with a dashed border.
+- **Plain:** borderless, no inline padding, for neutral statuses such as Free.
+
+### Index Rail Row
+A fixed three-column row (40px code, title, stamp column) at 32px minimum height, 13px text, 24px side padding, grouped under gate headers separated by 1px rules.
+- **Default:** mono ink-2 code, ink title. Hover fills with sheet.
+- **Now:** sheet fill, bold, with a mono "NOW" label.
+- **Active (the page you are on):** a 1.5px ink outline inset on the row, sheet fill.
+- **Done:** title drops to ink-2; a small blue stamp shows the month-day, full date in its tooltip.
+- **Marked:** highlighter fill for rows in the selected architecture layer.
+
+### Entry Sheet
+The lab entry. Header: code stamp plus 34px title, a meta line ("Feeds G1 ..."), and a 16px lede. Then labelled sections, each a 120px label column and content above a 1px rule: Topics, Materials (link with external glyph on the left, mono tag right-aligned, amber cost note below), Procedure (16px, 64ch), and Result (note, sign-off stamp or primary button, next link).
+
+### Segmented Tabs
+Square tab groups for tablists and radio groups. A 1px ink frame with 1px ink dividers, 36px tall, 13px weight 600. Hover fills with sheet; the selected tab fills with ink and uses sheet text. On phones the group spans full width and scrolls horizontally.
+
+### Dated Fact Item
+One time-sensitive fact, separated by a 1px top rule with 16px vertical padding: a status stamp (code, status word, date), the fact name in 15px bold, a 13px body that leads with a bold "Use instead:" when a successor exists, and a footer with a Checked or Unverified stamp beside a "Source" link with an external glyph.
+
+### Navigation
+The top bar is sheet-coloured with a 1px rule below. View links are 15px weight 600 in ink-2; hover goes to ink; the current view is ink with a 2px ink underline that sits on the bar's rule. The tally sits right: mono counts and 7x12px cells, pad-rule when empty and blue when signed.
+
+Under 1024px the Index opens from a 40px square drawer button (1px pad-rule border, transparent; hover fills with sheet and darkens the border to ink-3). In the rail, rows marked by a layer or filter scroll into view only when the first marked row is outside the rail's visible area, so the "Marked:" note never jumps away.
+
+### Inputs
+Search and select are 40px, sheet-filled, with a 1px ink border and square corners. The search field shares its border with a square icon cell. Checkboxes use ink as the accent colour. Focus uses the global blue outline (offset 0 on the search field).
+
+### Phone Sticky Action Bar
+Under 768px only, the Result button is replaced by a bar pinned to the bottom of the sheet: sheet fill, a 1px ink top border, 12px by 16px padding plus the safe-area inset, a mono 12px note on the left ("M01 · 5 free resources") and the primary sign-off button on the right.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** keep blue for actions and the owner's sign-offs; use quiet ink buttons for undo, clear, and cancel.
+- **Do** separate content with 1px pad rules (rule) and frame interactive groups with 1px ink borders.
+- **Do** carry every code and date in a boxed mono stamp (12px, 600, uppercase, 1.5px currentColor border).
+- **Do** dim non-matching rows to ink-3 and highlight matches in place; keep row order fixed.
+- **Do** snap spacing to the 8px module (8, 16, 24, 32, 48).
+- **Do** keep the pad grid behind the entry sheet only, and drop it under 768px.
+- **Do** show the stable code (M06, G2, LAB-01) next to every milestone, gate, and fact.
+
+### Don't:
+- **Don't** round corners or wrap content in shadowed cards.
+- **Don't** use blue for decoration, status colour, or emphasis that is not an action or a sign-off.
+- **Don't** use the highlighter on buttons, links-as-actions, or statuses.
+- **Don't** set prose, titles, or buttons in Red Hat Mono.
+- **Don't** reorder, hide, or animate rows away when a filter or layer is selected.
+- **Don't** put small uppercase kickers above headings; codes sit beside titles as stamps.
+- **Don't** add shadows to anything in the page flow; the pop shadow is for the floating menu only.

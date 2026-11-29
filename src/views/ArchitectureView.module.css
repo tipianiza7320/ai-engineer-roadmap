@@ -1,0 +1,129 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--u4);
+  margin-top: var(--u4);
+  align-items: start;
+}
+
+.stack {
+  display: grid;
+  border: 1px solid var(--ink);
+}
+
+.stack li + li {
+  border-top: 1px solid var(--ink);
+}
+
+.layer {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-areas: 'code name' '. ms';
+  gap: 2px var(--u);
+  width: 100%;
+  padding: 12px var(--u2);
+  border: 0;
+  background: var(--sheet);
+  text-align: left;
+  cursor: pointer;
+}
+
+.layer:hover {
+  background: var(--pad);
+}
+
+.layer[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+.layer[aria-pressed='true'] .code,
+.layer[aria-pressed='true'] .ms {
+  color: var(--rule);
+}
+
+.layer .code {
+  grid-area: code;
+}
+
+.name {
+  grid-area: name;
+  font-weight: 700;
+}
+
+.ms {
+  grid-area: ms;
+  font: 500 var(--t-12) / 1.4 var(--font-mono);
+  color: var(--ink-2);
+}
+
+.code {
+  font: 500 var(--t-13) / 1.5 var(--font-mono);
+  color: var(--ink-2);
+}
+
+.detail {
+  padding: var(--u3);
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+}
+
+.detailTitle {
+  font: 800 var(--t-24) / 1.2 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+.summary {
+  margin-top: var(--u);
+  color: var(--ink-2);
+  max-width: 64ch;
+}
+
+.label {
+  margin-top: var(--u3);
+  margin-bottom: var(--u);
+  font: 700 var(--t-12) / 1.4 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.components {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+}
+
+.components li {
+  padding: var(--u) var(--u) var(--u) 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--t-13);
+  font-weight: 600;
+}
+
+.caveat {
+  padding: var(--u2);
+  border: 1px solid var(--amber-line);
+  font-size: var(--t-13);
+}
+
+.entries {
+  display: grid;
+  gap: 4px;
+}
+
+.entries a {
+  font-weight: 600;
+}
+
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .components {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

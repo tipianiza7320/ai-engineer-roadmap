@@ -1,0 +1,102 @@
+/* Shared layout for Read/Operate pages that are not single entries. */
+.page {
+  padding: var(--u4) var(--u6) var(--u6);
+  max-width: 1120px;
+}
+
+.h1 {
+  font: 800 var(--t-34) / 1.15 var(--font-sans);
+  letter-spacing: -0.02em;
+  max-width: 24ch;
+}
+
+.lede {
+  margin-top: var(--u2);
+  max-width: 68ch;
+  font-size: var(--t-16);
+  color: var(--ink-2);
+}
+
+.lede a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.h2 {
+  font: 700 var(--t-20) / 1.3 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+.section {
+  margin-top: var(--u6);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--u2);
+  padding-bottom: var(--u2);
+  border-bottom: 1px solid var(--ink);
+}
+
+.note {
+  font-size: var(--t-13);
+  color: var(--ink-2);
+}
+
+/* Segmented tabs (role=tablist / radiogroup). Square, ink, no pastel chips. */
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--ink);
+}
+
+.seg button {
+  min-height: 36px;
+  padding: 0 var(--u2);
+  border: 0;
+  border-left: 1px solid var(--ink);
+  background: transparent;
+  font-size: var(--t-13);
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.seg button:first-child {
+  border-left: 0;
+}
+
+.seg button:hover {
+  background: var(--sheet);
+}
+
+.seg button[aria-selected='true'],
+.seg button[aria-checked='true'],
+.seg button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+@media (max-width: 1199px) {
+  .page {
+    padding: var(--u4);
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: var(--u3) var(--u2) var(--u4);
+  }
+  .h1 {
+    font-size: var(--t-24);
+  }
+  .seg {
+    display: flex;
+    overflow-x: auto;
+  }
+  .seg button {
+    flex: 1 0 auto;
+  }
+}

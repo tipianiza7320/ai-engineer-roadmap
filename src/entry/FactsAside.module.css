@@ -1,0 +1,104 @@
+.aside {
+  padding: var(--u4) var(--u3);
+}
+
+.title {
+  font: 700 var(--t-12) / 1 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  padding-bottom: var(--u2);
+}
+
+.fact {
+  padding: var(--u2) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.status {
+  margin-bottom: var(--u);
+}
+
+.name {
+  font: 700 var(--t-15) / 1.35 var(--font-sans);
+}
+
+.body {
+  margin-top: 4px;
+  font-size: var(--t-13);
+  color: var(--ink-2);
+}
+
+.lead {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--u2);
+  margin-top: var(--u);
+}
+
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--t-13);
+  font-weight: 600;
+}
+
+.empty {
+  padding: var(--u2) 0;
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-13);
+  color: var(--ink-2);
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--u2);
+  font-size: var(--t-13);
+  font-weight: 600;
+}
+
+.subTitle {
+  margin-top: var(--u3);
+  padding-bottom: var(--u);
+  font: 700 var(--t-12) / 1.4 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* Desktop: side column. Narrow: inline in the sheet, below Procedure. */
+.inline {
+  display: none;
+  padding: var(--u3) 0;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 1199px) {
+  .side {
+    display: none;
+  }
+  .inline {
+    display: block;
+  }
+}
+
+.computeLine {
+  margin-top: var(--u2);
+  padding-top: var(--u2);
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-13);
+  color: var(--ink-2);
+}
+
+.computeLine a {
+  color: var(--ink);
+  font-weight: 600;
+}

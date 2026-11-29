@@ -1,0 +1,225 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u2);
+  margin-top: var(--u4);
+  padding: var(--u2) 0;
+  border-block: 1px solid var(--rule);
+}
+
+.searchLabel {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: calc(var(--u2) * -1);
+  border: 1px solid var(--ink);
+  border-right: 0;
+  background: var(--sheet);
+  color: var(--ink-2);
+}
+
+.search {
+  flex: 1 1 260px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 var(--u2) 0 4px;
+  border: 1px solid var(--ink);
+  border-left: 0;
+  background: var(--sheet);
+  font-size: var(--t-15);
+}
+
+.search::placeholder {
+  color: var(--ink-3);
+}
+
+.search:focus-visible {
+  outline-offset: 0;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u);
+  font-size: var(--t-13);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: var(--u2);
+  min-height: 40px;
+  margin-top: var(--u2);
+  font: 500 var(--t-13) / 1.4 var(--font-mono);
+  color: var(--ink-2);
+}
+
+.clear {
+  min-height: 32px;
+  font-family: var(--font-sans);
+}
+
+.table {
+  width: 100%;
+  margin-top: var(--u);
+  border-collapse: collapse;
+  font-size: var(--t-15);
+}
+
+.table th {
+  padding: var(--u) var(--u2) var(--u) 0;
+  border-bottom: 1px solid var(--ink);
+  text-align: left;
+  font: 700 var(--t-12) / 1.4 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.table td {
+  padding: 12px var(--u2) 12px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: baseline;
+  transition: color 160ms var(--ease-out);
+}
+
+/* Dimmed, not hidden: tertiary ink keeps ≥ 4.5:1, so non-matches stay readable links. */
+.table tr[data-match='false'] td,
+.table tr[data-match='false'] .code,
+.table tr[data-match='false'] .sub,
+.table tr[data-match='false'] .stage,
+.table tr[data-match='false'] .no {
+  color: var(--ink-3);
+}
+
+.table tr[data-match='false'] .title {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+/* A hit (only while a filter is active) gets the highlighter, as in the rail. */
+.table tr[data-hit='true'] .title {
+  background: var(--highlight);
+}
+
+.code {
+  font: 500 var(--t-13) / 1.4 var(--font-mono);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.title {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.title:hover {
+  text-decoration: underline;
+}
+
+.sub {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--t-13);
+  color: var(--ink-2);
+}
+
+.stage {
+  font-size: var(--t-13);
+  color: var(--ink-2);
+}
+
+.signed {
+  font: 600 var(--t-13) / 1.4 var(--font-mono);
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+.no {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.forCode {
+  font: 500 var(--t-15) / 1 var(--font-mono);
+  color: var(--ink-2);
+}
+
+.vdb {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: var(--u4);
+  padding-top: var(--u3);
+}
+
+.vdbLabel {
+  display: grid;
+  gap: var(--u);
+  font-weight: 600;
+}
+
+.vdbLabel select {
+  height: 40px;
+  padding: 0 var(--u);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--sheet);
+  font-weight: 500;
+}
+
+.vdbResult {
+  padding-left: var(--u3);
+  border-left: 1px solid var(--rule);
+  max-width: 64ch;
+}
+
+.vdbName {
+  font: 800 var(--t-20) / 1.3 var(--font-sans);
+  margin-bottom: 4px;
+}
+
+.vdbLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--u);
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .table thead {
+    display: none;
+  }
+  .table tr {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 0;
+  }
+  .table td {
+    border: 0;
+    padding: 0;
+  }
+  .table td.stage,
+  .table td:nth-child(4) {
+    display: none;
+  }
+  .vdb {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--u2);
+  }
+  .vdbResult {
+    padding-left: 0;
+    border-left: 0;
+  }
+}

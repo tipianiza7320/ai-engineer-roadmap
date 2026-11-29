@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T18:03:24.847Z",
+  "title": "Design System: AI Engineer Roadmap 2026",
+  "extensions": {
+    "colorMeta": {
+      "pad": {
+        "role": "neutral",
+        "displayName": "Computation Pad",
+        "canonical": "#edf1e4",
+        "oklch": "oklch(95.2% 0.018 120.7)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#232520",
+          "#3f4139",
+          "#5c5f54",
+          "#7b7f73",
+          "#9da096",
+          "#c3c5bf",
+          "#eeefec"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Entry Sheet",
+        "canonical": "#f8faf3",
+        "oklch": "oklch(98.2% 0.009 119.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242422",
+          "#3f403c",
+          "#5d5e59",
+          "#7c7e78",
+          "#9e9f9a",
+          "#c3c4c1",
+          "#eeefed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Green-Black Ink",
+        "canonical": "#1f2a24",
+        "oklch": "oklch(27.2% 0.019 161.0)",
+        "tonalRamp": [
+          "#090c0a",
+          "#212523",
+          "#39423d",
+          "#55615a",
+          "#74817a",
+          "#96a29b",
+          "#bfc6c2",
+          "#ecefed"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#4a574d",
+        "oklch": "oklch(44.2% 0.023 152.3)",
+        "tonalRamp": [
+          "#090c0a",
+          "#202622",
+          "#39433b",
+          "#546257",
+          "#748177",
+          "#96a299",
+          "#bfc6c0",
+          "#ecf0ed"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Tertiary Ink",
+        "canonical": "#66736a",
+        "oklch": "oklch(54.2% 0.021 155.4)",
+        "tonalRamp": [
+          "#090c0a",
+          "#202522",
+          "#39423c",
+          "#556159",
+          "#748178",
+          "#96a29a",
+          "#bfc6c1",
+          "#ecefed"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Pad Rule",
+        "canonical": "#c9d6be",
+        "oklch": "oklch(86.0% 0.035 130.5)",
+        "tonalRamp": [
+          "#0a0c08",
+          "#21261e",
+          "#3b4334",
+          "#57624d",
+          "#76826c",
+          "#98a38f",
+          "#c0c7bb",
+          "#ecf0ea"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Pad Grid",
+        "canonical": "#dde6d3",
+        "oklch": "oklch(91.3% 0.027 127.8)",
+        "tonalRamp": [
+          "#0a0c09",
+          "#22251f",
+          "#3c4236",
+          "#596150",
+          "#79816f",
+          "#9aa192",
+          "#c1c6bc",
+          "#edefeb"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Owner's Blue Ink",
+        "canonical": "#1f4fb8",
+        "oklch": "oklch(46.2% 0.174 262.9)",
+        "tonalRamp": [
+          "#030a1d",
+          "#0e214a",
+          "#163985",
+          "#2454be",
+          "#4377e3",
+          "#6c9cfb",
+          "#a6c4ff",
+          "#dfefff"
+        ]
+      },
+      "blue-deep": {
+        "role": "primary",
+        "displayName": "Pressed Blue Ink",
+        "canonical": "#173d8f",
+        "oklch": "oklch(38.7% 0.143 262.8)",
+        "tonalRamp": [
+          "#040b1a",
+          "#122343",
+          "#1f3c79",
+          "#3059ad",
+          "#4e7ad1",
+          "#759deb",
+          "#abc5f5",
+          "#e2efff"
+        ]
+      },
+      "blue-wash": {
+        "role": "primary",
+        "displayName": "Blue Wash",
+        "canonical": "#e3e9f6",
+        "oklch": "oklch(93.3% 0.019 266.0)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222428",
+          "#3c4048",
+          "#595e69",
+          "#787d89",
+          "#9a9ea9",
+          "#c1c4cb",
+          "#edeef2"
+        ]
+      },
+      "highlight": {
+        "role": "secondary",
+        "displayName": "Highlighter Yellow",
+        "canonical": "#ece6a6",
+        "oklch": "oklch(91.5% 0.082 103.4)",
+        "tonalRamp": [
+          "#0d0c03",
+          "#27250e",
+          "#464114",
+          "#665f22",
+          "#868043",
+          "#a6a16d",
+          "#c8c6a7",
+          "#f1efe0"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Retired Red",
+        "canonical": "#b3261e",
+        "oklch": "oklch(50.1% 0.178 28.7)",
+        "tonalRamp": [
+          "#1a0302",
+          "#430f0b",
+          "#78110c",
+          "#ac1d17",
+          "#d2463a",
+          "#ee7566",
+          "#faaea2",
+          "#ffe4de"
+        ]
+      },
+      "amber": {
+        "role": "tertiary",
+        "displayName": "Upcoming Amber",
+        "canonical": "#8a5a00",
+        "oklch": "oklch(50.8% 0.108 73.3)",
+        "tonalRamp": [
+          "#120901",
+          "#322005",
+          "#5a3700",
+          "#815200",
+          "#a47228",
+          "#c1955b",
+          "#dbbf9d",
+          "#faecdb"
+        ]
+      },
+      "amber-line": {
+        "role": "tertiary",
+        "displayName": "Amber Rule",
+        "canonical": "#b7791f",
+        "oklch": "oklch(62.6% 0.125 70.4)",
+        "tonalRamp": [
+          "#130900",
+          "#351e00",
+          "#5f3400",
+          "#894e00",
+          "#ab6e0a",
+          "#c9924f",
+          "#dfbe97",
+          "#fcebd9"
+        ]
+      },
+      "scrim": {
+        "role": "neutral",
+        "displayName": "Scrim",
+        "canonical": "rgb(31 42 36 / 0.4)",
+        "tonalRamp": [
+          "#090c0a",
+          "#212523",
+          "#39423d",
+          "#55615a",
+          "#74817a",
+          "#96a29b",
+          "#bfc6c2",
+          "#ecefed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Entry and page titles; 24px under 768px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Architecture detail title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings, gate titles, vector-DB pick."
+      },
+      "body-lg": {
+        "displayName": "Body large",
+        "purpose": "Ledes and the Procedure paragraph, 64-68ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text; tabular numerals."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Index rows, meta lines, fact bodies, notes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase section labels and column headers; never kickers above headings."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Boxed stamps and status words."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Milestone codes in rows, material tags, match counts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-pop",
+        "value": "0 12px 32px -12px rgb(31 42 36 / 0.35)",
+        "purpose": "Only the floating progress menu popover (with a 1px ink border)."
+      },
+      {
+        "name": "scrim",
+        "value": "rgb(31 42 36 / 0.4)",
+        "purpose": "Backdrop behind the modal Index drawer."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing curve."
+      },
+      {
+        "name": "state-colour",
+        "value": "120ms",
+        "purpose": "Button and row hover colour changes."
+      },
+      {
+        "name": "dim",
+        "value": "160ms",
+        "purpose": "Filter dimming of non-matching rows."
+      },
+      {
+        "name": "stamp-press",
+        "value": "180ms",
+        "purpose": "A new sign-off stamp presses in (scale 1.12 and -2deg to rest; 1.4 scale on the rail stamp)."
+      },
+      {
+        "name": "bar-grow",
+        "value": "240ms",
+        "purpose": "Benchmark bar width changes."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "All animation and transition durations clamp under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "facts-inline",
+        "value": "1199px",
+        "purpose": "Dated facts move inline; architecture stacks."
+      },
+      {
+        "name": "rail-drawer",
+        "value": "1023px",
+        "purpose": "Index rail becomes a drawer; top bar wraps."
+      },
+      {
+        "name": "phone",
+        "value": "767px",
+        "purpose": "Static top bar, no pad grid, 24px titles, sticky action bar."
+      },
+      {
+        "name": "tiny",
+        "value": "420px",
+        "purpose": "Tally cells hidden."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one committing action on a surface, such as signing off an entry or shipping a gate.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M4 10.5l4 4 8-9\"/></svg> Sign off M06</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; font: 600 15px/1 'Public Sans', system-ui, sans-serif; border: 1.5px solid var(--blue, #1f4fb8); border-radius: 0; cursor: pointer; transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1), color 120ms cubic-bezier(0.16, 1, 0.3, 1), border-color 120ms cubic-bezier(0.16, 1, 0.3, 1); background: var(--blue, #1f4fb8); color: var(--sheet, #f8faf3); } .ds-btn-primary:hover { background: var(--blue-deep, #173d8f); border-color: var(--blue-deep, #173d8f); } .ds-btn-primary:focus-visible { outline: 2px solid var(--blue, #1f4fb8); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions that still do something, such as exporting or importing progress.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">Export progress</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; font: 600 15px/1 'Public Sans', system-ui, sans-serif; border: 1.5px solid var(--blue, #1f4fb8); border-radius: 0; cursor: pointer; transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1), color 120ms cubic-bezier(0.16, 1, 0.3, 1), border-color 120ms cubic-bezier(0.16, 1, 0.3, 1); background: transparent; color: var(--blue, #1f4fb8); } .ds-btn-ghost:hover { background: var(--blue-wash, #e3e9f6); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--blue, #1f4fb8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Non-committal actions in ink, not blue: undo, clear, cancel.",
+      "html": "<button class=\"ds-btn-quiet\" type=\"button\">Undo sign-off</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; font: 600 15px/1 'Public Sans', system-ui, sans-serif; border: 1.5px solid var(--blue, #1f4fb8); border-radius: 0; cursor: pointer; transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1), color 120ms cubic-bezier(0.16, 1, 0.3, 1), border-color 120ms cubic-bezier(0.16, 1, 0.3, 1); background: transparent; color: var(--ink-2, #4a574d); border-color: var(--rule, #c9d6be); font-weight: 500; } .ds-btn-quiet:hover { color: var(--ink, #1f2a24); border-color: var(--ink-3, #66736a); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--blue, #1f4fb8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Stamps",
+      "kind": "chip",
+      "refersTo": "stamp-code",
+      "description": "Boxed mono stamps for codes, statuses and dates. The blue sign-off stamp is the system signature and presses in when first written.",
+      "html": "<div class=\"ds-stamps\"><span class=\"ds-stamp ds-stamp-code\">M06</span><span class=\"ds-stamp ds-stamp-signoff ds-stamp-fresh\" tabindex=\"0\">Signed 2026-11-29</span><span class=\"ds-stamp ds-stamp-retired\">API-01 · Retired 2026-05-12</span><span class=\"ds-stamp ds-stamp-upcoming\">API-03 · Retiring 2026-12-15</span><span class=\"ds-stamp ds-stamp-checked\">Checked 2026-11</span><span class=\"ds-stamp ds-stamp-unverified\">Unverified</span><span class=\"ds-stamp ds-stamp-plain\">LAB-02 · Free</span></div>",
+      "css": ".ds-stamps { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .ds-stamp { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 'Red Hat Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 7px 3px; border: 1.5px solid currentColor; border-radius: 0; color: var(--ink-2, #4a574d); white-space: nowrap; } .ds-stamp-code { color: var(--ink, #1f2a24); } .ds-stamp-signoff { color: var(--blue, #1f4fb8); } .ds-stamp-retired { color: var(--red, #b3261e); } .ds-stamp-upcoming { color: var(--amber, #8a5a00); } .ds-stamp-checked { color: var(--ink-2, #4a574d); } .ds-stamp-unverified { color: var(--ink-3, #66736a); border-style: dashed; } .ds-stamp-plain { border-color: transparent; padding-inline: 0; } .ds-stamp-signoff:hover { background: var(--blue-wash, #e3e9f6); } .ds-stamp:focus-visible { outline: 2px solid var(--blue, #1f4fb8); outline-offset: 2px; } .ds-stamp-fresh { animation: ds-press 180ms cubic-bezier(0.16, 1, 0.3, 1) both; } @keyframes ds-press { from { opacity: 0; transform: scale(1.12) rotate(-2deg); } to { opacity: 1; transform: none; } } @media (prefers-reduced-motion: reduce) { .ds-stamp-fresh { animation: none; } }"
+    },
+    {
+      "name": "Index Rail Row",
+      "kind": "nav",
+      "refersTo": "index-row",
+      "description": "Fixed-column milestone rows grouped under gates; states restyle in place (now, active, done with blue stamp, highlighter-marked).",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Index\"><div class=\"ds-rail-gate\"><span><b>G2</b> Hardened open-weights app</span><span class=\"ds-rail-status\">Not started</span></div><a class=\"ds-rail-row ds-rail-done\" href=\"#\"><span class=\"ds-rail-code\">M05</span><span class=\"ds-rail-title\">OpenAI API, tokens &amp; fine-tuning</span><span class=\"ds-rail-signed\">11-28</span></a><a class=\"ds-rail-row ds-rail-now ds-rail-active\" href=\"#\" aria-current=\"page\"><span class=\"ds-rail-code\">M06</span><span class=\"ds-rail-title\">Prompt &amp; context engineering</span><span class=\"ds-rail-nowlabel\">Now</span></a><a class=\"ds-rail-row ds-rail-marked\" href=\"#\"><span class=\"ds-rail-code\">M07</span><span class=\"ds-rail-title\">AI safety, security &amp; ethics</span><span></span></a><a class=\"ds-rail-row\" href=\"#\"><span class=\"ds-rail-code\">M08</span><span class=\"ds-rail-title\">Open-source AI &amp; Ollama</span><span></span></a></nav>",
+      "css": ".ds-rail { width: 288px; background: var(--pad, #edf1e4); border-top: 1px solid var(--rule, #c9d6be); padding-bottom: 8px; font-family: 'Public Sans', system-ui, sans-serif; } .ds-rail-gate { display: flex; justify-content: space-between; gap: 8px; padding: 16px 24px 8px; font-size: 13px; font-weight: 700; color: var(--ink, #1f2a24); } .ds-rail-gate b { font-weight: 400; } .ds-rail-status { flex: none; font: 600 12px/1.6 'Red Hat Mono', ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink-3, #66736a); } .ds-rail-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; column-gap: 8px; align-items: center; min-height: 32px; padding: 4px 24px; font-size: 13px; line-height: 1.35; color: var(--ink, #1f2a24); text-decoration: none; transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-rail-row:hover { background: var(--sheet, #f8faf3); } .ds-rail-row:focus-visible { outline: 2px solid var(--blue, #1f4fb8); outline-offset: -2px; } .ds-rail-code { font-family: 'Red Hat Mono', ui-monospace, monospace; font-weight: 500; color: var(--ink-2, #4a574d); } .ds-rail-done .ds-rail-title { color: var(--ink-2, #4a574d); } .ds-rail-now { background: var(--sheet, #f8faf3); font-weight: 700; } .ds-rail-nowlabel { font: 600 12px/1 'Red Hat Mono', ui-monospace, monospace; text-transform: uppercase; } .ds-rail-active { outline: 1.5px solid var(--ink, #1f2a24); outline-offset: -1.5px; } .ds-rail-marked { background: var(--highlight, #ece6a6); } .ds-rail-signed { padding: 2px 4px 1px; border: 1.5px solid currentColor; font: 600 12px/1 'Red Hat Mono', ui-monospace, monospace; color: var(--blue, #1f4fb8); white-space: nowrap; }"
+    },
+    {
+      "name": "Entry Sheet",
+      "kind": "custom",
+      "refersTo": "entry-sheet",
+      "description": "The lab entry on the pad grid: code stamp beside the title, lede, then label-column sections divided by 1px rules.",
+      "html": "<article class=\"ds-sheet\"><header class=\"ds-sheet-head\"><h1 class=\"ds-sheet-h1\"><span class=\"ds-sheet-stamp\">M06</span><span>Prompt &amp; context engineering</span></h1><p class=\"ds-sheet-meta\">Feeds <a href=\"#\">G2 Hardened open-weights app</a> · Free</p><p class=\"ds-sheet-lede\">Learn to structure prompts and context windows so outputs are reliable and cheap.</p></header><section class=\"ds-sheet-sec\"><h2 class=\"ds-sheet-label\">Materials</h2><ul class=\"ds-sheet-materials\"><li><a href=\"#\">Prompt engineering guide <svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M8 4H4v12h12v-4M11 4h5v5M16 4l-7 7\"/></svg></a><span class=\"ds-sheet-tag\">Official Docs</span></li><li><a href=\"#\">Context engineering notebook <svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M8 4H4v12h12v-4M11 4h5v5M16 4l-7 7\"/></svg></a><span class=\"ds-sheet-tag\">Colab</span></li></ul></section><section class=\"ds-sheet-sec\"><h2 class=\"ds-sheet-label\">Procedure</h2><p class=\"ds-sheet-proc\">Write an eval set of 20 prompts and compare two context strategies.</p></section></article>",
+      "css": ".ds-sheet { padding: 32px 48px 48px; background-color: var(--sheet, #f8faf3); background-image: linear-gradient(var(--grid, #dde6d3) 1px, transparent 1px), linear-gradient(90deg, var(--grid, #dde6d3) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; color: var(--ink, #1f2a24); font: 400 15px/1.55 'Public Sans', system-ui, sans-serif; } .ds-sheet > * { max-width: 760px; background: var(--sheet, #f8faf3); } .ds-sheet-head { padding-bottom: 24px; } .ds-sheet-h1 { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; margin: 0; font: 800 34px/1.15 'Public Sans', system-ui, sans-serif; letter-spacing: -0.02em; } .ds-sheet-stamp { margin-top: 10px; font: 600 12px/1 'Red Hat Mono', ui-monospace, monospace; letter-spacing: 0.04em; padding: 4px 7px 3px; border: 1.5px solid currentColor; } .ds-sheet-meta { margin: 8px 0 0; font-size: 13px; color: var(--ink-2, #4a574d); } .ds-sheet-meta a { color: var(--ink, #1f2a24); font-weight: 600; text-underline-offset: 3px; } .ds-sheet-lede { margin: 16px 0 0; max-width: 64ch; font-size: 16px; color: var(--ink-2, #4a574d); } .ds-sheet-sec { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding: 24px 0; border-top: 1px solid var(--rule, #c9d6be); } .ds-sheet-label { margin: 0; padding-top: 3px; font: 700 12px/1.4 'Public Sans', system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2, #4a574d); } .ds-sheet-materials { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .ds-sheet-materials li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline; } .ds-sheet-materials a { display: inline-flex; gap: 6px; align-items: baseline; font-weight: 600; color: var(--ink, #1f2a24); text-decoration-color: var(--rule, #c9d6be); text-underline-offset: 3px; } .ds-sheet-materials a:hover { color: var(--blue, #1f4fb8); text-decoration-color: currentColor; } .ds-sheet-materials a:focus-visible, .ds-sheet-meta a:focus-visible { outline: 2px solid var(--blue, #1f4fb8); outline-offset: 2px; } .ds-sheet-materials svg { flex: none; transform: translateY(2px); color: var(--ink-3, #66736a); } .ds-sheet-tag { font: 500 12px/1.4 'Red Hat Mono', ui-monospace, monospace; color: var(--ink-2, #4a574d); text-align: right; } .ds-sheet-proc { margin: 0; font-size: 16px; max-width: 64ch; }"
+    },
+    {
+      "name": "Segmented Tabs",
+      "kind": "nav",
+      "refersTo": "seg-tab",
+      "description": "Square ink-framed tab or radio group; the selected tab fills with ink.",
+      "html": "<div class=\"ds-seg\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Retired</button><button role=\"tab\" aria-selected=\"false\">Retiring</button><button role=\"tab\" aria-selected=\"false\">Free compute</button></div>",
+      "css": ".ds-seg { display: inline-flex; border: 1px solid var(--ink, #1f2a24); } .ds-seg button { min-height: 36px; padding: 0 16px; border: 0; border-left: 1px solid var(--ink, #1f2a24); border-radius: 0; background: transparent; font: 600 13px/1 'Public Sans', system-ui, sans-serif; color: var(--ink, #1f2a24); cursor: pointer; } .ds-seg button:first-child { border-left: 0; } .ds-seg button:hover { background: var(--sheet, #f8faf3); } .ds-seg button[aria-selected='true'] { background: var(--ink, #1f2a24); color: var(--sheet, #f8faf3); } .ds-seg button:focus-visible { outline: 2px solid var(--blue, #1f4fb8); outline-offset: 2px; position: relative; }"
+    },
+    {
+      "name": "Dated Fact Item",
+      "kind": "card",
+      "refersTo": "fact-item",
+      "description": "One time-sensitive fact under a 1px rule: status stamp, name, successor, and a checked-on stamp with its source.",
+      "html": "<article class=\"ds-fact\"><p class=\"ds-fact-status\"><span class=\"ds-fact-stamp ds-fact-retired\">API-02 · Retired 2026-08-26</span></p><h3 class=\"ds-fact-name\">OpenAI Assistants API (RAG &amp; Agents)</h3><p class=\"ds-fact-body\"><b>Use instead:</b> OpenAI Responses API (with built-in File Search)</p><p class=\"ds-fact-check\"><span class=\"ds-fact-stamp ds-fact-checked\">Checked 2026-11</span><a class=\"ds-fact-source\" href=\"#\">Source <svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M8 4H4v12h12v-4M11 4h5v5M16 4l-7 7\"/></svg></a></p></article>",
+      "css": ".ds-fact { max-width: 336px; padding: 16px 0; border-top: 1px solid var(--rule, #c9d6be); color: var(--ink, #1f2a24); font-family: 'Public Sans', system-ui, sans-serif; } .ds-fact p, .ds-fact h3 { margin: 0; } .ds-fact-status { margin-bottom: 8px; } .ds-fact-stamp { display: inline-flex; font: 600 12px/1 'Red Hat Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 7px 3px; border: 1.5px solid currentColor; white-space: nowrap; } .ds-fact-retired { color: var(--red, #b3261e); } .ds-fact-checked { color: var(--ink-2, #4a574d); } .ds-fact-name { font: 700 15px/1.35 'Public Sans', system-ui, sans-serif; } .ds-fact-body { margin-top: 4px; font-size: 13px; line-height: 1.55; color: var(--ink-2, #4a574d); } .ds-fact-body b { font-weight: 600; color: var(--ink, #1f2a24); } .ds-fact-check { display: flex; align-items: center; gap: 16px; margin-top: 8px; } .ds-fact-source { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--ink, #1f2a24); text-underline-offset: 3px; } .ds-fact-source:hover { color: var(--blue, #1f4fb8); } .ds-fact-source:focus-visible { outline: 2px solid var(--blue, #1f4fb8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Phone Sticky Action Bar",
+      "kind": "custom",
+      "refersTo": "sticky-action-bar",
+      "description": "Under 768px, pins the sign-off action to the bottom of the entry with a mono context note.",
+      "html": "<div class=\"ds-sticky\"><span class=\"ds-sticky-note\">M06 · 4 free resources</span><button class=\"ds-sticky-btn\" type=\"button\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M4 10.5l4 4 8-9\"/></svg> Sign off M06</button></div>",
+      "css": ".ds-sticky { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 390px; padding: 12px 16px; background: var(--sheet, #f8faf3); border-top: 1px solid var(--ink, #1f2a24); } .ds-sticky-note { font: 500 12px/1.3 'Red Hat Mono', ui-monospace, monospace; color: var(--ink-2, #4a574d); } .ds-sticky-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; font: 600 15px/1 'Public Sans', system-ui, sans-serif; background: var(--blue, #1f4fb8); color: var(--sheet, #f8faf3); border: 1.5px solid var(--blue, #1f4fb8); border-radius: 0; cursor: pointer; transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-sticky-btn:hover { background: var(--blue-deep, #173d8f); border-color: var(--blue-deep, #173d8f); } .ds-sticky-btn:focus-visible { outline: 2px solid var(--blue, #1f4fb8); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lab Notebook",
+    "overview": "Every milestone is a dated lab entry (Objective, Materials, Procedure, Result) written on a near-white sheet that lies on a pale green computation pad. The interface reads like a working notebook: green-black ink, hairline pad rules, boxed monospace stamps that carry codes and dates, and one colour of ink, blue, that belongs to the owner's hand. Blue appears where the owner acts and where they have signed something off. A signed entry carries a dated blue stamp on the sheet and on its Index row, and that stamp is the system's signature.\n\nDensity is calm but complete. The Index rail, the entry sheet, and the dated-facts column sit side by side on desktop so nothing is hidden, and the layout collapses to a single readable column on phones without dropping any content. Structure comes from 1px rules, column alignment, and an 8px module, never from cards, shadows, or rounded panels. Nothing reorders under the owner's hand: filters dim and highlight rows in place, and selections restyle fixed positions.\n\nThis file supersedes `docs/design-current.md`, which records the old Tailwind and Chart.js look and must not be used as a design source.",
+    "keyCharacteristics": [
+      "Pad ground, sheet surface, green-black ink, 1px pad rules.",
+      "Square corners everywhere; borders and rules instead of cards.",
+      "Blue ink only on actions and the owner's sign-offs.",
+      "Boxed mono stamps carry codes, statuses, and dates.",
+      "The 24px pad grid is visible only behind the entry sheet, and only above phone width.",
+      "Stable codes (M06, G2, LAB-01) appear in the UI as first-class labels."
+    ],
+    "rules": [
+      {
+        "name": "The Blue Ink Rule",
+        "body": "Blue is the owner's pen: it appears only on things you can act on and on sign-offs you have made (signed stamps, shipped gates, filled tally cells). Secondary, non-committal actions such as undo and clear use ink, not blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Highlighter Rule",
+        "body": "The highlighter marks rows, never actions. It shows membership (this layer's milestones, this filter's hits) on rows that stay where they are.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dated Truth Rule",
+        "body": "Red and amber are reserved for time-sensitive facts (retired, retiring, paywalled, cost caveats) and, for red, the one destructive reset. They never decorate.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Means Record Rule",
+        "body": "Red Hat Mono is only for codes, dates, stamps, status words, tags, and counted or measured figures (tally counts, benchmark values, match counts). Prose, titles, and buttons are always Public Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Grid Behind The Sheet Rule",
+        "body": "The pad grid appears only behind the entry sheet, and is dropped on phones. No other surface draws it.",
+        "section": "layout"
+      },
+      {
+        "name": "The Fixed Columns Rule",
+        "body": "Filters dim in place and never reorder or hide rows; selections restyle rows where they are. Reading order is stable.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Nothing that sits in the page flow has a shadow. A shadow means the element floats above the notebook and can be dismissed.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Rules Not Cards Rule",
+        "body": "Square corners and 1px rules replace cards. Group with a rule, a border, or a tone step from pad to sheet; never with a rounded, shadowed container.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep blue for actions and the owner's sign-offs; use quiet ink buttons for undo, clear, and cancel.",
+      "Do separate content with 1px pad rules (rule) and frame interactive groups with 1px ink borders.",
+      "Do carry every code and date in a boxed mono stamp (12px, 600, uppercase, 1.5px currentColor border).",
+      "Do dim non-matching rows to ink-3 and highlight matches in place; keep row order fixed.",
+      "Do snap spacing to the 8px module (8, 16, 24, 32, 48).",
+      "Do keep the pad grid behind the entry sheet only, and drop it under 768px.",
+      "Do show the stable code (M06, G2, LAB-01) next to every milestone, gate, and fact."
+    ],
+    "donts": [
+      "Don't round corners or wrap content in shadowed cards.",
+      "Don't use blue for decoration, status colour, or emphasis that is not an action or a sign-off.",
+      "Don't use the highlighter on buttons, links-as-actions, or statuses.",
+      "Don't set prose, titles, or buttons in Red Hat Mono.",
+      "Don't reorder, hide, or animate rows away when a filter or layer is selected.",
+      "Don't put small uppercase kickers above headings; codes sit beside titles as stamps.",
+      "Don't add shadows to anything in the page flow; the pop shadow is for the floating menu only."
+    ]
+  }
+}

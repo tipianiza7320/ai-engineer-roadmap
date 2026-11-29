@@ -1,0 +1,57 @@
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 var(--t-12) / 1 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 7px 3px;
+  border: 1.5px solid currentColor;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.code {
+  color: var(--ink);
+}
+
+.signoff {
+  color: var(--blue);
+}
+
+.retired {
+  color: var(--red);
+}
+
+.upcoming {
+  color: var(--amber);
+}
+
+.unverified {
+  color: var(--ink-3);
+  border-style: dashed;
+}
+
+.checked {
+  color: var(--ink-2);
+}
+
+.plain {
+  border-color: transparent;
+  padding-inline: 0;
+}
+
+.fresh {
+  animation: press 180ms var(--ease-out) both;
+}
+
+@keyframes press {
+  from {
+    opacity: 0;
+    transform: scale(1.12) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

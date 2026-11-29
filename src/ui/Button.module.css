@@ -1,0 +1,52 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--u);
+  min-height: 40px;
+  padding: 0 var(--u2);
+  font: 600 var(--t-15) / 1 var(--font-sans);
+  border: 1.5px solid var(--blue);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 120ms var(--ease-out),
+    color 120ms var(--ease-out);
+}
+
+.primary {
+  background: var(--blue);
+  color: var(--sheet);
+}
+
+.primary:hover {
+  background: var(--blue-deep);
+  border-color: var(--blue-deep);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--blue);
+}
+
+.ghost:hover {
+  background: var(--blue-wash);
+}
+
+/* Secondary, non-committal actions (undo, clear): ink, not blue. */
+.quiet {
+  background: transparent;
+  color: var(--ink-2);
+  border-color: var(--rule);
+  font-weight: 500;
+}
+
+.quiet:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

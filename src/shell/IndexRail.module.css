@@ -1,0 +1,146 @@
+.rail {
+  padding: var(--u3) 0 var(--u4);
+}
+
+.heading {
+  font: 700 var(--t-12) / 1 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  padding: 0 var(--u3) var(--u2);
+}
+
+.layerNote {
+  margin: 0 var(--u3) var(--u2);
+  padding: var(--u) 0;
+  border-block: 1px solid var(--rule);
+  font-size: var(--t-13);
+  color: var(--ink);
+}
+
+.group {
+  border-top: 1px solid var(--rule);
+  padding-bottom: var(--u);
+}
+
+.gate {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--u);
+  padding: var(--u2) var(--u3) var(--u);
+  font-size: var(--t-13);
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+a.gate:hover .gateName {
+  text-decoration: underline;
+}
+
+.gateName {
+  min-width: 0;
+}
+
+.gateStatus {
+  flex: none;
+  font: 600 var(--t-12) / 1.6 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-3);
+}
+
+.shipped {
+  color: var(--blue);
+}
+
+.ready {
+  color: var(--ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  column-gap: var(--u);
+  align-items: center;
+  min-height: 32px;
+  padding: 4px var(--u3);
+  font-size: var(--t-13);
+  line-height: 1.35;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background-color 120ms var(--ease-out);
+}
+
+.row:hover {
+  background: var(--sheet);
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.title {
+  min-width: 0;
+}
+
+
+.done .title {
+  color: var(--ink-2);
+}
+
+.now {
+  background: var(--sheet);
+  font-weight: 700;
+}
+
+.nowLabel {
+  font: 600 var(--t-12) / 1 var(--font-mono);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* The page you are reading: a full outline, not a side bar. */
+.active {
+  outline: 1.5px solid var(--ink);
+  outline-offset: -1.5px;
+  background: var(--sheet);
+}
+
+/* Architecture layer selected: its milestones are marked in place. */
+.marked {
+  background: var(--highlight);
+}
+
+.fresh {
+  display: inline-flex;
+  animation: press 180ms var(--ease-out) both;
+}
+
+@keyframes press {
+  from {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Signed row: a small blue-ink stamp with the month-day; full date in the tooltip. */
+.signedStamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px 1px;
+  border: 1.5px solid currentColor;
+  font: 600 var(--t-12) / 1 var(--font-mono);
+  color: var(--blue);
+}
+
+.signedStamp {
+  white-space: nowrap;
+}
