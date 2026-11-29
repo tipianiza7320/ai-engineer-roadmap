@@ -1,7 +1,16 @@
 /* Shared layout for Read/Operate pages that are not single entries. */
+/* Same outer width as an entry (sheet + facts column = 1240px), so every page ends on one line. */
 .page {
   padding: var(--u4) var(--u6) var(--u6);
-  max-width: 1120px;
+  max-width: 1240px;
+  min-height: calc(100dvh - var(--topbar-h));
+}
+
+/* Wider than the notebook: close its right side with a rule; the rest is plain pad. */
+@media (min-width: 95.5625em) {
+  .page {
+    border-right: 1px solid var(--rule);
+  }
 }
 
 .h1 {
@@ -81,13 +90,13 @@
   color: var(--sheet);
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 74.9375em) {
   .page {
     padding: var(--u4);
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .page {
     padding: var(--u3) var(--u2) var(--u4);
   }
@@ -137,7 +146,7 @@
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .record li {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -166,7 +175,7 @@
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .seg button {
     min-height: 44px;
   }

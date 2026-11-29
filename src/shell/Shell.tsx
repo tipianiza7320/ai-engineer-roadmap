@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { NavLink, Outlet, ScrollRestoration, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { isTypingTarget } from '../entry/useEntryKeys'
+import { shortcutsOn } from '../prefs'
 import { Icon } from '../ui/Icon'
 import { IndexRail } from './IndexRail'
 import { Tally } from './Tally'
@@ -29,7 +30,7 @@ export function Shell() {
   // "/" from anywhere: jump to the Index search, keeping any filters already set there.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== '/' || isTypingTarget(e)) return
+      if (e.key !== '/' || !shortcutsOn() || isTypingTarget(e)) return
       e.preventDefault()
       const { pathname: path, params: sp } = latest.current
       const next = new URLSearchParams(path === '/index' ? sp : undefined)
@@ -40,9 +41,15 @@ export function Shell() {
     return () => document.removeEventListener('keydown', onKey)
   }, [navigate])
 
+  const firstLoad = useRef(true)
   // Close the phone drawer on navigation, and move focus to the page.
   useEffect(() => {
     drawer.current?.close()
+    // On first load leave focus at the top of the document, so Tab reaches the skip link and the nav first.
+    if (firstLoad.current) {
+      firstLoad.current = false
+      return
+    }
     // A page asked to focus one of its own controls (?focus=search | vdb); let it.
     if (latest.current.params.has('focus')) return
     mainRef.current?.focus({ preventScroll: true })

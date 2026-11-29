@@ -222,7 +222,7 @@
   font-weight: 600;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .table thead {
     display: none;
   }
@@ -249,9 +249,31 @@
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .jump {
     min-height: 44px;
     padding: 0 var(--u);
+  }
+}
+
+@media (max-width: 63.9375em) {
+  .searchLabel,
+  .search {
+    height: 44px;
+  }
+  .searchLabel {
+    width: 44px;
+  }
+  .check {
+    min-height: 44px;
+  }
+  .clear {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 63.9375em) {
+  .vdbLabel select {
+    height: 44px;
   }
 }

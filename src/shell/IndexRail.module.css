@@ -172,7 +172,7 @@ a.gate:hover .gateName {
 }
 
 /* Touch screens (the drawer): rows and gate headings meet the 44px target. */
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .row {
     min-height: 44px;
   }

@@ -4,14 +4,16 @@ import { facts, gates, milestoneByNum } from '../content'
 import type { Gate } from '../content/types'
 import { gateKey, shipGate, unshipGate } from '../progress/store'
 import { GATE_STATUS_LABEL, gateStatus, sortFacts } from '../progress/selectors'
+import { useShortcutsOn } from '../prefs'
 import { useProgress } from '../progress/useProgress'
 import { Button } from '../ui/Button'
 import { Icon } from '../ui/Icon'
 import { Stamp } from '../ui/Stamp'
-import { FactsAside } from './FactsAside'
+import { FactAlerts, FactsAside } from './FactsAside'
 import { ProofField } from './ProofField'
 import { UndoSignOff } from './UndoSignOff'
 import { useEntryKeys } from './useEntryKeys'
+import { useOutOfView } from './useOutOfView'
 import { useSignFeedback } from './useSignFeedback'
 import styles from './Sheet.module.css'
 
@@ -20,6 +22,8 @@ const gatePath = (g: Gate) => `/g/${g.code.slice(1)}`
 /** A portfolio gate as an entry: its milestones, stack, deliverable, and the ship action. */
 export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?: () => void; note?: ReactNode }) {
   const p = useProgress()
+  const keysOn = useShortcutsOn()
+  const [resultEnd, resultHidden] = useOutOfView<HTMLSpanElement>()
   const status = gateStatus(g, p)
   const shipped = status === 'shipped'
   const key = gateKey(g.legacyId)
@@ -52,6 +56,7 @@ export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?
   return (
     <div className={styles.layout}>
       <article className={styles.sheet} aria-labelledby={`title-${g.code}`}>
+        <div className={styles.page} data-pinned={resultHidden}>
         <header className={styles.head}>
           <h1 id={`title-${g.code}`} className={styles.h1}>
             <Stamp variant={shipped ? 'signoff' : 'code'}>{g.code}</Stamp>
@@ -65,6 +70,7 @@ export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?
             A gate is a shipped, public repository that proves what {range} taught. Gates, not courses, measure
             progress.
           </p>
+          <FactAlerts facts={related} />
         </header>
 
         <section className={styles.sec} aria-labelledby={`ms-${g.code}`}>
@@ -138,11 +144,11 @@ export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?
                     variant={open.length === 0 ? 'primary' : 'ghost'}
                     onClick={ship}
                     ref={fb.actionRef}
-                    aria-keyshortcuts="s"
+                    aria-keyshortcuts={keysOn ? 's' : undefined}
                   >
                     <Icon name="check" /> Ship {g.code}
                   </Button>
-                  {open.length === 0 && (
+                  {keysOn && open.length === 0 && (
                     <span className={styles.keyHint}>
                       or press <kbd>s</kbd>
                     </span>
@@ -150,6 +156,7 @@ export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?
                 </div>
               </>
             )}
+            <span ref={resultEnd} aria-hidden="true" />
             <p role="status" className="visually-hidden">
               {fb.message}
             </p>
@@ -188,6 +195,7 @@ export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?
               </Button>
             </>
           )}
+        </div>
         </div>
       </article>
       <FactsAside facts={related} title="Dated facts for this gate" subject={range} />

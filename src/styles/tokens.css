@@ -5,9 +5,11 @@
   --pad: #edf1e4;        /* computation-pad ground */
   --sheet: #f8faf3;      /* entry sheet */
   --ink: #1f2a24;        /* green-black ink */
-  --ink-2: #4a574d;      /* secondary ink (≥ 6:1 on --sheet) */
-  --ink-3: #5b685f;      /* tertiary ink: dimmed rows, captions (5.1:1 on --pad, 4.6:1 on --highlight) */
-  --rule: #c9d6be;       /* 1px rules */
+  --ink-2: #3d4a41;      /* secondary ink (8.9:1 on --sheet, 8.1:1 on --pad) */
+  --ink-3: #4a574d;      /* tertiary ink: dimmed rows, captions (7.2:1 on --sheet, 6.6:1 on --pad, 6.0:1 on --highlight) */
+  --rule: #c9d6be;       /* 1px rules on the pad */
+  --control: #718375;    /* outlines of quiet controls (3.5:1 on --pad, 3.8:1 on --sheet) */
+  --edge: #b4c4a6;       /* the sheet's drawn edge, and rules inside the sheet */
   --grid: #dde6d3;       /* visible pad grid (entry sheet only) */
   --blue: #1f4fb8;       /* blue ink: actions and the owner's sign-offs only */
   --blue-deep: #173d8f;
@@ -45,3 +47,6 @@
   --shadow-pop: 0 12px 32px -12px rgb(31 42 36 / 0.35);
   --scrim: rgb(31 42 36 / 0.4);
 }
+
+/* Breakpoints are written in em (16px = 1em) so the layout follows the reader's text size:
+   48em = 768px, 64em = 1024px, 75em = 1200px, 82.5em = 1320px, 95.5625em = 1529px, 100em = 1600px. */

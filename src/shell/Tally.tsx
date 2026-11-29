@@ -9,6 +9,7 @@ import {
   undoBulkChange,
   type Persisted,
 } from '../progress/store'
+import { setShortcutsOn, useShortcutsOn } from '../prefs'
 import { useProgress } from '../progress/useProgress'
 import { Button } from '../ui/Button'
 import { Icon } from '../ui/Icon'
@@ -24,6 +25,7 @@ export function Tally() {
   const [message, setMessage] = useState<string | null>(null)
   const [confirmReset, setConfirmReset] = useState(false)
   const [pending, setPending] = useState<Pending | null>(null)
+  const keysOn = useShortcutsOn()
 
   const download = () => {
     const blob = new Blob([exportJSON()], { type: 'application/json' })
@@ -194,8 +196,13 @@ export function Tally() {
             </Button>
           )}
         </div>
-        <p className={styles.keys}>
-          <span>Keys</span>
+        <div className={styles.keys}>
+          <label className={styles.keysToggle}>
+            <input type="checkbox" checked={keysOn} onChange={(e) => setShortcutsOn(e.target.checked)} />
+            Keyboard shortcuts
+          </label>
+          {keysOn && (
+            <p className={styles.keyList}>
           <span>
             <kbd>/</kbd> search
           </span>
@@ -205,7 +212,9 @@ export function Tally() {
           <span>
             <kbd>s</kbd> sign off, or ship a ready gate
           </span>
-        </p>
+            </p>
+          )}
+        </div>
       </div>
     </div>
   )

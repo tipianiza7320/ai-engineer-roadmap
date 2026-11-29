@@ -72,7 +72,7 @@
   color: var(--red);
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .proof button,
   .row button,
   .input {

@@ -84,7 +84,7 @@ export function FactsAside({
   const id = `facts-${placement}`
   return (
     <aside className={`${styles.aside} ${styles[placement]}`} aria-labelledby={id}>
-      <h2 id={id} className={styles.title}>
+      <h2 id={id} className={styles.title} tabIndex={-1}>
         {title}
       </h2>
       {own.length === 0 ? (
@@ -108,5 +108,32 @@ export function FactsAside({
         All dated facts <Icon name="arrowRight" size={14} />
       </Link>
     </aside>
+  )
+}
+
+/**
+ * Narrow screens only: the facts block sits below Result, so anything retired, retiring or
+ * paywalled is flagged under the lede first, with a jump down to the detail.
+ */
+export function FactAlerts({ facts: own }: { facts: Fact[] }) {
+  const urgent = own.filter((f) => f.status === 'retired' || f.status === 'upcoming' || f.status === 'paywalled')
+  if (urgent.length === 0) return null
+  const jump = () => {
+    const el = document.getElementById('facts-inline')
+    el?.scrollIntoView({ block: 'start' })
+    el?.focus({ preventScroll: true })
+  }
+  return (
+    <p className={styles.alerts}>
+      {urgent.map((f) => (
+        <Stamp key={f.code} variant={factStampVariant(f)}>
+          {f.code} · {STATUS_WORD[f.status]}
+          {f.date ? ` ${f.date}` : ''}
+        </Stamp>
+      ))}
+      <button type="button" className={styles.alertsJump} onClick={jump}>
+        See dated facts <Icon name="arrowRight" size={14} />
+      </button>
+    </p>
   )
 }

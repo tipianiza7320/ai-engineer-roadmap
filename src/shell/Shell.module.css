@@ -98,7 +98,7 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--control);
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -131,7 +131,7 @@
   display: grid;
 }
 
-@media (max-width: 1319px) {
+@media (max-width: 82.4375em) {
   .topbar {
     gap: var(--u2);
     padding: 0 var(--u3);
@@ -141,7 +141,7 @@
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .topbar {
     flex-wrap: wrap;
     height: auto;
@@ -169,7 +169,7 @@
 }
 
 /* Phones: the three-row header scrolls away instead of covering the entry. */
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .topbar {
     position: static;
   }
@@ -177,12 +177,12 @@
 
 .drawerBtn:hover {
   background: var(--sheet);
-  border-color: var(--ink-3);
+  border-color: var(--ink);
 }
 
 /* When the view row can scroll (phones), fade the trailing edge so hidden links read as "more". */
 @supports (animation-timeline: scroll()) {
-  @media (max-width: 1023px) {
+  @media (max-width: 63.9375em) {
     .views {
       animation: edge-fade linear both;
       animation-timeline: scroll(self inline);
@@ -204,7 +204,7 @@
 
 /* Laptop widths with the "Not saved" stamp showing: tighten gaps so every view link still fits.
    (At every width the stamp also takes the tally cells' slot; see Tally.module.css.) */
-@media (min-width: 1024px) and (max-width: 1319px) {
+@media (min-width: 64em) and (max-width: 82.4375em) {
   .topbar:has([data-notsaved]) {
     gap: 12px;
     padding: 0 var(--u2);
@@ -214,5 +214,21 @@
   }
   .topbar:has([data-notsaved]) .brand span {
     display: none;
+  }
+}
+
+@media (max-width: 63.9375em) {
+  .drawerBtn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 63.9375em) {
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
   }
 }

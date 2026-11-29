@@ -76,7 +76,7 @@
   border-top: 1px solid var(--rule);
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 87.4375em) {
   .side {
     display: none;
   }
@@ -96,4 +96,45 @@
 .computeLine a {
   color: var(--ink);
   font-weight: 600;
+}
+
+.title {
+  scroll-margin-top: calc(var(--topbar-h) + var(--u2));
+}
+
+/* Shown only where the facts block is below Result (see FactAlerts). */
+.alerts {
+  display: none;
+}
+
+@media (max-width: 87.4375em) {
+  .alerts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--u) var(--u2);
+    margin-top: var(--u2);
+  }
+}
+
+.alertsJump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--t-13);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Touch widths: the footer link gets a full-height target. */
+@media (max-width: 63.9375em) {
+  .all {
+    min-height: 44px;
+  }
 }

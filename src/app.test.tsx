@@ -5,6 +5,7 @@ import { RouterProvider } from 'react-router/dom'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { KEY_GATES, KEY_MILESTONES, __reloadForTests } from './progress/store'
 import { routes } from './router'
+import { setShortcutsOn } from './prefs'
 
 const renderAt = (path: string) => render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />)
 
@@ -44,6 +45,18 @@ describe('Today', () => {
     await user.click(screen.getByRole('button', { name: 'Undo sign-off' }))
     expect(screen.getByText('M03 sign-off undone.')).toBeInTheDocument()
     expect(screen.getAllByRole('button', { name: /Sign off M03/ })).toHaveLength(2)
+  })
+
+  it('signs off with the "s" key only while keyboard shortcuts are on', async () => {
+    const user = userEvent.setup()
+    renderAt('/m/03')
+    await screen.findByRole('heading', { level: 1, name: /M03/ })
+    setShortcutsOn(false)
+    await user.keyboard('s')
+    expect(localStorage.getItem(KEY_MILESTONES)).toBeNull()
+    setShortcutsOn(true)
+    await user.keyboard('s')
+    expect(JSON.parse(localStorage.getItem(KEY_MILESTONES)!)).toEqual([3])
   })
 
   it('asks before removing a sign-off that is already part of the record', async () => {

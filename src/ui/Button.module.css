@@ -37,16 +37,23 @@
 .quiet {
   background: transparent;
   color: var(--ink-2);
-  border-color: var(--rule);
+  border-color: var(--control);
   font-weight: 500;
 }
 
 .quiet:hover {
   color: var(--ink);
-  border-color: var(--ink-3);
+  border-color: var(--ink);
 }
 
 .btn:disabled {
   cursor: not-allowed;
   opacity: 0.5;
+}
+
+/* Touch widths: every button meets the 44px target. */
+@media (max-width: 63.9375em) {
+  .btn {
+    min-height: 44px;
+  }
 }

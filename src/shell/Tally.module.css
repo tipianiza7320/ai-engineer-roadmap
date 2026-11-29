@@ -37,7 +37,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--control);
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -103,7 +103,7 @@
 }
 
 /* Narrow screens: the tally gets its own full-width row with its labels kept. */
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .tally {
     order: 2;
     flex-basis: 100%;
@@ -116,7 +116,7 @@
   }
 }
 
-@media (max-width: 1319px) and (min-width: 1024px) {
+@media (max-width: 82.4375em) and (min-width: 64em) {
   .cells {
     display: none;
   }
@@ -125,7 +125,7 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 26.25em) {
   .cells {
     display: none;
   }
@@ -177,9 +177,6 @@
 }
 
 .keys {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px var(--u2);
   margin-top: var(--u2);
   padding-top: var(--u);
   border-top: 1px solid var(--rule);
@@ -187,37 +184,57 @@
   color: var(--ink-2);
 }
 
-/* Each key stays on one line with its own label. */
-.keys span {
-  white-space: nowrap;
+.keysToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u);
+  min-height: 32px;
+  font-size: var(--t-13);
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
 }
 
-.keys span:first-child {
-  font-weight: 600;
+.keysToggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ink);
+}
+
+.keyList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px var(--u2);
+  margin-top: 4px;
+}
+
+/* Each key stays on one line with its own label. */
+.keyList span {
+  white-space: nowrap;
 }
 
 .keys kbd {
   font: 600 var(--t-12) / 1 var(--font-mono);
   padding: 2px 5px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--control);
   background: var(--pad);
 }
 
 /* Laptop widths: shorten the gates label so every view link fits. */
-@media (max-width: 1319px) {
+@media (max-width: 82.4375em) {
   .long {
     display: none;
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .menuBtn {
     width: 44px;
     height: 44px;
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1319px) {
+@media (min-width: 64em) and (max-width: 82.4375em) {
   .tally:has(.notSaved) {
     gap: 12px;
   }

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router'
+import { shortcutsOn } from '../prefs'
 
 /** True when a key press belongs to a text field or a modified shortcut, not to the page. */
 export function isTypingTarget(e: KeyboardEvent): boolean {
@@ -21,7 +22,7 @@ export function useEntryKeys({ prev, next, onSign }: { prev?: string; next?: str
   })
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (isTypingTarget(e) || e.shiftKey) return
+      if (!shortcutsOn() || isTypingTarget(e) || e.shiftKey) return
       const { prev: p, next: n, onSign: s } = latest.current
       if (e.key === 'j' && n) navigate(n)
       else if (e.key === 'k' && p) navigate(p)

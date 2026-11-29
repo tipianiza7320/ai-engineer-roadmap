@@ -72,7 +72,7 @@
   font-size: var(--t-13);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .bars tr {
     display: grid;
     border-bottom: 1px solid var(--rule);

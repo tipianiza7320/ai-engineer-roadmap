@@ -5,9 +5,11 @@ colors:
   pad: "#edf1e4"
   sheet: "#f8faf3"
   ink: "#1f2a24"
-  ink-2: "#4a574d"
-  ink-3: "#5b685f"
+  ink-2: "#3d4a41"
+  ink-3: "#4a574d"
   rule: "#c9d6be"
+  edge: "#b4c4a6"
+  control: "#718375"
   grid: "#dde6d3"
   blue: "#1f4fb8"
   blue-deep: "#173d8f"
@@ -146,8 +148,8 @@ components:
     backgroundColor: "{colors.highlight}"
   entry-sheet:
     backgroundColor: "{colors.sheet}"
-    padding: "32px 48px 48px"
-    width: "760px"
+    padding: "40px 48px 48px"
+    width: "856px"
   seg-tab:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
@@ -206,9 +208,11 @@ A low-chroma green notebook palette with one blue ink, one highlighter, and two 
 - **Computation Pad** (pad): the page ground behind everything, the drawer ground, bar-chart tracks, and hover on sheet-coloured controls.
 - **Entry Sheet** (sheet): the top bar, the entry sheet, panels, the Index row hover and current-row fill, and button text on blue.
 - **Green-Black Ink** (ink): body text, headings, strong 1px borders (inputs, segmented tabs, architecture stack, popover), selected segmented tabs and architecture layers (filled ink with sheet text), and benchmark bars.
-- **Secondary Ink** (ink-2): ledes, meta lines, section labels, Index codes, stamp default, quiet-button text.
-- **Tertiary Ink** (ink-3): dimmed non-matching rows, placeholders, unverified stamps, gate "Not started" statuses, external-link glyphs. Kept at 5.1:1 on the pad and 4.6:1 on the highlighter so dimmed and marked rows stay readable.
-- **Pad Rule** (rule): every 1px divider, the rail and column borders, quiet-button border, empty tally cells, scrollbar thumb.
+- **Secondary Ink** (ink-2): meta lines, section labels, mono tags, Index codes, stamp default, quiet-button text. Prose the owner reads (ledes, topics, procedure, result notes) is always full ink.
+- **Tertiary Ink** (ink-3): dimmed non-matching rows, placeholders, unverified stamps, gate "Not started" statuses, external-link glyphs. Kept at 6.6:1 on the pad and 6.0:1 on the highlighter so dimmed and marked rows stay readable.
+- **Pad Rule** (rule): 1px dividers on the pad, the rail and column borders, empty tally cells, scrollbar thumb.
+- **Sheet Edge** (edge): the entry sheet's drawn border and the section rules inside it.
+- **Control Outline** (control): the 1px outline of quiet buttons, the menu and drawer buttons, and key hints. It is 3.5:1 on the pad, so a control's shape is visible without its label.
 - **Pad Grid** (grid): the 24px grid lines behind the entry sheet. Used nowhere else.
 - **Scrim** (scrim): the backdrop behind the Index drawer on narrow screens.
 
@@ -245,20 +249,23 @@ The built red (#b3261e) is darker than the direction contract's #C2362B, and amb
 
 ## Layout
 
-An 8px module (8, 16, 24, 32, 48). On desktop the shell is a sticky 56px top bar over a three-column body: the 288px Index rail (sticky, own scroll, 1px rule on its right), the entry sheet (content capped at 760px), and the 336px dated-facts column (1px rule on its left). Non-entry pages use a single column capped at 1120px with 32px top and 48px side padding.
+An 8px module (8, 16, 24, 32, 48). On desktop the shell is a sticky 56px top bar over a three-column body: the 288px Index rail (sticky, own scroll, 1px rule on its right), the entry sheet (856px wide at most, which leaves a 760px text column), and the 336px dated-facts column docked directly beside it (1px rule on its left). Sheet plus facts is 1240px; any width beyond that stays plain pad, closed by a 1px rule. Non-entry pages use a single column of the same 1240px outer width with 32px top and 48px side padding, so every page ends on the same line.
 
-The entry sheet shows the pad's 24px grid (1px pad-grid lines). Each content block inside the sheet is filled with sheet colour, so the grid shows in the margins and gutters between blocks. Entry sections are a 120px label column plus content, separated by 1px rules with 24px vertical padding.
+The entry area is the pad with its 24px grid (1px pad-grid lines) and one grid cell (24px) of margin. On it sits one sheet: sheet colour, a 1px sheet-edge border, and inner padding of 40px top and 48px sides and bottom (32px and 40px from 1400px to 1599px; 32px all round under 1400px; 24px by 16px with no border or grid on phones). Nothing in the sheet touches its edge or the grid. Entry sections are a 120px label column plus content, separated by 1px rules with 24px vertical padding.
 
 Responsive steps, as built:
+Breakpoints are written in em (1em = 16px), so the layout follows the reader's text size: at doubled text the app steps down to the next narrower layout and never clips. Buttons, material links, search and selects are at least 44px tall on touch widths.
+
 - **Under 1320px:** the tally drops its progress cells and shortens "Gates shipped" to "Gates", and top-bar gaps tighten to 16px, so all six view links fit in the 56px bar down to 1024px.
-- **Under 1200px:** the dated-facts column moves inline below Result; the sheet pads 32px; the architecture view stacks, and choosing a layer scrolls its detail into view and focuses it; the Result button gives way to the sticky action bar.
-- **Screens shorter than 800px** (a 768px-tall laptop) also use the sticky action bar at any width, because the Result section is below the fold there.
+- **Under 1400px:** the dated-facts column moves inline below Result (docked, it would squeeze the sheet's text column); the sheet pads 32px and keeps its 856px cap; the Result button gives way to the sticky action bar.
+- **Under 1200px:** the architecture view stacks, and choosing a layer scrolls its detail into view and focuses it; the Result button gives way to the sticky action bar.
+- **At 1400px and wider** the Result button stays in the sheet, and the sticky action bar appears only while that button is scrolled out of view, so the first viewport always holds the primary action whatever the screen height.
 - **Under 1024px:** the Index rail becomes a left drawer (up to 340px, ink right edge, scrim backdrop) opened from a 40px square button; the top bar wraps into brand, tally, and a 44px scrolling view row whose trailing edge fades while more links are hidden. Touch targets (menu button, rail rows, segmented buttons, proof buttons) grow to 44px.
 - **Under 768px:** the top bar stops being sticky so it scrolls away; the pad grid is dropped; titles go to 24px; sections stack their label above content; Index table rows become a three-column grid.
 - **Under 420px:** the tally's progress cells are hidden; the counts stay.
 
 ### Named Rules
-**The Grid Behind The Sheet Rule.** The pad grid appears only behind the entry sheet, and is dropped on phones. No other surface draws it.
+**The Grid Behind The Sheet Rule.** The grid is drawn on the pad around the entry sheet, never on the sheet itself and never under text. It appears only on entry and gate pages, and is dropped on phones.
 
 **The Fixed Columns Rule.** Filters dim in place and never reorder or hide rows; selections restyle rows where they are. Reading order is stable.
 
@@ -287,7 +294,7 @@ Firm, square, and ink-coloured by intent.
 - **Shape:** square (0px), 40px minimum height, 16px horizontal padding, 1.5px border, Public Sans 600 at 15px, optional 16px icon with an 8px gap.
 - **Primary:** blue fill, sheet text, blue border. Used for the one committing action on a surface (Sign off M06, Ship G2).
 - **Ghost:** transparent with blue text and border; hover fills with blue wash. Used for secondary actions that still do something (export and import progress).
-- **Quiet:** transparent with ink-2 text, a pad-rule border, and weight 500; hover darkens text to ink and the border to ink-3. Used for undo, clear, and cancel.
+- **Quiet:** transparent with ink-2 text, a control-outline border, and weight 500; hover darkens text and border to ink. Used for undo, clear, and cancel.
 - **Hover / Focus:** 120ms colour transitions on the ease-out curve; focus is a 2px blue outline offset 2px. Disabled drops to 50% opacity.
 
 ### Stamps
@@ -314,6 +321,8 @@ The lab entry. Header: code stamp plus 34px title, the gate meter, optional meta
 
 Undo is one click only while the sign-off is fresh: a 40px quiet "Undo sign-off" on the same row as the signed stamp, so it is in view the moment the stamp lands. Once it is part of the record it becomes a smaller 32px quiet "Remove sign-off…" that opens a pad-filled, ink-framed confirmation in place ("Remove the sign-off from 2026-11-14? …") with a red-outlined "Remove sign-off" and a focused "Keep it". Gates use the same control ("Undo shipped", "Mark not shipped…"). The ship action is labelled "Ship G2" everywhere.
 
+Under 1400px the dated facts sit below Result, so an entry or gate with anything retired, retiring or paywalled shows a stamp row under its lede ("API-02 · RETIRED 2026-08-26") with a "See dated facts" jump.
+
 After a sign-off or ship, focus moves to the new stamp (or to the sticky bar when it is showing) and a visually hidden status line announces it ("M06 signed off 2026-11-29."). Undo returns focus to the sign-off button. Keys: j and k open the next and previous entry (or gate), s signs off (or ships) the open one, and / jumps to the Index search from anywhere.
 
 ### Segmented Tabs
@@ -330,13 +339,13 @@ A ruled section beside the six-layer stack (below it under 1200px, where choosin
 ### Navigation
 The top bar is sheet-coloured with a 1px rule below. View links are 15px weight 600 in ink-2; hover goes to ink; the current view is ink with a 2px ink underline that sits on the bar's rule. The tally sits right: mono counts and 7x12px cells, pad-rule when empty and blue when signed.
 
-Under 1024px the Index opens from a 40px square drawer button (1px pad-rule border, transparent; hover fills with sheet and darkens the border to ink-3). In the rail, rows marked by a layer or filter scroll into view only when the first marked row is outside the rail's visible area, so the "Marked:" note never jumps away.
+Under 1024px the Index opens from a 40px square drawer button (44px on touch widths; 1px control-outline border, transparent; hover fills with sheet and darkens the border to ink). In the rail, rows marked by a layer or filter scroll into view only when the first marked row is outside the rail's visible area, so the "Marked:" note never jumps away.
 
 ### Inputs
 Search and select are 40px, sheet-filled, with a 1px ink border and square corners. The search field shares its border with a square icon cell. Checkboxes use ink as the accent colour. Focus uses the global blue outline (offset 0 on the search field).
 
 ### Sticky Action Bar
-Under 1200px wide, or under 800px tall, the Result button is replaced by a bar pinned to the bottom of the sheet (entries and gates): sheet fill, a 1px ink top border, 12px padding by the sheet's side padding plus the safe-area inset. Before sign-off: a mono 12px note on the left ("M01 · 5 free resources", or "G2 · 2 of 3 signed off") and the sign-off or ship button on the right. After: the blue signed stamp with the month-day and a "Next: M07 →" link, plus a quiet Undo while the sign-off is fresh. It is the focus target after signing at these widths.
+Under 1400px wide the Result button is replaced by a bar pinned to the bottom of the sheet (entries and gates): sheet fill, a 1px ink top border, 12px padding by the sheet's side padding plus the safe-area inset. Before sign-off: a mono 12px note on the left ("M01 · 5 free resources", or "G2 · 2 of 3 signed off") and the sign-off or ship button on the right. After: the blue signed stamp with the month-day and a "Next: M07 →" link, plus a quiet Undo while the sign-off is fresh. It is the focus target after signing at these widths. At 1400px and wider the same bar appears only while the Result button is out of view.
 
 ### Gate Meter
 One line under an entry title: "Counts toward gate G2 Hardened Open-Weights App …" (the gate link in ink, weight 600), then one 7x12px cell per milestone of that gate (pad-rule when open, blue when signed, a 1.5px inset ink outline for the entry you are on) and a mono uppercase count ("1 OF 3 SIGNED OFF", or "READY TO SHIP" / "SHIPPED").
@@ -345,7 +354,7 @@ One line under an entry title: "Counts toward gate G2 Hardened Open-Weights App 
 The proof behind a sign-off, under the signed stamp. Empty: a quiet "Add proof link" button and a 13px ink-2 hint. Editing: a mono label, a 40px square url input with a 1px ink border, a ghost Save and a quiet Cancel; an invalid link turns the border red and shows a red 13px message. Filled: a mono "PROOF" label, the link in 13px mono without the protocol plus an external glyph, and a quiet Edit. Esc cancels an edit, and closing the editor returns focus to the button that opened it.
 
 ### Progress Menu
-The "…" popover (360px, 1px ink border, the pop shadow). Export and Import are ghost buttons; Export becomes the primary button while the browser is not saving. Choosing a file shows a pad-filled, ink-framed comparison ("file.json, exported 2026-10-02, has 6 milestones and 1 gate. It replaces your current 9 milestones and 2 gates.") with "Replace with file" and "Keep mine" (focused). After an import or reset, a quiet "Undo import" or "Undo reset" sits beside the status line until the next change. A ruled footer lists the keys in mono kbd boxes, each key kept on one line with its label; it is hidden on touch-only devices. When storage writes fail (checked on load and on every write), a red mono "NOT SAVED" stamp-button takes the tally cells' slot in the top bar at every width and opens this menu, whose note turns red.
+The "…" popover (360px, 1px ink border, the pop shadow). Export and Import are ghost buttons; Export becomes the primary button while the browser is not saving. Choosing a file shows a pad-filled, ink-framed comparison ("file.json, exported 2026-10-02, has 6 milestones and 1 gate. It replaces your current 9 milestones and 2 gates.") with "Replace with file" and "Keep mine" (focused). After an import or reset, a quiet "Undo import" or "Undo reset" sits beside the status line until the next change. A ruled footer holds a "Keyboard shortcuts" checkbox (remembered between visits; off disables every single-key shortcut and hides the hints) and, when on, the keys in mono kbd boxes, each key kept on one line with its label. The footer is hidden on touch-only devices. When storage writes fail (checked on load and on every write), a red mono "NOT SAVED" stamp-button takes the tally cells' slot in the top bar at every width and opens this menu, whose note turns red.
 
 ## Do's and Don'ts
 

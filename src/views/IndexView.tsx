@@ -90,7 +90,6 @@ export function IndexView() {
           type="search"
           className={styles.search}
           placeholder="Search topics, tools, models, courses"
-          aria-keyshortcuts="/"
           value={filters.q}
           onChange={(e) => set({ q: e.target.value })}
         />

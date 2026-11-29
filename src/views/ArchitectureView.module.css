@@ -134,13 +134,13 @@
   color: var(--blue);
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 74.9375em) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .components {
     grid-template-columns: minmax(0, 1fr);
   }

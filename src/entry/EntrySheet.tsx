@@ -4,15 +4,17 @@ import { factsForMilestone, gateByCode, milestoneByNum } from '../content'
 import type { Milestone } from '../content/types'
 import { milestoneKey, signOff, undoSignOff } from '../progress/store'
 import { sortFacts } from '../progress/selectors'
+import { useShortcutsOn } from '../prefs'
 import { useProgress } from '../progress/useProgress'
 import { Button } from '../ui/Button'
 import { Icon } from '../ui/Icon'
 import { Stamp } from '../ui/Stamp'
-import { FactsAside } from './FactsAside'
+import { FactAlerts, FactsAside } from './FactsAside'
 import { GateMeter } from './GateMeter'
 import { ProofField } from './ProofField'
 import { UndoSignOff } from './UndoSignOff'
 import { useEntryKeys } from './useEntryKeys'
+import { useOutOfView } from './useOutOfView'
 import { useSignFeedback } from './useSignFeedback'
 import styles from './Sheet.module.css'
 
@@ -44,6 +46,8 @@ export function EntrySheet({
   note?: ReactNode
 }) {
   const p = useProgress()
+  const keysOn = useShortcutsOn()
+  const [resultEnd, resultHidden] = useOutOfView<HTMLSpanElement>()
   const key = milestoneKey(m.num)
   const done = p.milestones.includes(m.num)
   const signedOn = p.signoffs[key]
@@ -72,6 +76,7 @@ export function EntrySheet({
   return (
     <div className={styles.layout}>
       <article className={styles.sheet} aria-labelledby={`title-${m.code}`}>
+        <div className={styles.page} data-pinned={resultHidden}>
         <header className={styles.head}>
           <h1 id={`title-${m.code}`} className={styles.h1}>
             <Stamp variant={done ? 'signoff' : 'code'} title={done ? `Signed off ${signedOn ?? ''}`.trim() : undefined}>
@@ -87,6 +92,7 @@ export function EntrySheet({
           {m.hasCert && <p className={styles.meta}>Free certificate available.</p>}
           {note && <p className={styles.meta}>{note}</p>}
           <p className={styles.lede}>{m.summary}</p>
+          <FactAlerts facts={ownFacts} />
         </header>
 
         <section className={styles.sec} aria-labelledby={`topics-${m.code}`}>
@@ -160,15 +166,18 @@ export function EntrySheet({
               <>
                 <p className={styles.resultNote}>Sign off when the procedure's output is committed or written up.</p>
                 <div className={`${styles.actions} ${styles.resultAction}`}>
-                  <Button onClick={sign} ref={fb.actionRef} aria-keyshortcuts="s">
+                  <Button onClick={sign} ref={fb.actionRef} aria-keyshortcuts={keysOn ? 's' : undefined}>
                     <Icon name="check" /> Sign off {m.code}
                   </Button>
-                  <span className={styles.keyHint}>
-                    or press <kbd>s</kbd>
-                  </span>
+                  {keysOn && (
+                    <span className={styles.keyHint}>
+                      or press <kbd>s</kbd>
+                    </span>
+                  )}
                 </div>
               </>
             )}
+            <span ref={resultEnd} aria-hidden="true" />
             <p role="status" className="visually-hidden">
               {fb.message}
             </p>
@@ -214,6 +223,7 @@ export function EntrySheet({
               </Button>
             </>
           )}
+        </div>
         </div>
       </article>
       <FactsAside facts={ownFacts} title="Dated facts for this entry" />

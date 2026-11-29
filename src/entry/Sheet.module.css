@@ -1,7 +1,8 @@
-/* Entry sheet: the one place the pad's 24px grid is visible. */
+/* Entry layout: a gridded pad (the one place the 24px grid shows) holding one real sheet,
+   with the dated-facts column docked beside it. Leftover width stays plain pad. */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--facts-w);
+  grid-template-columns: minmax(0, 904px) var(--facts-w);
   min-height: 100%;
 }
 
@@ -9,20 +10,31 @@
   border-left: 1px solid var(--rule);
 }
 
+@media (min-width: 95.5625em) {
+  .layout > aside {
+    border-right: 1px solid var(--rule);
+  }
+}
+
+/* The pad under the sheet: grid on the pad colour, one grid cell of margin. */
 .sheet {
-  --sheet-px: var(--u6);
-  --sheet-pb: var(--u6);
-  padding: var(--u4) var(--sheet-px) var(--sheet-pb);
-  background-color: var(--sheet);
+  --pad-m: var(--u3);
+  padding: var(--pad-m);
+  background-color: var(--pad);
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: var(--u3) var(--u3);
   background-position: -1px -1px;
 }
 
-.sheet > * {
-  max-width: 760px;
+/* The sheet itself: a drawn edge and real inner margins, so nothing touches the grid. */
+.page {
+  --sheet-px: var(--u6);
+  --sheet-pb: var(--u6);
+  max-width: 856px;
+  padding: 40px var(--sheet-px) var(--sheet-pb);
   background: var(--sheet);
+  border: 1px solid var(--edge);
 }
 
 .head {
@@ -58,7 +70,7 @@
   margin-top: var(--u2);
   max-width: 64ch;
   font-size: var(--t-16);
-  color: var(--ink-2);
+  color: var(--ink);
 }
 
 .sec {
@@ -66,7 +78,7 @@
   grid-template-columns: 120px minmax(0, 1fr);
   gap: var(--u3);
   padding: var(--u3) 0;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--edge);
 }
 
 .secTitle {
@@ -78,7 +90,7 @@
 }
 
 .topics {
-  color: var(--ink-2);
+  color: var(--ink);
 }
 
 .materials {
@@ -114,7 +126,7 @@
 }
 
 .tag {
-  font: 500 var(--t-12) / 1.4 var(--font-mono);
+  font: 500 var(--t-13) / 1.4 var(--font-mono);
   color: var(--ink-2);
   text-align: right;
 }
@@ -131,7 +143,7 @@
 }
 
 .resultNote {
-  color: var(--ink-2);
+  color: var(--ink);
 }
 
 .signed {
@@ -178,31 +190,49 @@
   color: var(--blue);
 }
 
-@media (max-width: 1199px) {
+/* Laptop widths: a little less inner margin, so the text column stays wide. */
+@media (min-width: 87.5em) and (max-width: 99.9375em) {
+  .page {
+    --sheet-px: 40px;
+    --sheet-pb: 40px;
+    padding-top: var(--u4);
+  }
+}
+
+/* Below 1400px the facts column would squeeze the sheet, so it moves inline under Result. */
+@media (max-width: 87.4375em) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
   }
   .layout > aside {
-    border-left: 0;
+    border-inline: 0;
     border-top: 1px solid var(--rule);
   }
   .sheet {
+    --pad-m: var(--u2);
+  }
+  .page {
     --sheet-px: var(--u4);
     --sheet-pb: var(--u4);
+    max-width: 856px;
+    padding-top: var(--u4);
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
+  /* Phones: no grid, no margin, no edge; the sheet is the screen. */
   .sheet {
+    --pad-m: 0px;
+    background: var(--sheet);
+  }
+  .page {
     --sheet-px: var(--u2);
     --sheet-pb: var(--u3);
     padding-top: var(--u3);
+    border: 0;
   }
   .h1 {
     font-size: var(--t-24);
-  }
-  .sheet {
-    background-image: none;
   }
   .h1 > span:first-child {
     margin-top: 4px;
@@ -219,36 +249,50 @@
   }
 }
 
-/* Below 1200px the entry is one long column, and on short screens (a 768px-tall laptop)
-   the Result section is under the fold: in both cases the action rides in a sticky bar.
-   Taller, wider screens use the Result button. */
+/* The sticky action bar keeps the primary action in the first viewport.
+   - Below 1400px the entry is one long column: the bar replaces the Result button.
+   - Wider: the Result button stays, and the bar appears only while that button is
+     scrolled out of view (data-pinned, set by an IntersectionObserver). */
 .stickyAction {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
   display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--u2);
+  margin: var(--u2) calc(var(--sheet-px) * -1) calc(var(--sheet-pb) * -1);
+  padding: 12px var(--sheet-px) calc(12px + env(safe-area-inset-bottom));
+  background: var(--sheet);
+  border-top: 1px solid var(--ink);
 }
 
-@media (max-width: 1199px), (max-height: 800px) {
+.stickyNote {
+  font: 500 var(--t-12) / 1.3 var(--font-mono);
+  color: var(--ink-2);
+}
+
+.stickyDone {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u) var(--u2);
+}
+
+.stickyAction .nextLink {
+  min-height: 44px;
+}
+
+.page[data-pinned='true'] .stickyAction {
+  display: flex;
+}
+
+@media (max-width: 87.4375em) {
   .resultAction {
     display: none;
   }
   .stickyAction {
-    position: sticky;
-    bottom: 0;
-    z-index: 5;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--u2);
-    max-width: none;
-    margin: var(--u2) calc(var(--sheet-px) * -1) calc(var(--sheet-pb) * -1);
-    padding: 12px var(--sheet-px) calc(12px + env(safe-area-inset-bottom));
-    /* Keep the button over the 760px content column on very wide sheets. */
-    padding-right: max(var(--sheet-px), calc(100% + var(--sheet-px) - 760px));
-    background: var(--sheet);
-    border-top: 1px solid var(--ink);
-  }
-  .stickyNote {
-    font: 500 var(--t-12) / 1.3 var(--font-mono);
-    color: var(--ink-2);
   }
 }
 
@@ -284,18 +328,6 @@
   outline-offset: -2px;
 }
 
-@media (max-width: 1199px), (max-height: 800px) {
-  .stickyDone {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--u) var(--u2);
-  }
-  .stickyAction .nextLink {
-    min-height: 44px;
-  }
-}
-
 /* A lesser action beside the record (remove an old sign-off): smaller than undo and the proof buttons. */
 .small {
   min-height: 32px;
@@ -329,7 +361,7 @@
 .keyHint kbd {
   font: 600 var(--t-12) / 1 var(--font-mono);
   padding: 2px 5px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--control);
   background: var(--pad);
 }
 
@@ -339,7 +371,7 @@
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .small {
     min-height: 44px;
   }
@@ -351,4 +383,15 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--u) var(--u2);
+}
+
+/* Touch widths: material links get a 44px-tall target without changing the text. */
+@media (max-width: 63.9375em) {
+  .materials {
+    gap: 0;
+  }
+  .materials a {
+    display: inline-block;
+    padding-block: 11px;
+  }
 }
