@@ -1,0 +1,48 @@
+.meter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--u2);
+  margin-top: var(--u);
+  font-size: var(--t-13);
+  color: var(--ink-2);
+}
+
+.meter a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.progress {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u);
+  white-space: nowrap;
+}
+
+.cells {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.cells i {
+  width: 7px;
+  height: 12px;
+  background: var(--rule);
+}
+
+.cells i[data-on='true'] {
+  background: var(--blue);
+}
+
+.cells i[data-current='true'][data-on='false'] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.count {
+  font: 600 var(--t-12) / 1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}

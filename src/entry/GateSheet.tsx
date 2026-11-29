@@ -1,5 +1,6 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { facts, milestoneByNum } from '../content'
+import { facts, gates, milestoneByNum } from '../content'
 import type { Gate } from '../content/types'
 import { gateKey, shipGate, unshipGate } from '../progress/store'
 import { GATE_STATUS_LABEL, gateStatus, sortFacts } from '../progress/selectors'
@@ -8,31 +9,60 @@ import { Button } from '../ui/Button'
 import { Icon } from '../ui/Icon'
 import { Stamp } from '../ui/Stamp'
 import { FactsAside } from './FactsAside'
+import { ProofField } from './ProofField'
+import { useEntryKeys } from './useEntryKeys'
+import { useSignFeedback } from './useSignFeedback'
 import styles from './Sheet.module.css'
 
+const gatePath = (g: Gate) => `/g/${g.code.slice(1)}`
+
 /** A portfolio gate as an entry: its milestones, stack, deliverable, and the ship action. */
-export function GateSheet({ gate: g, onShipped }: { gate: Gate; onShipped?: () => void }) {
+export function GateSheet({ gate: g, onShipped, note }: { gate: Gate; onShipped?: () => void; note?: ReactNode }) {
   const p = useProgress()
   const status = gateStatus(g, p)
+  const shipped = status === 'shipped'
   const key = gateKey(g.legacyId)
+  const fresh = p.lastSigned === key
   const open = g.milestones.filter((n) => !p.milestones.includes(n))
   const related = sortFacts(facts.filter((f) => f.affects.some((n) => g.milestones.includes(n))))
+  const i = gates.indexOf(g)
+  const prev = gates[i - 1]
+  const next = gates[i + 1]
   // Word joiners keep "M06–M08" on one line.
   const range = `${milestoneByNum(g.milestones[0])?.code}⁠–⁠${milestoneByNum(g.milestones[g.milestones.length - 1])?.code}`
+  const fb = useSignFeedback(key, shipped, p.signoffs[key], 'shipped', 'marked not shipped')
+
+  const ship = () => {
+    fb.willSign()
+    shipGate(g.legacyId)
+    onShipped?.()
+  }
+  const unship = () => {
+    fb.willUndo()
+    unshipGate(g.legacyId)
+  }
+  // The "s" key only ships a gate whose milestones are all signed off; shipping early stays a deliberate click.
+  useEntryKeys({
+    prev: prev && gatePath(prev),
+    next: next && gatePath(next),
+    onSign: !shipped && open.length === 0 ? ship : undefined,
+  })
 
   return (
     <div className={styles.layout}>
       <article className={styles.sheet} aria-labelledby={`title-${g.code}`}>
         <header className={styles.head}>
           <h1 id={`title-${g.code}`} className={styles.h1}>
-            <Stamp variant={status === "shipped" ? "signoff" : "code"}>{g.code}</Stamp>
+            <Stamp variant={shipped ? 'signoff' : 'code'}>{g.code}</Stamp>
             <span>{g.title}</span>
           </h1>
           <p className={styles.meta}>
             Portfolio gate for {range} · {GATE_STATUS_LABEL[status]}
           </p>
+          {note && <p className={styles.meta}>{note}</p>}
           <p className={styles.lede}>
-            Gates are the measure of progress: a shipped, public repository that proves {range}.
+            A gate is a shipped, public repository that proves what {range} taught. Gates, not courses, measure
+            progress.
           </p>
         </header>
 
@@ -73,22 +103,21 @@ export function GateSheet({ gate: g, onShipped }: { gate: Gate; onShipped?: () =
           <p className={styles.procedure}>{g.deliverable}</p>
         </section>
 
-        <FactsAside facts={related} title="Dated facts for this gate" placement="inline" />
-
         <section className={styles.sec} aria-labelledby={`res-${g.code}`}>
           <h2 id={`res-${g.code}`} className={styles.secTitle}>
             Result
           </h2>
           <div>
-            {status === 'shipped' ? (
+            {shipped ? (
               <>
-                <p className={styles.signed}>
-                  <Stamp variant="signoff" fresh={p.lastSigned === key}>
+                <p className={styles.signed} ref={fb.stampRef} tabIndex={-1}>
+                  <Stamp variant="signoff" fresh={fresh}>
                     <Icon name="check" size={14} /> Shipped {p.signoffs[key] ?? '· date not recorded'}
                   </Stamp>
                 </p>
+                <ProofField code={key} what="The public repository for this gate." />
                 <div className={styles.actions}>
-                  <Button variant="quiet" onClick={() => unshipGate(g.legacyId)}>
+                  <Button variant="quiet" onClick={unship}>
                     Undo shipped
                   </Button>
                 </div>
@@ -100,21 +129,57 @@ export function GateSheet({ gate: g, onShipped }: { gate: Gate; onShipped?: () =
                     ? 'Every milestone is signed off. Publish the repository, then mark the gate shipped.'
                     : `Still open: ${open.map((n) => milestoneByNum(n)?.code).join(', ')}. You can still ship early if the repository proves them.`}
                 </p>
-                <div className={styles.actions}>
+                <div className={`${styles.actions} ${styles.resultAction}`}>
                   <Button
                     variant={open.length === 0 ? 'primary' : 'ghost'}
-                    onClick={() => {
-                      shipGate(g.legacyId)
-                      onShipped?.()
-                    }}
+                    onClick={ship}
+                    ref={fb.actionRef}
+                    aria-keyshortcuts="s"
                   >
                     <Icon name="check" /> Mark {g.code} shipped
                   </Button>
                 </div>
               </>
             )}
+            <p role="status" className="visually-hidden">
+              {fb.message}
+            </p>
           </div>
         </section>
+
+        <FactsAside facts={related} title="Dated facts for this gate" placement="inline" />
+
+        <div
+          className={styles.stickyAction}
+          ref={fb.stickyRef}
+          tabIndex={-1}
+          role="group"
+          aria-label={shipped ? `${g.code} shipped` : `Ship ${g.code}`}
+        >
+          {shipped ? (
+            <>
+              <span className={styles.stickyDone}>
+                <Stamp variant="signoff" fresh={fresh}>
+                  <Icon name="check" size={14} /> Shipped {p.signoffs[key]?.slice(5) ?? ''}
+                </Stamp>
+              </span>
+              {fresh && (
+                <Button variant="quiet" onClick={unship}>
+                  Undo
+                </Button>
+              )}
+            </>
+          ) : (
+            <>
+              <span className={styles.stickyNote}>
+                {g.code} · {g.milestones.length - open.length} of {g.milestones.length} signed off
+              </span>
+              <Button variant={open.length === 0 ? 'primary' : 'ghost'} onClick={ship}>
+                <Icon name="check" /> Ship {g.code}
+              </Button>
+            </>
+          )}
+        </div>
       </article>
       <FactsAside facts={related} title="Dated facts for this gate" />
     </div>

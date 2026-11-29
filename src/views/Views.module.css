@@ -12,7 +12,7 @@
 
 .lede {
   margin-top: var(--u2);
-  max-width: 68ch;
+  max-width: 60ch;
   font-size: var(--t-16);
   color: var(--ink-2);
 }
@@ -49,6 +49,8 @@
 /* Segmented tabs (role=tablist / radiogroup). Square, ink, no pastel chips. */
 .seg {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   border: 1px solid var(--ink);
 }
 
@@ -98,5 +100,74 @@
   }
   .seg button {
     flex: 1 0 auto;
+  }
+}
+
+/* Completion record: one ruled line per shipped gate. */
+.record {
+  margin-top: var(--u4);
+  border-top: 1px solid var(--ink);
+}
+
+.record li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px var(--u2);
+  align-items: baseline;
+  padding: var(--u2) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.record li > :first-child {
+  justify-self: start;
+}
+
+.record li > :not(:first-child) {
+  grid-column: 2;
+}
+
+.recordTitle {
+  font-weight: 700;
+}
+
+.recordLink {
+  display: inline-flex;
+  gap: 6px;
+  font: 500 var(--t-13) / 1.4 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .record li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .record li > :not(:first-child) {
+    grid-column: 1;
+  }
+}
+
+.details {
+  margin-top: var(--u3);
+  font-size: var(--t-13);
+  color: var(--ink-2);
+}
+
+.details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.details code {
+  display: block;
+  margin-top: var(--u);
+  padding: var(--u) var(--u2);
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1023px) {
+  .seg button {
+    min-height: 44px;
   }
 }

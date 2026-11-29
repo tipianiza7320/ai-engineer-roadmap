@@ -3,10 +3,14 @@ import type { Gate, Milestone } from '../content/types'
 import {
   KEY_GATES,
   KEY_MILESTONES,
+  KEY_PROOFS,
   KEY_SIGNOFFS,
   __reloadForTests,
   applyImport,
+  describeProgress,
   exportJSON,
+  setProof,
+  undoBulkChange,
   getSnapshot,
   parseImport,
   reset,
@@ -14,7 +18,7 @@ import {
   signOff,
   undoSignOff,
 } from './store'
-import { gateStatus, matchMilestone, selectCurrentEntry } from './selectors'
+import { gateStatus, matchMilestone, parseIndexFilters, selectCurrentEntry } from './selectors'
 
 const ms = (num: number, extra: Partial<Milestone> = {}): Milestone => ({
   code: `M${String(num).padStart(2, '0')}` as Milestone['code'],
@@ -86,10 +90,68 @@ describe('progress store', () => {
     expect(parseImport('{"hello":1}').ok).toBe(false)
     expect(parseImport('nope').ok).toBe(false)
   })
+
+  it('undoes an import or a reset, but only until the next change', () => {
+    signOff(1, '2026-09-01')
+    reset()
+    expect(getSnapshot().undo).toBe('reset')
+    undoBulkChange()
+    expect(getSnapshot().milestones).toEqual([1])
+    expect(getSnapshot().undo).toBeNull()
+
+    const parsed = parseImport(JSON.stringify({ app: 'ai-engineer-roadmap', exportedOn: '2026-10-02', milestones: [4] }))
+    expect(parsed.ok && parsed.exportedOn).toBe('2026-10-02')
+    if (parsed.ok) applyImport(parsed.value)
+    expect(getSnapshot().milestones).toEqual([4])
+    signOff(5)
+    undoBulkChange() // a later change ends the undo window
+    expect(getSnapshot().milestones).toEqual([4, 5])
+  })
+
+  it('keeps the original date when a sign-off is undone and signed again', () => {
+    signOff(6, '2026-10-10')
+    undoSignOff(6)
+    signOff(6)
+    expect(getSnapshot().signoffs.M06).toBe('2026-10-10')
+  })
+
+  it('stores only http(s) proof links and exports them', () => {
+    expect(setProof('M06', 'javascript:alert(1)')).toBe(false)
+    expect(setProof('M06', 'https://github.com/me/repo/commit/abc')).toBe(true)
+    expect(JSON.parse(localStorage.getItem(KEY_PROOFS)!)).toEqual({ M06: 'https://github.com/me/repo/commit/abc' })
+    expect(JSON.parse(exportJSON()).proofs.M06).toContain('github.com')
+    setProof('M06', null)
+    expect(getSnapshot().proofs).toEqual({})
+    // What people paste: no scheme. Assume https, but still require a real host.
+    expect(setProof('G2', 'github.com/me/hardened-app')).toBe(true)
+    expect(getSnapshot().proofs.G2).toBe('https://github.com/me/hardened-app')
+    expect(setProof('G2', 'not a link')).toBe(false)
+    expect(setProof('G2', 'hello')).toBe(false)
+  })
+
+  it('flags a browser that cannot save before anything is signed', () => {
+    const original = Storage.prototype.setItem
+    Storage.prototype.setItem = () => {
+      throw new DOMException('full', 'QuotaExceededError')
+    }
+    try {
+      __reloadForTests()
+      expect(getSnapshot().saved).toBe(false)
+    } finally {
+      Storage.prototype.setItem = original
+    }
+    __reloadForTests()
+    expect(getSnapshot().saved).toBe(true)
+  })
+
+  it('pluralizes progress descriptions', () => {
+    expect(describeProgress({ milestones: [1], gates: ['gate-1'] })).toBe('1 milestone and 1 gate')
+    expect(describeProgress({ milestones: [1, 2], gates: [] })).toBe('2 milestones and 0 gates')
+  })
 })
 
 describe('selectors', () => {
-  const p = (m: number[], g: string[] = []) => ({ milestones: m, gates: g, signoffs: {}, saved: true, lastSigned: null })
+  const p = (m: number[], g: string[] = []) => ({ milestones: m, gates: g, signoffs: {}, proofs: {}, saved: true, lastSigned: null, undo: null })
 
   it('derives gate status without any locked state', () => {
     expect(gateStatus(gates[0], p([]))).toBe('not-started')
@@ -109,8 +171,11 @@ describe('selectors', () => {
     expect(selectCurrentEntry(milestones, gates, p([1, 2, 3], ['gate-1']))).toEqual({ kind: 'complete' })
   })
 
-  it('matches search, stage and certificate filters', () => {
-    const f = { q: '', stage: 'all' as const, cert: false }
+  it('matches search, gate and certificate filters', () => {
+    const f = { q: '', gate: 'all' as const, cert: false }
+    expect(milestones.filter((m) => matchMilestone(m, { ...f, gate: 'G1' })).map((m) => m.num)).toEqual([1, 2])
+    expect(milestones.filter((m) => matchMilestone(m, { ...f, gate: 'appendix' })).map((m) => m.num)).toEqual([3])
+    expect(parseIndexFilters(new URLSearchParams('gate=G9&cert=1'))).toEqual({ q: '', gate: 'all', cert: true })
     expect(milestones.filter((m) => matchMilestone(m, { ...f, q: 'vector' })).map((m) => m.num)).toEqual([3])
     expect(milestones.filter((m) => matchMilestone(m, { ...f, q: 'm03' })).map((m) => m.num)).toEqual([3])
     expect(milestones.filter((m) => matchMilestone(m, { ...f, cert: true })).map((m) => m.num)).toEqual([3])

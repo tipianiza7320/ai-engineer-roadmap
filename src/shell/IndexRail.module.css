@@ -54,7 +54,11 @@ a.gate:hover .gateName {
   color: var(--blue);
 }
 
+/* The payoff state: boxed like a stamp, in ink (blue is kept for the shipped sign-off). */
 .ready {
+  align-self: start;
+  padding: 1px 5px 0;
+  border: 1.5px solid var(--ink);
   color: var(--ink);
 }
 
@@ -143,4 +147,11 @@ a.gate:hover .gateName {
 
 .signedStamp {
   white-space: nowrap;
+}
+
+/* Touch screens (the drawer): rows and gate headings meet the 44px target. */
+@media (max-width: 1023px) {
+  .row {
+    min-height: 44px;
+  }
 }

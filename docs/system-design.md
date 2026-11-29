@@ -10,7 +10,7 @@ Stack versions were checked against current docs (Context7) and the npm registry
 1. Show the current entry ("next step first"): the lowest unsigned milestone, or a gate once all its milestones are signed but it isn't shipped yet.
 2. Sign off milestones and mark gates shipped, with the date stamped. Undo is allowed.
 3. Browse all 14 entries by stable code (`/m/06`), and the 4 gates (`/g/2`).
-4. Index: search plus stage and certificate filters that **dim in place** (no reordering), and the Vector DB picker.
+4. Index: search plus gate and certificate filters that **dim in place** (no reordering), and the Vector DB picker.
 5. Architecture map: selecting a layer marks its milestones in the Index rail.
 6. Dated facts: API retirements and lab/course checks, each with source and `checkedOn`. Facts that haven't been checked show "unverified".
 7. Benchmarks: two comparisons, each with source and measured-on date.
@@ -59,7 +59,7 @@ Stack versions were checked against current docs (Context7) and the npm registry
 - **Content is static and immutable.** It's imported at build time, with no fetching and no loaders.
 - **Progress is the only mutable state.** It lives in one external store module, not React context. Components read it through `useProgress()`, a wrapper over `useSyncExternalStore`.
 - **Derived state is computed by pure selectors** (`selectCurrentEntry`, `gateStatus`, `matchMilestone`). These are fully unit-tested and memoized by input identity.
-- **URL state:** the route identifies the entity (`/m/06`). Index filters live in the query string (`/index?q=react&stage=rag-oss&cert=1`), so filtered views can be linked and survive reloads. The selected architecture layer is `/architecture?layer=L4`.
+- **URL state:** the route identifies the entity (`/m/06`). Index filters live in the query string (`/index?q=react&gate=G3&cert=1`), so filtered views can be linked and survive reloads. The selected architecture layer is `/architecture?layer=L4`.
 
 ### Routes (data mode, `createHashRouter`)
 
@@ -137,6 +137,8 @@ interface Progress {
   milestones: readonly number[];          // ↔ ai_roadmap_completed_m_2026 (unchanged format)
   gates: readonly string[];               // ↔ ai_roadmap_completed_g_2026 ('gate-1'… unchanged)
   signoffs: Readonly<Record<string, string>>; // ↔ ai_roadmap_signoffs_2026 {"M06":"2026-11-29","G2":…}
+  proofs: Readonly<Record<string, string>>;   // ↔ ai_roadmap_proofs_2026 {"M06":"https://…"} (http/https only)
+  // in memory only: saved, lastSigned, undo: "import" | "reset" | null
 }
 ```
 
@@ -230,12 +232,13 @@ Primitives: Stamp · Button (primary=blue ink, ghost) · Rule · SectionLabel ·
 
 ## 8a. As built (2026-11-29): deviations from this design
 
+- **Critique round (2026-11-29):** the Index filters by gate (`?gate=G1…G4|appendix`) instead of stage, matching the rail. Import parses first and shows a comparison before replacing. Import and reset keep the replaced progress in memory for "Undo" until the next change. Undoing a sign-off remembers its date for the session, so re-signing restores it. A fourth key, `ai_roadmap_proofs_2026`, stores a proof link per sign-off and travels in export files (optional field, so old exports still import). Keys: `/` (shell, to `/index?focus=search`), and `j`, `k` and `s` (entry and gate sheets, `useEntryKeys`). `?focus=search|vdb` is consumed and removed by the Index view, and the shell skips its focus-main step when it is present.
 - **Test pool:** Vitest uses `pool: 'threads'`. The default forks pool timed out on the owner's Windows machine.
 - **Test types:** tests are type-checked through `tsconfig.test.json`, which adds the jest-dom matcher types. The app config excludes `*.test.*`.
 - **Benchmarks:** `BenchmarkMode` gained optional `title` and `takeaway`, because the second comparison changes both per mode.
 - **API-03 (hosted fine-tuning):** set to `upcoming`. The old file filed it under "Already Sunset", but its halt date (2026-12-15) hadn't passed yet.
 - **Highlighter token:** `--highlight` marks layer-selected rows, so blue stays reserved for actions and sign-offs.
-- **Bundle:** the initial JS is 124 KB gzip, 4 KB over the 120 KB budget, almost all of it React and React Router. Revisit if it grows: lazy-load the Benchmarks and Architecture routes.
+- **Bundle:** the initial JS is 129 KB gzip (after the critique round), 9 KB over the 120 KB budget, almost all of it React and React Router. Revisit if it grows: lazy-load the Benchmarks and Architecture routes.
 - **Route errors:** `RouteError` shows real failures. `NotFound` only handles unknown paths.
 - **Known dev-only advisories:** `npm audit` reports 4 moderate advisories in glob/minimatch through workbox-build (build time only, never shipped). Re-check when vite-plugin-pwa updates.
 

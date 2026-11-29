@@ -6,7 +6,7 @@
   --sheet: #f8faf3;      /* entry sheet */
   --ink: #1f2a24;        /* green-black ink */
   --ink-2: #4a574d;      /* secondary ink (≥ 6:1 on --sheet) */
-  --ink-3: #66736a;      /* tertiary ink: dimmed rows, captions (≥ 4.5:1 on --pad) */
+  --ink-3: #5b685f;      /* tertiary ink: dimmed rows, captions (5.1:1 on --pad, 4.6:1 on --highlight) */
   --rule: #c9d6be;       /* 1px rules */
   --grid: #dde6d3;       /* visible pad grid (entry sheet only) */
   --blue: #1f4fb8;       /* blue ink: actions and the owner's sign-offs only */

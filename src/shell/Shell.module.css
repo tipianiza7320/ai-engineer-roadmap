@@ -131,10 +131,13 @@
   display: grid;
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 1319px) {
   .topbar {
-    gap: var(--u3);
+    gap: var(--u2);
     padding: 0 var(--u3);
+  }
+  .views {
+    gap: var(--u2);
   }
 }
 
@@ -175,4 +178,39 @@
 .drawerBtn:hover {
   background: var(--sheet);
   border-color: var(--ink-3);
+}
+
+/* When the view row can scroll (phones), fade the trailing edge so hidden links read as "more". */
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 1023px) {
+    .views {
+      animation: edge-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+}
+
+@keyframes edge-fade {
+  from {
+    mask-image: linear-gradient(to right, var(--ink) calc(100% - 40px), transparent);
+  }
+  99% {
+    mask-image: linear-gradient(to right, var(--ink) calc(100% - 40px), transparent);
+  }
+  to {
+    mask-image: none;
+  }
+}
+
+/* Laptop widths with the "Not saved" stamp showing: make room so every view link still fits. */
+@media (min-width: 1024px) and (max-width: 1319px) {
+  .topbar:has([data-notsaved]) {
+    gap: 12px;
+  }
+  .topbar:has([data-notsaved]) .views {
+    gap: 12px;
+  }
+  .topbar:has([data-notsaved]) .brand span {
+    display: none;
+  }
 }

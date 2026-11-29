@@ -1,43 +1,65 @@
-import { useId } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { milestones, vectorDbPicks } from '../content'
-import type { Stage } from '../content/types'
 import { milestoneKey } from '../progress/store'
-import { STAGE_LABEL, hasActiveFilters, matchMilestone, type IndexFilters } from '../progress/selectors'
+import {
+  GATE_FILTERS,
+  hasActiveFilters,
+  matchMilestone,
+  parseIndexFilters,
+  type GateFilter,
+  type IndexFilters,
+} from '../progress/selectors'
 import { useProgress } from '../progress/useProgress'
 import { Button } from '../ui/Button'
 import { Icon } from '../ui/Icon'
+import { Segmented } from '../ui/Segmented'
 import styles from './IndexView.module.css'
 import v from './Views.module.css'
 import { useTitle } from './useTitle'
 
-const STAGES: (Stage | 'all')[] = ['all', 'foundations', 'prompt-safety', 'rag-oss', 'agents-multi']
-const isStage = (s: string | null): s is Stage => !!s && (STAGES as string[]).includes(s) && s !== 'all'
+const GATE_LABEL: Record<GateFilter, string> = {
+  all: 'All',
+  G1: 'G1',
+  G2: 'G2',
+  G3: 'G3',
+  G4: 'G4',
+  appendix: 'Appendix',
+}
 
 export function IndexView() {
   useTitle('Index')
   const p = useProgress()
   const [params, setParams] = useSearchParams()
-  const filters: IndexFilters = {
-    q: params.get('q') ?? '',
-    stage: isStage(params.get('stage')) ? (params.get('stage') as Stage) : 'all',
-    cert: params.get('cert') === '1',
-  }
+  const filters = parseIndexFilters(params)
+  const dbId = params.get('db') ?? ''
+  const focus = params.get('focus')
   const set = (patch: Partial<IndexFilters>) => {
     const next = { ...filters, ...patch }
     const sp = new URLSearchParams()
     if (next.q) sp.set('q', next.q)
-    if (next.stage !== 'all') sp.set('stage', next.stage)
+    if (next.gate !== 'all') sp.set('gate', next.gate)
     if (next.cert) sp.set('cert', '1')
-    const db = params.get('db')
-    if (db) sp.set('db', db)
+    if (dbId) sp.set('db', dbId)
     setParams(sp, { replace: true })
   }
   const matches = new Set(milestones.filter((m) => matchMilestone(m, filters)).map((m) => m.num))
   const active = hasActiveFilters(filters)
   const searchId = useId()
+  const searchRef = useRef<HTMLInputElement>(null)
+  const vdbRef = useRef<HTMLSelectElement>(null)
 
-  const dbId = params.get('db') ?? ''
+  // ?focus=search (the "/" key) and ?focus=vdb (the link from M09) land on their control, once.
+  useEffect(() => {
+    if (focus !== 'search' && focus !== 'vdb') return
+    const el = focus === 'search' ? searchRef.current : vdbRef.current
+    el?.focus({ preventScroll: focus === 'search' })
+    if (focus === 'vdb') el?.scrollIntoView({ block: 'center' })
+    const sp = new URLSearchParams(params)
+    sp.delete('focus')
+    setParams(sp, { replace: true })
+  }, [focus, params, setParams])
+
   const pick = vectorDbPicks.find((d) => d.id === dbId)
 
   return (
@@ -46,8 +68,8 @@ export function IndexView() {
         Index
       </h1>
       <p className={v.lede}>
-        All fourteen entries in order. Search and filters mark what matches; nothing moves, so each entry keeps its
-        place.
+        All fourteen entries in order, grouped by the gate each one counts toward. Search and filters mark what
+        matches; nothing moves, so each entry keeps its place.
       </p>
 
       <div className={styles.controls} role="search">
@@ -57,25 +79,20 @@ export function IndexView() {
         </label>
         <input
           id={searchId}
+          ref={searchRef}
           type="search"
           className={styles.search}
           placeholder="Search topics, tools, models, courses"
+          aria-keyshortcuts="/"
           value={filters.q}
           onChange={(e) => set({ q: e.target.value })}
         />
-        <div className={v.seg} role="radiogroup" aria-label="Stage">
-          {STAGES.map((s) => (
-            <button
-              key={s}
-              type="button"
-              role="radio"
-              aria-checked={filters.stage === s}
-              onClick={() => set({ stage: s })}
-            >
-              {s === 'all' ? 'All' : STAGE_LABEL[s].split(' ')[0]}
-            </button>
-          ))}
-        </div>
+        <Segmented
+          label="Gate"
+          options={GATE_FILTERS.map((g) => ({ value: g, label: GATE_LABEL[g] }))}
+          value={filters.gate}
+          onChange={(gate) => set({ gate })}
+        />
         <label className={styles.check}>
           <input type="checkbox" checked={filters.cert} onChange={(e) => set({ cert: e.target.checked })} />
           Free certificate only
@@ -87,9 +104,13 @@ export function IndexView() {
           ? `${milestones.length} entries · ${p.milestones.length} signed off`
           : matches.size === 0
             ? 'No entries match.'
-            : `${matches.size} of ${milestones.length} entries match${matches.size <= 4 ? `: ${milestones.filter((m) => matches.has(m.num)).map((m) => m.code).join(", ")}` : ""}`}
+            : `${matches.size} of ${milestones.length} entries match${matches.size <= 4 ? `: ${milestones.filter((m) => matches.has(m.num)).map((m) => m.code).join(', ')}` : ''}`}
         {active && (
-          <Button variant="quiet" className={styles.clear} onClick={() => setParams(dbId ? { db: dbId } : {}, { replace: true })}>
+          <Button
+            variant="quiet"
+            className={styles.clear}
+            onClick={() => setParams(dbId ? { db: dbId } : {}, { replace: true })}
+          >
             Clear filters
           </Button>
         )}
@@ -100,7 +121,6 @@ export function IndexView() {
           <tr>
             <th scope="col">Code</th>
             <th scope="col">Entry</th>
-            <th scope="col">Stage</th>
             <th scope="col">Gate</th>
             <th scope="col">Signed off</th>
           </tr>
@@ -121,7 +141,6 @@ export function IndexView() {
                     {active && !match ? ' · not matching' : ''}
                   </span>
                 </td>
-                <td className={styles.stage}>{STAGE_LABEL[m.stage].split(' ').slice(1).join(' ')}</td>
                 <td className={styles.code}>{m.gate ?? 'Appendix'}</td>
                 <td className={styles.signed}>
                   {signed ? (p.signoffs[milestoneKey(m.num)] ?? 'Yes') : <span className={styles.no}>Open</span>}
@@ -135,13 +154,17 @@ export function IndexView() {
       <section className={v.section} aria-labelledby="vdb-title">
         <div className={v.sectionHead}>
           <h2 id="vdb-title" className={v.h2}>
-            Vector database picker <span className={styles.forCode}>for M09</span>
+            Vector database picker{' '}
+            <Link to="/m/09" className={styles.forCode}>
+              for M09
+            </Link>
           </h2>
         </div>
         <div className={styles.vdb}>
           <label className={styles.vdbLabel}>
             What matters most for your stack?
             <select
+              ref={vdbRef}
               value={dbId}
               onChange={(e) => {
                 const sp = new URLSearchParams(params)

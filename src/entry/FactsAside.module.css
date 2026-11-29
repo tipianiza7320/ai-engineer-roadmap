@@ -15,8 +15,11 @@
   border-top: 1px solid var(--rule);
 }
 
-.status {
-  margin-bottom: var(--u);
+.code {
+  margin-right: 6px;
+  font: 500 var(--t-12) / 1 var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
 }
 
 .name {
@@ -36,8 +39,9 @@
 
 .check {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--u2);
+  gap: var(--u) var(--u2);
   margin-top: var(--u);
 }
 

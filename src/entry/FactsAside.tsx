@@ -17,18 +17,14 @@ function factStampVariant(f: Fact) {
   return f.status === 'retired' ? 'retired' : f.status === 'upcoming' || f.status === 'paywalled' ? 'upcoming' : 'plain'
 }
 
-/** One dated fact: code + status date, name, successor, and its verification stamp. */
+/** One dated fact: code beside its name, the successor, then status date, verification stamp and source. */
 export function FactItem({ fact, headingLevel = 3 }: { fact: Fact; headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? 'h2' : 'h3'
   return (
     <article className={styles.fact}>
-      <p className={styles.status}>
-        <Stamp variant={factStampVariant(fact)}>
-          {fact.code} · {STATUS_WORD[fact.status]}
-          {fact.date ? ` ${fact.date}` : ''}
-        </Stamp>
-      </p>
-      <H className={styles.name}>{fact.name}</H>
+      <H className={styles.name}>
+        <span className={styles.code}>{fact.code}</span> {fact.name}
+      </H>
       {fact.successor ? (
         <p className={styles.body}>
           <span className={styles.lead}>Use instead:</span> {fact.successor}
@@ -37,6 +33,10 @@ export function FactItem({ fact, headingLevel = 3 }: { fact: Fact; headingLevel?
         <p className={styles.body}>{fact.detail}</p>
       )}
       <p className={styles.check}>
+        <Stamp variant={factStampVariant(fact)}>
+          {STATUS_WORD[fact.status]}
+          {fact.date ? ` ${fact.date}` : ''}
+        </Stamp>
         {fact.checkedOn ? (
           <Stamp variant="checked">Checked {fact.checkedOn}</Stamp>
         ) : (

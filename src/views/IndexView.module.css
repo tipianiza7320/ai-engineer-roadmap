@@ -97,7 +97,6 @@
 .table tr[data-match='false'] td,
 .table tr[data-match='false'] .code,
 .table tr[data-match='false'] .sub,
-.table tr[data-match='false'] .stage,
 .table tr[data-match='false'] .no {
   color: var(--ink-3);
 }
@@ -134,11 +133,6 @@
   color: var(--ink-2);
 }
 
-.stage {
-  font-size: var(--t-13);
-  color: var(--ink-2);
-}
-
 .signed {
   font: 600 var(--t-13) / 1.4 var(--font-mono);
   color: var(--blue);
@@ -164,11 +158,14 @@
 
 .vdbLabel {
   display: grid;
+  min-width: 0;
   gap: var(--u);
   font-weight: 600;
 }
 
 .vdbLabel select {
+  width: 100%;
+  min-width: 0;
   height: 40px;
   padding: 0 var(--u);
   border: 1px solid var(--ink);
@@ -210,8 +207,7 @@
     border: 0;
     padding: 0;
   }
-  .table td.stage,
-  .table td:nth-child(4) {
+  .table td:nth-child(3) {
     display: none;
   }
   .vdb {

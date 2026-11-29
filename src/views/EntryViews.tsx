@@ -43,9 +43,10 @@ export function RouteError() {
       <p className={styles.lede}>
         Your progress is saved and was not changed. <Link to="/">Go back to today's entry</Link>, or reload the page.
       </p>
-      <p className={styles.lede}>
+      <details className={styles.details}>
+        <summary>Technical details</summary>
         <code>{error instanceof Error ? error.message : String(error)}</code>
-      </p>
+      </details>
     </section>
   )
 }

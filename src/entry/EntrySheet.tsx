@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { factsForMilestone, gateByCode, milestoneByNum } from '../content'
 import type { Milestone } from '../content/types'
@@ -8,40 +9,82 @@ import { Button } from '../ui/Button'
 import { Icon } from '../ui/Icon'
 import { Stamp } from '../ui/Stamp'
 import { FactsAside } from './FactsAside'
+import { GateMeter } from './GateMeter'
+import { ProofField } from './ProofField'
+import { useEntryKeys } from './useEntryKeys'
+import { useSignFeedback } from './useSignFeedback'
 import styles from './Sheet.module.css'
 
+const entryPath = (m: Milestone) => `/m/${m.code.slice(1)}`
+
+/** Link text whose last word and external glyph never separate when the title wraps. */
+function ExternalText({ text }: { text: string }) {
+  const cut = text.lastIndexOf(' ')
+  return (
+    <>
+      {cut > 0 ? text.slice(0, cut + 1) : ''}
+      <span className={styles.nowrap}>
+        {cut > 0 ? text.slice(cut + 1) : text}
+        <Icon name="external" size={14} label="opens in a new tab" />
+      </span>
+    </>
+  )
+}
+
 /** A milestone as a lab entry: Objective, Topics, Materials, Procedure, Result. */
-export function EntrySheet({ milestone: m, onSignedOff }: { milestone: Milestone; onSignedOff?: (num: number) => void }) {
+export function EntrySheet({
+  milestone: m,
+  onSignedOff,
+  note,
+}: {
+  milestone: Milestone
+  onSignedOff?: (num: number) => void
+  /** Extra context line under the meta, e.g. Today's "last sign-off". */
+  note?: ReactNode
+}) {
   const p = useProgress()
   const key = milestoneKey(m.num)
   const done = p.milestones.includes(m.num)
   const signedOn = p.signoffs[key]
+  const fresh = p.lastSigned === key
   const gate = m.gate ? gateByCode(m.gate) : undefined
   const next = milestoneByNum(m.num + 1)
+  const prev = milestoneByNum(m.num - 1)
   const ownFacts = sortFacts(factsForMilestone(m.num))
+  const fb = useSignFeedback(key, done, signedOn, 'signed off', 'sign-off undone')
+
   const sign = () => {
+    fb.willSign()
     signOff(m.num)
     onSignedOff?.(m.num)
   }
+  const undo = () => {
+    fb.willUndo()
+    undoSignOff(m.num)
+  }
+  useEntryKeys({
+    prev: prev && entryPath(prev),
+    next: next && entryPath(next),
+    onSign: done ? undefined : sign,
+  })
 
   return (
     <div className={styles.layout}>
       <article className={styles.sheet} aria-labelledby={`title-${m.code}`}>
         <header className={styles.head}>
           <h1 id={`title-${m.code}`} className={styles.h1}>
-            <Stamp variant={done ? "signoff" : "code"}>{m.code}</Stamp>
+            <Stamp variant={done ? 'signoff' : 'code'} title={done ? `Signed off ${signedOn ?? ''}`.trim() : undefined}>
+              {m.code}
+            </Stamp>
             <span>{m.title}</span>
           </h1>
-          <p className={styles.meta}>
-            {gate ? (
-              <>
-                Feeds <Link to={`/g/${gate.code.slice(1)}`}>{gate.code} {gate.title}</Link>
-              </>
-            ) : (
-              'Appendix: continued learning, not part of a gate'
-            )}
-            {m.hasCert && <> · Free certificate available</>}
-          </p>
+          {gate ? (
+            <GateMeter gate={gate} current={m.num} />
+          ) : (
+            <p className={styles.meta}>Appendix: continued learning after the four gates, not part of one.</p>
+          )}
+          {m.hasCert && <p className={styles.meta}>Free certificate available.</p>}
+          {note && <p className={styles.meta}>{note}</p>}
           <p className={styles.lede}>{m.summary}</p>
         </header>
 
@@ -56,18 +99,28 @@ export function EntrySheet({ milestone: m, onSignedOff }: { milestone: Milestone
           <h2 id={`materials-${m.code}`} className={styles.secTitle}>
             Materials
           </h2>
-          <ul className={styles.materials}>
-            {m.resources.map((r) => (
-              <li key={r.url + r.name}>
-                <a href={r.url} target="_blank" rel="noreferrer">
-                  {r.name}
-                  <Icon name="external" size={14} label="opens in a new tab" />
-                </a>
-                <span className={styles.tag}>{r.tag}</span>
-                {r.cost && <span className={styles.cost}>{r.cost}</span>}
-              </li>
-            ))}
-          </ul>
+          <div>
+            <ul className={styles.materials}>
+              {m.resources.map((r, i) => (
+                <li key={r.url + r.name}>
+                  <a href={r.url} target="_blank" rel="noreferrer">
+                    <ExternalText text={r.name} />
+                  </a>
+                  <span className={styles.tag}>{r.tag}</span>
+                  {i === 0 && m.resources.length > 1 && <span className={styles.startHere}>Start here</span>}
+                  {r.cost && <span className={styles.cost}>{r.cost}</span>}
+                </li>
+              ))}
+            </ul>
+            {m.num === 9 && (
+              <p className={styles.toolLink}>
+                Choosing a database for the procedure?{' '}
+                <Link to="/index?focus=vdb">
+                  Use the vector database picker <Icon name="arrowRight" size={14} />
+                </Link>
+              </p>
+            )}
+          </div>
         </section>
 
         <section className={styles.sec} aria-labelledby={`procedure-${m.code}`}>
@@ -77,8 +130,6 @@ export function EntrySheet({ milestone: m, onSignedOff }: { milestone: Milestone
           <p className={styles.procedure}>{m.action}</p>
         </section>
 
-        <FactsAside facts={ownFacts} title="Dated facts for this entry" placement="inline" />
-
         <section className={styles.sec} aria-labelledby={`result-${m.code}`}>
           <h2 id={`result-${m.code}`} className={styles.secTitle}>
             Result
@@ -86,18 +137,19 @@ export function EntrySheet({ milestone: m, onSignedOff }: { milestone: Milestone
           <div>
             {done ? (
               <>
-                <p className={styles.signed}>
-                  <Stamp variant="signoff" fresh={p.lastSigned === key}>
+                <p className={styles.signed} ref={fb.stampRef} tabIndex={-1}>
+                  <Stamp variant="signoff" fresh={fresh}>
                     <Icon name="check" size={14} /> Signed off {signedOn ?? '· date not recorded'}
                   </Stamp>
                 </p>
+                <ProofField code={key} what="A commit, repository, or write-up that shows the procedure's output." />
                 <div className={styles.actions}>
                   {next && (
-                    <Link to={`/m/${next.code.slice(1)}`} className={styles.nextLink}>
+                    <Link to={entryPath(next)} className={styles.nextLink}>
                       Next: {next.code} {next.title} <Icon name="arrowRight" size={14} />
                     </Link>
                   )}
-                  <Button variant="quiet" onClick={() => undoSignOff(m.num)}>
+                  <Button variant="quiet" onClick={undo}>
                     Undo sign-off
                   </Button>
                 </div>
@@ -106,27 +158,58 @@ export function EntrySheet({ milestone: m, onSignedOff }: { milestone: Milestone
               <>
                 <p className={styles.resultNote}>Sign off when the procedure's output is committed or written up.</p>
                 <div className={`${styles.actions} ${styles.resultAction}`}>
-                  <Button onClick={sign}>
+                  <Button onClick={sign} ref={fb.actionRef} aria-keyshortcuts="s">
                     <Icon name="check" /> Sign off {m.code}
                   </Button>
                 </div>
               </>
             )}
+            <p role="status" className="visually-hidden">
+              {fb.message}
+            </p>
           </div>
         </section>
 
-        {/* Phones: the same action, kept in reach while reading the entry.
-            Only one of the two buttons is displayed at any width. */}
-        {!done && (
-          <div className={styles.stickyAction}>
-            <span className={styles.stickyNote}>
-              {m.code} · {m.resources.length} free resources
-            </span>
-            <Button onClick={sign}>
-              <Icon name="check" /> Sign off {m.code}
-            </Button>
-          </div>
-        )}
+        <FactsAside facts={ownFacts} title="Dated facts for this entry" placement="inline" />
+
+        {/* Phones: the action, and then its confirmation, kept in reach while reading.
+            Only one of the Result button and this bar is displayed at any width. */}
+        <div
+          className={styles.stickyAction}
+          ref={fb.stickyRef}
+          tabIndex={-1}
+          role="group"
+          aria-label={done ? `${m.code} signed off` : `Sign off ${m.code}`}
+        >
+          {done ? (
+            <>
+              <span className={styles.stickyDone}>
+                <Stamp variant="signoff" fresh={fresh}>
+                  <Icon name="check" size={14} /> {signedOn ? signedOn.slice(5) : 'Signed'}
+                </Stamp>
+                {next && (
+                  <Link to={entryPath(next)} className={styles.nextLink}>
+                    Next: {next.code} <Icon name="arrowRight" size={14} />
+                  </Link>
+                )}
+              </span>
+              {fresh && (
+                <Button variant="quiet" onClick={undo}>
+                  Undo
+                </Button>
+              )}
+            </>
+          ) : (
+            <>
+              <span className={styles.stickyNote}>
+                {m.code} · {m.resources.length} free resources
+              </span>
+              <Button onClick={sign}>
+                <Icon name="check" /> Sign off {m.code}
+              </Button>
+            </>
+          )}
+        </div>
       </article>
       <FactsAside facts={ownFacts} title="Dated facts for this entry" />
     </div>

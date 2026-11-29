@@ -62,10 +62,10 @@
   color: var(--ink-2);
 }
 
+/* A ruled section on the page, not a boxed card. */
 .detail {
-  padding: var(--u3);
-  background: var(--sheet);
-  border: 1px solid var(--rule);
+  padding-top: var(--u2);
+  border-top: 1px solid var(--ink);
 }
 
 .detailTitle {

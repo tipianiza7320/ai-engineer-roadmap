@@ -1,0 +1,85 @@
+.proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u) var(--u2);
+  margin-top: var(--u2);
+}
+
+.label {
+  font: 600 var(--t-12) / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+
+.link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font: 500 var(--t-13) / 1.4 var(--font-mono);
+  overflow-wrap: anywhere;
+  text-decoration-color: var(--rule);
+}
+
+.link:hover {
+  color: var(--blue);
+  text-decoration-color: currentColor;
+}
+
+.link svg {
+  flex: none;
+  transform: translateY(2px);
+  color: var(--ink-3);
+}
+
+.hint {
+  font-size: var(--t-13);
+  color: var(--ink-2);
+}
+
+.small {
+  min-height: 32px;
+  padding: 0 var(--u);
+  font-size: var(--t-13);
+}
+
+.form {
+  margin-top: var(--u2);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u);
+  margin-top: 6px;
+}
+
+.input {
+  flex: 1 1 260px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 var(--u);
+  font: 500 var(--t-13) / 1 var(--font-mono);
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+.error {
+  margin-top: 6px;
+  font-size: var(--t-13);
+  color: var(--red);
+}
+
+@media (max-width: 1023px) {
+  .small {
+    min-height: 44px;
+  }
+}

@@ -92,9 +92,6 @@
 }
 
 .materials a {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
   font-weight: 600;
   text-decoration-color: var(--rule);
 }
@@ -105,9 +102,13 @@
 }
 
 .materials a svg {
-  flex: none;
-  transform: translateY(2px);
+  margin-left: 6px;
+  vertical-align: -2px;
   color: var(--ink-3);
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .tag {
@@ -213,12 +214,13 @@
   }
 }
 
-/* Phone-only sticky action bar; the Result button covers wider screens. */
+/* Below 1200px the entry is one long column, so the action rides in a sticky bar;
+   wider screens use the Result button. */
 .stickyAction {
   display: none;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1199px) {
   .resultAction {
     display: none;
   }
@@ -231,13 +233,64 @@
     justify-content: space-between;
     gap: var(--u2);
     max-width: none;
-    margin: var(--u2) calc(var(--u2) * -1) calc(var(--u3) * -1);
-    padding: 12px var(--u2) calc(12px + env(safe-area-inset-bottom));
+    margin: var(--u2) calc(var(--u4) * -1) calc(var(--u4) * -1);
+    padding: 12px var(--u4) calc(12px + env(safe-area-inset-bottom));
     background: var(--sheet);
     border-top: 1px solid var(--ink);
   }
   .stickyNote {
     font: 500 var(--t-12) / 1.3 var(--font-mono);
     color: var(--ink-2);
+  }
+}
+
+.startHere {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 2px;
+  padding: 2px 5px 1px;
+  border: 1px solid var(--ink);
+  font: 600 var(--t-12) / 1.2 var(--font-mono);
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.toolLink {
+  margin-top: var(--u2);
+  font-size: var(--t-13);
+  color: var(--ink-2);
+}
+
+.toolLink a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.signed:focus-visible,
+.stickyAction:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+@media (max-width: 1199px) {
+  .stickyDone {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--u) var(--u2);
+  }
+  .stickyAction .nextLink {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .stickyAction {
+    margin: var(--u2) calc(var(--u2) * -1) calc(var(--u3) * -1);
+    padding: 12px var(--u2) calc(12px + env(safe-area-inset-bottom));
   }
 }

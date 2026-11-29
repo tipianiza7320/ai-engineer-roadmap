@@ -1,10 +1,20 @@
 import { useId, useRef, useState } from 'react'
 import { gates, milestones } from '../content'
-import { applyImport, exportJSON, parseImport, reset } from '../progress/store'
+import {
+  applyImport,
+  describeProgress,
+  exportJSON,
+  parseImport,
+  reset,
+  undoBulkChange,
+  type Persisted,
+} from '../progress/store'
 import { useProgress } from '../progress/useProgress'
 import { Button } from '../ui/Button'
 import { Icon } from '../ui/Icon'
 import styles from './Tally.module.css'
+
+type Pending = { value: Persisted; exportedOn: string | null; fileName: string }
 
 /** Milestone + gate tally, with the progress menu (export, import, reset). */
 export function Tally() {
@@ -13,6 +23,7 @@ export function Tally() {
   const fileRef = useRef<HTMLInputElement>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [confirmReset, setConfirmReset] = useState(false)
+  const [pending, setPending] = useState<Pending | null>(null)
 
   const download = () => {
     const blob = new Blob([exportJSON()], { type: 'application/json' })
@@ -25,17 +36,22 @@ export function Tally() {
     setMessage('Progress exported.')
   }
 
+  // Step 1: read and validate the file, then show what it would replace. Nothing changes yet.
   const onFile = async (file: File | undefined) => {
+    if (fileRef.current) fileRef.current.value = ''
     if (!file) return
     const parsed = parseImport(await file.text())
     if (!parsed.ok) {
+      setPending(null)
       setMessage(`Import failed: ${parsed.reason} Nothing was changed.`)
       return
     }
-    const r = applyImport(parsed.value)
-    setMessage(`Imported ${r.milestones} milestones and ${r.gates} gates.`)
-    if (fileRef.current) fileRef.current.value = ''
+    setMessage(null)
+    setConfirmReset(false)
+    setPending({ value: parsed.value, exportedOn: parsed.exportedOn, fileName: file.name })
   }
+
+  const hasProgress = p.milestones.length > 0 || p.gates.length > 0
 
   return (
     <div className={styles.tally}>
@@ -51,19 +67,34 @@ export function Tally() {
         </span>
       </p>
       <p className={styles.count}>
-        <span className={styles.label}>Gates shipped</span>{' '}
+        <span className={styles.label}>
+          Gates<span className={styles.long}> shipped</span>
+        </span>{' '}
         <b>
           {p.gates.length}/{gates.length}
         </b>
       </p>
+      {!p.saved && (
+        <button
+          type="button"
+          className={styles.notSaved}
+          data-notsaved=""
+          onClick={download}
+          title="This browser is not saving your progress. Download a copy now."
+        >
+          Not saved<span className={styles.long}> · Export</span>
+          <span className="visually-hidden">: download a copy of your progress</span>
+        </button>
+      )}
       <button
         type="button"
         className={styles.menuBtn}
         popoverTarget={menuId}
         aria-label="Progress options"
         onClick={() => {
-          setMessage(null)
+          if (!p.undo) setMessage(null)
           setConfirmReset(false)
+          setPending(null)
         }}
       >
         <Icon name="more" size={20} />
@@ -71,15 +102,21 @@ export function Tally() {
       <div id={menuId} popover="auto" className={styles.menu}>
         <h2 className={styles.menuTitle}>Your progress</h2>
         <p className={styles.menuNote}>
-          Saved in this browser only.{' '}
-          {p.saved ? 'Export a copy to keep a backup.' : 'The last change could not be saved here; export a copy now.'}
+          {p.saved ? (
+            'Saved in this browser only. Export a copy to keep a backup.'
+          ) : (
+            <strong className={styles.warn}>
+              This browser is not saving your progress (private window or full storage). Export a copy now, or it
+              will be lost when you close the tab.
+            </strong>
+          )}
         </p>
         <div className={styles.menuActions}>
           <Button variant="ghost" onClick={download}>
             <Icon name="download" /> Export progress
           </Button>
           <Button variant="ghost" onClick={() => fileRef.current?.click()}>
-            <Icon name="upload" /> Import progress
+            <Icon name="upload" /> Import progress…
           </Button>
           <input
             ref={fileRef}
@@ -91,10 +128,40 @@ export function Tally() {
             onChange={(e) => onFile(e.target.files?.[0])}
           />
         </div>
+
+        {pending && (
+          <div className={styles.confirm} role="group" aria-label="Confirm import">
+            <p>
+              <b>{pending.fileName}</b>
+              {pending.exportedOn ? `, exported ${pending.exportedOn},` : ''} has {describeProgress(pending.value)}.
+            </p>
+            <p className={styles.menuNote}>
+              {hasProgress
+                ? `It replaces your current ${describeProgress(p)}. You can undo this until your next change.`
+                : 'You have no progress here yet, so nothing is lost.'}
+            </p>
+            <div className={styles.menuActions}>
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  applyImport(pending.value)
+                  setPending(null)
+                  setMessage(`Imported ${describeProgress(pending.value)}.`)
+                }}
+              >
+                Replace with file
+              </Button>
+              <Button variant="quiet" onClick={() => setPending(null)} autoFocus>
+                Keep mine
+              </Button>
+            </div>
+          </div>
+        )}
+
         <div className={styles.reset}>
           {confirmReset ? (
             <>
-              <p>Clear all sign-offs and shipped gates? Export first if you might want them back.</p>
+              <p>Clear all sign-offs and shipped gates? You can undo this until your next change.</p>
               <div className={styles.menuActions}>
                 <Button
                   variant="quiet"
@@ -107,19 +174,35 @@ export function Tally() {
                 >
                   Clear progress
                 </Button>
-                <Button variant="quiet" onClick={() => setConfirmReset(false)}>
+                <Button variant="quiet" onClick={() => setConfirmReset(false)} autoFocus>
                   Keep it
                 </Button>
               </div>
             </>
           ) : (
-            <Button variant="quiet" onClick={() => setConfirmReset(true)}>
+            <Button variant="quiet" onClick={() => setConfirmReset(true)} disabled={!hasProgress}>
               Reset progress…
             </Button>
           )}
         </div>
-        <p role="status" className={styles.status}>
-          {message}
+        <div className={styles.statusRow}>
+          <p role="status" className={styles.status}>
+            {message}
+          </p>
+          {p.undo && (
+            <Button
+              variant="quiet"
+              onClick={() => {
+                undoBulkChange()
+                setMessage(p.undo === 'import' ? 'Import undone. Your progress is back.' : 'Reset undone. Your progress is back.')
+              }}
+            >
+              Undo {p.undo}
+            </Button>
+          )}
+        </div>
+        <p className={styles.keys}>
+          Keys: <kbd>/</kbd> search · <kbd>j</kbd> <kbd>k</kbd> next and previous entry · <kbd>s</kbd> sign off, or ship a ready gate
         </p>
       </div>
     </div>

@@ -96,12 +96,9 @@
   border-color: var(--red);
 }
 
-.status:empty {
-  display: none;
-}
 
 .status {
-  margin-top: var(--u2);
+  flex: 1;
   font-weight: 600;
 }
 
@@ -110,6 +107,7 @@
   .tally {
     order: 2;
     flex-basis: 100%;
+    flex-wrap: wrap;
     gap: var(--u2);
     padding: 6px 0;
   }
@@ -118,8 +116,97 @@
   }
 }
 
+@media (max-width: 1319px) and (min-width: 1024px) {
+  .cells {
+    display: none;
+  }
+  .tally {
+    gap: var(--u2);
+  }
+}
+
 @media (max-width: 420px) {
   .cells {
     display: none;
+  }
+}
+
+/* A failed save is the one progress problem worth shouting about: red, boxed like a stamp. */
+.notSaved {
+  font: 600 var(--t-12) / 1 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 6px 8px 5px;
+  border: 1.5px solid var(--red);
+  background: transparent;
+  color: var(--red);
+  cursor: pointer;
+}
+
+.notSaved:hover {
+  background: var(--pad);
+}
+
+.warn {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.confirm {
+  margin-top: var(--u2);
+  padding: var(--u2);
+  border: 1px solid var(--ink);
+  background: var(--pad);
+}
+
+.confirm b {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: var(--u);
+  margin-top: var(--u2);
+}
+
+.statusRow:has(.status:empty):not(:has(button)) {
+  display: none;
+}
+
+.keys {
+  margin-top: var(--u2);
+  padding-top: var(--u);
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-12);
+  color: var(--ink-2);
+}
+
+.keys kbd {
+  font: 600 var(--t-12) / 1 var(--font-mono);
+  padding: 2px 5px;
+  border: 1px solid var(--rule);
+  background: var(--pad);
+}
+
+/* Laptop widths: shorten the gates label so every view link fits. */
+@media (max-width: 1319px) {
+  .long {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .menuBtn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1319px) {
+  .tally:has(.notSaved) {
+    gap: 12px;
   }
 }

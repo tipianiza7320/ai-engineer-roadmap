@@ -90,3 +90,9 @@ select {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Body copy: avoid one-word last lines. */
+p,
+li {
+  text-wrap: pretty;
+}

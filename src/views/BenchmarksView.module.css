@@ -10,7 +10,7 @@
 
 .caption {
   margin-top: var(--u2);
-  max-width: 72ch;
+  max-width: 62ch;
   color: var(--ink-2);
 }
 
@@ -60,7 +60,7 @@
 
 .takeaway {
   margin-top: var(--u2);
-  max-width: 72ch;
+  max-width: 62ch;
   font-weight: 600;
 }
 

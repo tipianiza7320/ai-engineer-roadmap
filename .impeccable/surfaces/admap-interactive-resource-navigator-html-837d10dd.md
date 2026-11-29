@@ -34,9 +34,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 - Added a highlighter yellow (`--highlight`, #ECE6A6), used only to mark the Index rows of a selected architecture layer. It's notebook-native (a highlighter pen), and it keeps blue reserved for actions and sign-offs. It's never used for actions or status.
 - The code stamp sits beside the entry title, not above it, because the craft floor bans eyebrow labels.
 - Gates show "Not started" instead of "LOCKED", because the path is self-paced.
-- The dated-facts column lists the entry's own facts, then the free-compute facts that apply to every entry. On screens narrower than 1200px it sits inline below Procedure, with the free-compute block reduced to one linked line.
+- The dated-facts column lists the entry's own facts, then the free-compute facts that apply to every entry. On screens narrower than 1200px it sits inline below Result, with the free-compute block reduced to one linked line.
 - The Index rail uses short titles (`short` in content). A stamp column appears only on signed rows. Rows marked by an architecture layer or an Index filter use the highlighter, and the first one scrolls into view.
 - A signed entry's code stamp turns to blue ink, so a signed page reads as signed in its first viewport. On phones, a sticky bar keeps "Sign off" in reach.
+- Critique round (2026-11-29): entries show the gate they count toward with a cell meter; sign-offs can carry a proof link; the sticky action bar covers every width below 1200px and becomes the confirmation after signing; Index filters by gate; a fact's code sits beside its name and its status stamp joins the footer, so nothing reads as a kicker; red also marks the Not saved stamp and an invalid proof link.
 
 ## Resolved (2026-11-29)
 

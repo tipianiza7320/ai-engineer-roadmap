@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { NavLink, Outlet, ScrollRestoration, useLocation, useNavigate, useSearchParams } from 'react-router'
+import { isTypingTarget } from '../entry/useEntryKeys'
 import { Icon } from '../ui/Icon'
 import { IndexRail } from './IndexRail'
 import { Tally } from './Tally'
@@ -18,10 +19,32 @@ export function Shell() {
   const drawer = useRef<HTMLDialogElement>(null)
   const { pathname } = useLocation()
   const mainRef = useRef<HTMLElement>(null)
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const latest = useRef({ pathname, params })
+  useEffect(() => {
+    latest.current = { pathname, params }
+  })
+
+  // "/" from anywhere: jump to the Index search, keeping any filters already set there.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== '/' || isTypingTarget(e)) return
+      e.preventDefault()
+      const { pathname: path, params: sp } = latest.current
+      const next = new URLSearchParams(path === '/index' ? sp : undefined)
+      next.set('focus', 'search')
+      navigate(`/index?${next}`)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [navigate])
 
   // Close the phone drawer on navigation, and move focus to the page.
   useEffect(() => {
     drawer.current?.close()
+    // A page asked to focus one of its own controls (?focus=search | vdb); let it.
+    if (latest.current.params.has('focus')) return
     mainRef.current?.focus({ preventScroll: true })
   }, [pathname])
 

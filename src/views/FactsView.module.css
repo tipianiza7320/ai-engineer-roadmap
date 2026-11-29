@@ -1,5 +1,25 @@
 .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u2) var(--u3);
   margin-top: var(--u4);
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u);
+  min-height: 40px;
+  font-size: var(--t-13);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ink);
 }
 
 .panel {
@@ -11,6 +31,13 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--u4);
   margin-top: var(--u2);
+}
+
+.empty {
+  margin-top: var(--u2);
+  padding: var(--u2) 0;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
 }
 
 @media (max-width: 767px) {

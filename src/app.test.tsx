@@ -29,8 +29,21 @@ describe('Today', () => {
     expect(screen.getByRole('heading', { level: 1, name: /M01/ })).toBeInTheDocument()
     expect(screen.getByText(/Signed off \d{4}-\d{2}-\d{2}/)).toBeInTheDocument()
     expect(screen.getAllByText('1/14').length).toBeGreaterThan(0)
-    expect(screen.getByRole('link', { name: /Next: M02/ })).toBeInTheDocument()
+    // Result section + the sticky confirmation bar each offer the next entry.
+    expect(screen.getAllByRole('link', { name: /Next: M02/ }).length).toBeGreaterThan(0)
     expect(JSON.parse(localStorage.getItem(KEY_MILESTONES)!)).toEqual([1])
+    // The pressed button is gone, so focus moves to the new state and the change is announced.
+    expect(screen.getByText(/^M01 signed off \d{4}-\d{2}-\d{2}\.$/)).toBeInTheDocument()
+    expect(document.activeElement).not.toBe(document.body)
+  })
+
+  it('undoes a sign-off, restoring the action', async () => {
+    const user = userEvent.setup()
+    renderAt('/m/03')
+    await user.click((await screen.findAllByRole('button', { name: /Sign off M03/ }))[0])
+    await user.click(screen.getByRole('button', { name: 'Undo sign-off' }))
+    expect(screen.getByText('M03 sign-off undone.')).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /Sign off M03/ })).toHaveLength(2)
   })
 
   it('puts a ready gate ahead of the next milestone (proof before more study)', async () => {

@@ -1,20 +1,18 @@
 import { useEffect, useRef } from 'react'
 import { NavLink, useLocation, useSearchParams } from 'react-router'
 import { gates, layerByCode, milestones } from '../content'
-import type { Gate, Milestone, Stage } from '../content/types'
+import type { Gate, Milestone } from '../content/types'
 import { milestoneKey } from '../progress/store'
 import {
   GATE_STATUS_LABEL,
   gateStatus,
   hasActiveFilters,
   matchMilestone,
+  parseIndexFilters,
   selectCurrentEntry,
-  type IndexFilters,
 } from '../progress/selectors'
 import { useProgress } from '../progress/useProgress'
 import styles from './IndexRail.module.css'
-
-const STAGES = ['foundations', 'prompt-safety', 'rag-oss', 'agents-multi']
 
 /** Which rows the current page marks: a selected architecture layer, or Index filter matches. */
 function useMarked(): { marked: Set<number>; note: string | null } {
@@ -25,12 +23,7 @@ function useMarked(): { marked: Set<number>; note: string | null } {
     if (layer) return { marked: new Set(layer.milestones), note: `Marked: milestones in ${layer.code} ${layer.title}` }
   }
   if (pathname === '/index') {
-    const stage = params.get('stage') ?? ''
-    const f: IndexFilters = {
-      q: params.get('q') ?? '',
-      stage: STAGES.includes(stage) ? (stage as Stage) : 'all',
-      cert: params.get('cert') === '1',
-    }
+    const f = parseIndexFilters(params)
     if (hasActiveFilters(f)) {
       const hits = milestones.filter((m) => matchMilestone(m, f)).map((m) => m.num)
       return {
@@ -111,7 +104,7 @@ export function IndexRail({ onNavigate }: { onNavigate?: () => void }) {
           <span className={styles.gateName}>
             <span className={styles.code}>{g.code}</span> {g.short}
           </span>
-          <span className={`${styles.gateStatus} ${styles[status]}`}>{GATE_STATUS_LABEL[status]}</span>
+          <span className={`${styles.gateStatus} ${styles[status] ?? ''}`}>{GATE_STATUS_LABEL[status]}</span>
         </NavLink>
         <ol>{milestones.filter((m) => m.gate === g.code).map(row)}</ol>
       </li>
