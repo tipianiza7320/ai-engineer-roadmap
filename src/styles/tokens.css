@@ -50,4 +50,20 @@
 
 /* Breakpoints are written in em (16px = 1em) so the layout follows the reader's text size:
    48em = 768px, 64em = 1024px, 75em = 1200px (Architecture stacks), 82.5em = 1320px,
-   95.5625em = 1529px (the facts column docks beside the sheet), 100em = 1600px. */
+   95.5625em = 1529px (three zones: rail, page, facts column), 100em = 1600px,
+   112.5em = 1800px (desk monitors: wider side columns and one type step up). */
+
+/* Desk monitors (1800px and wider): the side columns widen and all type goes one step up.
+   Token names keep their base size; breakpoints are in em of the browser default, so they do not move. */
+@media (min-width: 112.5em) {
+  :root {
+    --rail-w: 320px;
+    --facts-w: 400px;
+    --t-12: 0.8125rem;
+    --t-13: 0.875rem;
+    --t-15: 1rem;
+    --t-16: 1.125rem;
+    --t-20: 1.375rem;
+    --t-34: 2.5rem;
+  }
+}

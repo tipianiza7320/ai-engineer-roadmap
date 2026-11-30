@@ -82,6 +82,22 @@ export function matchMilestone(m: Milestone, f: IndexFilters): boolean {
   return haystack.includes(q)
 }
 
+/** Where a search term was found, in the order a reader would look: code, title, topic, resource, text. */
+export function matchReason(m: Milestone, query: string): string | null {
+  const q = query.trim().toLowerCase()
+  if (!q) return null
+  const has = (text: string) => text.toLowerCase().includes(q)
+  if (has(m.code) || has(`milestone ${m.num}`)) return 'the code'
+  if (has(m.title)) return 'the title'
+  const topic = m.subtopics.find(has)
+  if (topic) return `topic: ${topic}`
+  const resource = m.resources.find((r) => has(`${r.name} ${r.tag}`))
+  if (resource) return `resource: ${resource.name}`
+  if (has(m.summary)) return 'the summary'
+  if (has(m.action)) return 'the procedure'
+  return null
+}
+
 const STATUS_ORDER: Record<Fact['status'], number> = {
   retired: 0,
   upcoming: 1,

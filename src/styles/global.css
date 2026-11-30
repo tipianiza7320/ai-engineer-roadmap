@@ -8,6 +8,10 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* The notebook is paper: light only. */
+  color-scheme: light;
+  /* Reserve the scrollbar's space so the top bar never shifts between long and short pages. */
+  scrollbar-gutter: stable;
   scrollbar-color: var(--rule) var(--pad);
 }
 
@@ -82,14 +86,8 @@ select {
   font-family: var(--font-mono);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+/* Reduced motion: movement is removed where it is authored (the stamp press, the bar growth,
+   the rail's smooth scroll). Colour and background fades stay; they do not move anything. */
 
 /* Body copy: avoid one-word last lines. */
 p,

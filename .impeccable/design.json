@@ -322,8 +322,8 @@
       },
       {
         "name": "reduced-motion",
-        "value": "0.01ms",
-        "purpose": "All animation and transition durations clamp under prefers-reduced-motion."
+        "value": "none",
+        "purpose": "Under prefers-reduced-motion the stamp press, the benchmark bar growth and the rail's smooth scroll are removed; colour fades stay."
       }
     ],
     "breakpoints": [

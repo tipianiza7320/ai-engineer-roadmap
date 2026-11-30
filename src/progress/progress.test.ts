@@ -18,7 +18,7 @@ import {
   signOff,
   undoSignOff,
 } from './store'
-import { gateStatus, matchMilestone, parseIndexFilters, selectCurrentEntry } from './selectors'
+import { gateStatus, matchMilestone, matchReason, parseIndexFilters, selectCurrentEntry } from './selectors'
 
 const ms = (num: number, extra: Partial<Milestone> = {}): Milestone => ({
   code: `M${String(num).padStart(2, '0')}` as Milestone['code'],
@@ -179,5 +179,14 @@ describe('selectors', () => {
     expect(milestones.filter((m) => matchMilestone(m, { ...f, q: 'vector' })).map((m) => m.num)).toEqual([3])
     expect(milestones.filter((m) => matchMilestone(m, { ...f, q: 'm03' })).map((m) => m.num)).toEqual([3])
     expect(milestones.filter((m) => matchMilestone(m, { ...f, cert: true })).map((m) => m.num)).toEqual([3])
+  })
+
+  it('says where a search term was found', () => {
+    expect(matchReason(milestones[2], 'm03')).toBe('the code')
+    expect(matchReason(milestones[2], 'vector')).toBe('the title')
+    expect(matchReason(milestones[0], 'topic')).toBe('topic: Topic')
+    expect(matchReason(milestones[0], 'docs')).toBe('resource: Res')
+    expect(matchReason(milestones[0], 'build it')).toBe('the procedure')
+    expect(matchReason(milestones[0], '')).toBeNull()
   })
 })

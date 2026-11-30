@@ -100,6 +100,8 @@
 
 .table {
   width: 100%;
+  /* Fixed columns: a longer sub-line (a search match) never moves Gate or Signed off. */
+  table-layout: fixed;
   margin-top: var(--u);
   border-collapse: collapse;
   font-size: var(--t-15);
@@ -113,6 +115,18 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-2);
+}
+
+.table th:nth-child(1) {
+  width: 72px;
+}
+
+.table th:nth-child(3) {
+  width: 104px;
+}
+
+.table th:nth-child(4) {
+  width: 136px;
 }
 
 .table td {
@@ -173,16 +187,11 @@
   font-weight: 500;
 }
 
-.forCode {
-  font: 500 var(--t-15) / 1 var(--font-mono);
-  color: var(--ink-2);
-}
-
 .vdb {
   display: grid;
   grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
   gap: var(--u4);
-  padding-top: var(--u3);
+  padding-top: var(--u2);
 }
 
 .vdbLabel {
@@ -275,5 +284,17 @@
 @media (max-width: 63.9375em) {
   .vdbLabel select {
     height: 44px;
+  }
+}
+
+/* Three zones: the picker stands in the side column, so it stacks. */
+@media (min-width: 95.5625em) {
+  .vdb {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--u3);
+  }
+  .vdbResult {
+    padding-left: 0;
+    border-left: 0;
   }
 }

@@ -45,3 +45,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Desk monitors: the page runs the full width, so the facts take three columns. */
+@media (min-width: 112.5em) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

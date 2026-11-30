@@ -6,6 +6,7 @@ import {
   GATE_FILTERS,
   hasActiveFilters,
   matchMilestone,
+  matchReason,
   parseIndexFilters,
   type GateFilter,
   type IndexFilters,
@@ -70,7 +71,8 @@ export function IndexView() {
   }
 
   return (
-    <section className={v.page} aria-labelledby="index-title">
+    <section className={`${v.page} ${v.split}`} aria-labelledby="index-title">
+      <div className={v.main}>
       <h1 id="index-title" className={v.h1}>
         Index
       </h1>
@@ -89,7 +91,7 @@ export function IndexView() {
           ref={searchRef}
           type="search"
           className={styles.search}
-          placeholder="Search topics, tools, models, courses"
+          placeholder="Search topics, tools, courses"
           value={filters.q}
           onChange={(e) => set({ q: e.target.value })}
         />
@@ -134,33 +136,34 @@ export function IndexView() {
         )}
       </p>
 
-      <table className={styles.table}>
-        <thead>
-          <tr>
-            <th scope="col">Code</th>
-            <th scope="col">Entry</th>
-            <th scope="col">Gate</th>
-            <th scope="col">Signed off</th>
+      <table className={styles.table} role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Code</th>
+            <th scope="col" role="columnheader">Entry</th>
+            <th scope="col" role="columnheader">Gate</th>
+            <th scope="col" role="columnheader">Signed off</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {milestones.map((m) => {
             const match = matches.has(m.num)
             const signed = p.milestones.includes(m.num)
+            const reason = active && match ? matchReason(m, filters.q) : null
             return (
-              <tr key={m.code} id={`row-${m.code}`} data-match={match} data-hit={active && match}>
-                <td className={styles.code}>{m.code}</td>
-                <td>
+              <tr role="row" key={m.code} id={`row-${m.code}`} data-match={match} data-hit={active && match}>
+                <td role="cell" className={styles.code}>{m.code}</td>
+                <td role="cell">
                   <Link to={`/m/${m.code.slice(1)}`} className={styles.title}>
                     {m.title}
                   </Link>
                   <span className={styles.sub}>
                     {m.resources.length} free resources{m.hasCert ? ' · free certificate' : ''}
-                    {active && !match ? ' · not matching' : ''}
+                    {reason ? ` · matches ${reason}` : ''}
                   </span>
                 </td>
-                <td className={styles.code}>{m.gate ?? 'Appendix'}</td>
-                <td className={styles.signed}>
+                <td role="cell" className={styles.code}>{m.gate ?? 'Appendix'}</td>
+                <td role="cell" className={styles.signed}>
                   {signed ? (p.signoffs[milestoneKey(m.num)] ?? 'Yes') : <span className={styles.no}>Open</span>}
                 </td>
               </tr>
@@ -168,16 +171,12 @@ export function IndexView() {
           })}
         </tbody>
       </table>
+      </div>
 
-      <section className={v.section} aria-labelledby="vdb-title">
-        <div className={v.sectionHead}>
-          <h2 id="vdb-title" className={v.h2}>
-            Vector database picker{' '}
-            <Link to="/m/09" className={styles.forCode}>
-              for M09
-            </Link>
-          </h2>
-        </div>
+      <section className={v.side} aria-labelledby="vdb-title">
+        <h2 id="vdb-title" className={v.sideTitle}>
+          Vector database picker <Link to="/m/09">for M09</Link>
+        </h2>
         <div className={styles.vdb}>
           <label className={styles.vdbLabel}>
             What matters most for your stack?

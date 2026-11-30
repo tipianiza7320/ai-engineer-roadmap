@@ -82,7 +82,8 @@
   position: sticky;
   top: var(--topbar-h);
   align-self: start;
-  max-height: calc(100dvh - var(--topbar-h));
+  /* Full height, so its rule always reaches the bottom of the window. */
+  height: calc(100dvh - var(--topbar-h));
   overflow-y: auto;
   border-right: 1px solid var(--rule);
   scrollbar-width: thin;
@@ -230,5 +231,47 @@
     align-items: center;
     gap: 6px;
     min-height: 44px;
+  }
+}
+
+/* Three zones (1529px and wider): the top bar stands on the same verticals as the body.
+   Brand over the rail's text, view links over the page's text, tally ending on the page's right edge. */
+@media (min-width: 95.5625em) {
+  .topbar {
+    gap: 0;
+    padding-inline: max(var(--u3), calc((100% - 1920px) / 2 + var(--u3)));
+  }
+  .brand {
+    width: calc(var(--rail-w) + var(--u6) - var(--u3));
+  }
+  .views {
+    padding-right: var(--u4);
+  }
+  .body {
+    max-width: 1920px;
+    margin-inline: auto;
+  }
+}
+
+/* Wider than the notebook (over 1920px): it stays 1920px, centred, closed by a rule on each side. */
+@media (min-width: 120.0625em) {
+  .body {
+    border-inline: 1px solid var(--rule);
+  }
+}
+
+/* Touch widths: every view link is at least 44px wide. */
+@media (max-width: 63.9375em) {
+  .view {
+    flex: none;
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+
+/* Between the compact and three-zone widths the brand also starts on the rail's text line. */
+@media (min-width: 82.5em) and (max-width: 95.5em) {
+  .topbar {
+    padding-left: var(--u3);
   }
 }

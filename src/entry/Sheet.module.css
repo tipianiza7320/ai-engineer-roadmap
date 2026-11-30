@@ -1,19 +1,13 @@
-/* Entry layout: a gridded pad (the one place the 24px grid shows) holding one real sheet,
-   with the dated-facts column docked beside it. Leftover width stays plain pad. */
+/* Entry layout: three zones with the rail. A gridded pad (the one place the 24px grid shows)
+   holds one real sheet, centred; the dated-facts column is docked on the right edge. */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 904px) var(--facts-w);
+  grid-template-columns: minmax(0, 1fr) var(--facts-w);
   min-height: 100%;
 }
 
 .layout > aside {
   border-left: 1px solid var(--rule);
-}
-
-@media (min-width: 95.5625em) {
-  .layout > aside {
-    border-right: 1px solid var(--rule);
-  }
 }
 
 /* The pad under the sheet: grid on the pad colour, one grid cell of margin. */
@@ -32,6 +26,7 @@
   --sheet-px: var(--u6);
   --sheet-pb: var(--u6);
   max-width: 856px;
+  margin-inline: auto;
   padding: 40px var(--sheet-px) var(--sheet-pb);
   background: var(--sheet);
   border: 1px solid var(--edge);
@@ -190,12 +185,36 @@
   color: var(--blue);
 }
 
-/* Laptop widths: a little less inner margin, so the text column stays wide. */
+/* Three zones (1529px and wider): the sheet is a full page of paper, one grid cell clear of the
+   window's bottom, and its title sits on the same line as the titles of the other pages. */
+@media (min-width: 95.5625em) {
+  .page {
+    min-height: calc(100dvh - var(--topbar-h) - 2 * var(--pad-m));
+    padding-top: 39px;
+  }
+}
+
+/* The narrowest three-zone widths: a little less inner margin, so the text column stays wide. */
 @media (min-width: 95.5625em) and (max-width: 99.9375em) {
   .page {
     --sheet-px: 40px;
     --sheet-pb: 40px;
-    padding-top: var(--u4);
+  }
+}
+
+/* Desk monitors: a larger sheet with deeper margins and a wider label column. */
+@media (min-width: 112.5em) {
+  .page {
+    --sheet-px: 64px;
+    --sheet-pb: 64px;
+    max-width: 960px;
+    padding-top: 47px;
+  }
+  .h1 > span:first-child {
+    margin-top: 13px;
+  }
+  .sec {
+    grid-template-columns: 144px minmax(0, 1fr);
   }
 }
 

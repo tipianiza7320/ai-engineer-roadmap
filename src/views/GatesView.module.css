@@ -89,3 +89,31 @@
     margin-top: 0;
   }
 }
+
+/* The side column: how a gate ships, in three steps. */
+.steps {
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  padding: var(--u2) 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--t-13);
+}
+
+.steps li::before {
+  content: counter(step);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.rulesNote {
+  margin-top: var(--u2);
+  font-size: var(--t-13);
+  color: var(--ink-2);
+  max-width: 64ch;
+}
+

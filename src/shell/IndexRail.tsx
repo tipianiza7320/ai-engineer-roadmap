@@ -69,7 +69,8 @@ export function IndexRail({ onNavigate }: { onNavigate?: () => void }) {
     const rowTop = first.offsetTop - scroller.offsetTop
     const visible = rowTop >= scroller.scrollTop && rowTop + first.offsetHeight <= scroller.scrollTop + scroller.clientHeight
     if (visible) return
-    scroller.scrollTo?.({ top: Math.max(0, rowTop - scroller.clientHeight / 3), behavior: 'smooth' })
+    const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    scroller.scrollTo?.({ top: Math.max(0, rowTop - scroller.clientHeight / 3), behavior: calm ? 'auto' : 'smooth' })
   }, [markedKey])
 
   const row = (m: Milestone) => {

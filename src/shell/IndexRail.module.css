@@ -147,6 +147,12 @@ a.gate:hover .gateName {
   animation: press 180ms var(--ease-out) both;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .fresh {
+    animation: none;
+  }
+}
+
 @keyframes press {
   from {
     opacity: 0;
@@ -183,4 +189,24 @@ a.gate:hover .gateName {
 .signedStamp,
 .nowLabel {
   justify-self: end;
+}
+
+/* Pointer widths: tighter rows, so all fourteen entries fit a 900px-tall window without a second scrollbar. */
+@media (min-width: 64em) {
+  .rail {
+    padding-bottom: var(--u2);
+  }
+  .row {
+    grid-template-columns: 36px minmax(0, 1fr) 46px;
+    min-height: 28px;
+    padding-block: 3px;
+    line-height: 1.3;
+  }
+  .gate {
+    padding-top: 12px;
+    padding-bottom: 4px;
+  }
+  .group {
+    padding-bottom: 6px;
+  }
 }

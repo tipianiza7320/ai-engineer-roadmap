@@ -1,16 +1,56 @@
 /* Shared layout for Read/Operate pages that are not single entries. */
-/* Same outer width as an entry (sheet + facts column = 1240px), so every page ends on one line. */
+/* Below 1529px: one column. From 1529px: the page stands on the shell's tracks, either
+   across the full width or split into a main column and a side column where the facts column sits on entries. */
 .page {
   padding: var(--u4) var(--u6) var(--u6);
   max-width: 1240px;
   min-height: calc(100dvh - var(--topbar-h));
 }
 
-/* Wider than the notebook: close its right side with a rule; the rest is plain pad. */
+.side {
+  margin-top: var(--u6);
+}
+
 @media (min-width: 95.5625em) {
   .page {
-    border-right: 1px solid var(--rule);
+    --page-pt: 64px;
+    max-width: none;
+    padding: var(--page-pt) var(--u3) var(--u6) var(--u6);
   }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--facts-w);
+    padding: 0;
+  }
+  .main {
+    padding: var(--page-pt) var(--u6) var(--u6);
+  }
+  .side {
+    margin-top: 0;
+    /* Same top as the dated-facts column on entries, so the right column's heading never moves. */
+    padding: var(--u4) var(--u3) var(--u6);
+    border-left: 1px solid var(--rule);
+  }
+}
+
+@media (min-width: 112.5em) {
+  .page {
+    --page-pt: 72px;
+  }
+}
+
+/* The right column's heading: the same label over the same rule on every page (as "Dated facts for this entry"). */
+.sideTitle {
+  padding-bottom: var(--u2);
+  border-bottom: 1px solid var(--rule);
+  font: 700 var(--t-12) / 1 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.sideTitle a {
+  color: var(--ink);
 }
 
 .h1 {

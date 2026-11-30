@@ -13,7 +13,8 @@ export function GatesView() {
   useTitle('Gates')
   const p = useProgress()
   return (
-    <section className={v.page} aria-labelledby="gates-title">
+    <section className={`${v.page} ${v.split}`} aria-labelledby="gates-title">
+      <div className={v.main}>
       <h1 id="gates-title" className={v.h1}>
         Four gates, four shipped repositories
       </h1>
@@ -57,6 +58,25 @@ export function GatesView() {
           )
         })}
       </ol>
+      </div>
+
+      <aside className={v.side} aria-labelledby="gate-rules">
+        <h2 id="gate-rules" className={v.sideTitle}>
+          How a gate ships
+        </h2>
+        <ol className={styles.steps}>
+          <li>
+            <span>
+              Sign off every milestone in its run. The gate then reads <b>Ready to ship</b>.
+            </span>
+          </li>
+          <li>Build the project its page describes and publish it as a public repository.</li>
+          <li>Ship the gate. The notebook records the date, and a link to the repository if you add one.</li>
+        </ol>
+        <p className={styles.rulesNote}>
+          Gates are never locked. You can read any gate, or work ahead, at any time.
+        </p>
+      </aside>
     </section>
   )
 }

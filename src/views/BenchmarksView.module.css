@@ -5,7 +5,7 @@
 }
 
 .card {
-  max-width: 880px;
+  min-width: 0;
 }
 
 .caption {
@@ -83,5 +83,27 @@
     width: auto;
     border: 0;
     padding: 2px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}
+
+/* Below the three-zone layout a comparison keeps a readable width. */
+@media (max-width: 95.5em) {
+  .card {
+    max-width: 880px;
+  }
+}
+
+/* Three zones: the two comparisons sit side by side across the full page. */
+@media (min-width: 95.5625em) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--u6);
+    align-items: start;
   }
 }
